@@ -47,6 +47,8 @@
 <li>Missing values in a <code>page_by</code> or <code>subline_by</code> column are an error. Before, the rows were displayed in the group above them (pharmaverse/rtflite#267).</li>
 <li>
 <code><a href="../reference/rtf_encode.html">rtf_encode()</a></code> stops if <code>nrow</code> of <code><a href="../reference/rtf_page.html">rtf_page()</a></code> is too small for one row of the table between the title, column header, footnote, and source. The message has the number of lines that are required (pharmaverse/rtflite#266).</li>
+<li>
+<code>cell_nrow</code> must be a positive whole number: one value, or one value for each row in <code><a href="../reference/rtf_body.html">rtf_body()</a></code> (pharmaverse/rtflite#296).</li>
 </ul></div>
 <div class="section level3">
 <h3 id="changes-in-output-development-version">Changes in output<a class="anchor" aria-label="anchor" href="#changes-in-output-development-version"></a></h3>
@@ -58,6 +60,14 @@
 <li>The width of text with line breaks in Courier New is the width of its widest line. Before, it was the sum of all lines (pharmaverse/rtflite#290). <code>\line</code> is a line break for all fonts.</li>
 <li>The control words of <code><a href="../reference/rtf_rich_text.html">rtf_rich_text()</a></code> have no width, and its text is measured with its own font, font size, and bold and italic format. Control words such as <code>\uc1\u8805*</code> have the width of their character (pharmaverse/rtflite#291).</li>
 </ul></li>
+<li>In <code>pageby_row = "first_row"</code> with several <code>page_by</code> variables, each record is displayed once and has the columns of the table. Before, the first record of a section had an additional cell with the value of the other <code>page_by</code> variable, and was displayed for each variable (pharmaverse/rtflite#295).</li>
+<li>A <code>page_by</code> group with the label <code>"-----"</code> does not use a line of the page (pharmaverse/rtflite#295).</li>
+<li>In a list of tables, a table without title and subline has those of the table before it, so they are displayed in each page. Before, they were only displayed in the pages of the table with the title. If the tables in a page have the same title, it is displayed once. Before, it was displayed above each table with the title. <code><a href="../reference/rtf_encode.html">rtf_encode()</a></code> also accepts a list with one table.</li>
+<li>
+<code>border_first</code> of <code><a href="../reference/rtf_page.html">rtf_page()</a></code> is displayed above the first record of the table if <code>pageby_row = "first_row"</code> and there is no column header.</li>
+<li>Empty lines of titles and of other text are lines of the page.</li>
+<li>
+<code><a href="../reference/rtf_encode.html">rtf_encode()</a></code> stops if a table with one row does not fit in one page with its title in the first page and its footnote or source in the last page. Before, the page had more lines than <code>nrow</code> of <code><a href="../reference/rtf_page.html">rtf_page()</a></code>.</li>
 <li>A figure is written inside its centered paragraph. Before, it was in front of it, and LibreOffice displayed the figure on the left. rtflite has the same RTF.</li>
 <li>A page never has more lines than <code>nrow</code> of <code><a href="../reference/rtf_page.html">rtf_page()</a></code>, unless one row is higher than a page, or <code>rows_per_page</code> of <code><a href="../reference/rtf_body.html">rtf_body()</a></code> defines the pages. This changes page breaks of tables with rows of more than one line, with <code>subline_by</code>, or with a title, footnote, or source in the first page only. Page breaks of other tables only change if a page had more lines than <code>nrow</code> (pharmaverse/rtflite#266).</li>
 <li>Backslashes and braces in text are displayed, unless they are part of a LaTeX command, a shortcut such as <code>{^a}</code>, or a known RTF control word. Before, a value such as <code>BMI }25</code> removed the rest of the table, and the text after a backslash was hidden. Use <code>\\\\</code> in an R string for a backslash before a name that is a command (pharmaverse/rtflite#262).</li>
@@ -78,6 +88,9 @@
 <li>Write <code>\\_</code> or <code>\\^</code> (for example, <code>"SITE\\_0011"</code>) to print a literal underscore or caret when <code>text_convert = TRUE</code>, while other conversions in the same text still apply (<a href="https://github.com/Merck/r2rtf/issues/299" class="external-link">#299</a>).</li>
 <li>Add <code>rows_per_page</code> in <code><a href="../reference/rtf_body.html">rtf_body()</a></code> to define the number of table body rows in each page. For example, <code>rows_per_page = c(5, 6)</code> displays the first 5 rows in page 1 and the next 6 rows in page 2 (<a href="https://github.com/Merck/r2rtf/issues/290" class="external-link">#290</a>).</li>
 <li>Border types and vertical justification accept the names of the Python package rtflite, such as <code>"dashed"</code> and <code>"center"</code> (pharmaverse/rtflite#278).</li>
+<li>
+<code>cell_nrow</code> of <code><a href="../reference/rtf_footnote.html">rtf_footnote()</a></code>, <code><a href="../reference/rtf_source.html">rtf_source()</a></code>, and <code><a href="../reference/rtf_colheader.html">rtf_colheader()</a></code> defines the number of lines that are used for page breaks. Before, it was an error or had no effect (pharmaverse/rtflite#297).</li>
+<li>The <code>page_by</code> label <code>"-----"</code> can be used in groups that are not next to each other.</li>
 <li>
 <code><a href="../reference/rtf_subline.html">rtf_subline()</a></code>, <code><a href="../reference/rtf_footnote.html">rtf_footnote()</a></code>, and <code><a href="../reference/rtf_source.html">rtf_source()</a></code> accept one <code>text_justification</code> for each line (pharmaverse/rtflite#272).</li>
 <li>Convert <code>\times</code> and <code>\div</code> (pharmaverse/rtflite#263).</li>
@@ -100,7 +113,9 @@
 </ul></div>
 <div class="section level3">
 <h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
-<ul><li>Text with an unknown encoding, for example from <code><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv()</a></code>, is displayed in the locale <code>C</code>. Before, <code>é</code> was displayed as <code>&lt;c3&gt;&lt;a9&gt;</code>. Bytes that are not UTF-8 are read as Windows-1252 in all R versions, and can be used in cells with line breaks.</li>
+<ul><li>
+<code>cell_nrow</code> of <code><a href="../reference/rtf_body.html">rtf_body()</a></code> can be used with <code>page_by</code> and <code>subline_by</code> (pharmaverse/rtflite#297).</li>
+<li>Text with an unknown encoding, for example from <code><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv()</a></code>, is displayed in the locale <code>C</code>. Before, <code>é</code> was displayed as <code>&lt;c3&gt;&lt;a9&gt;</code>. Bytes that are not UTF-8 are read as Windows-1252 in all R versions, and can be used in cells with line breaks.</li>
 <li>
 <code><a href="../reference/rtf_encode.html">rtf_encode()</a></code> for a list of tables works if several tables have more than one page, or if only some of them have <code>page_by</code>. Before, it stopped with an error such as “subscript out of bounds”, did not end, or displayed rows more than once or not at all. The column header, title, footnote, and source of each table are now part of the lines of a page, and page numbers with <code>\pagenumber_hardcoding</code> are those of the document.</li>
 <li>

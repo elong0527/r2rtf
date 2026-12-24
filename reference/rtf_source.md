@@ -133,7 +133,10 @@ rtf_source(
 
 - cell_nrow:
 
-  Number of rows required in each cell.
+  The number of lines of each row, or of the footnote or source, that is
+  used to define page breaks. Default is NULL for the number of lines
+  calculated from the width of the text. The lines of `page_by` labels
+  are always calculated.
 
 - text_font:
 

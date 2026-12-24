@@ -25,6 +25,10 @@
   too small for one row of the table between the title, column header,
   footnote, and source. The message has the number of lines that are
   required (pharmaverse/rtflite#266).
+- `cell_nrow` must be a positive whole number: one value, or one value
+  for each row in
+  [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md)
+  (pharmaverse/rtflite#296).
 
 ### Changes in output
 
@@ -51,6 +55,30 @@
     size, and bold and italic format. Control words such as
     `\uc1\u8805*` have the width of their character
     (pharmaverse/rtflite#291).
+- In `pageby_row = "first_row"` with several `page_by` variables, each
+  record is displayed once and has the columns of the table. Before, the
+  first record of a section had an additional cell with the value of the
+  other `page_by` variable, and was displayed for each variable
+  (pharmaverse/rtflite#295).
+- A `page_by` group with the label `"-----"` does not use a line of the
+  page (pharmaverse/rtflite#295).
+- In a list of tables, a table without title and subline has those of
+  the table before it, so they are displayed in each page. Before, they
+  were only displayed in the pages of the table with the title. If the
+  tables in a page have the same title, it is displayed once. Before, it
+  was displayed above each table with the title.
+  [`rtf_encode()`](https://merck.github.io/r2rtf/reference/rtf_encode.md)
+  also accepts a list with one table.
+- `border_first` of
+  [`rtf_page()`](https://merck.github.io/r2rtf/reference/rtf_page.md) is
+  displayed above the first record of the table if
+  `pageby_row = "first_row"` and there is no column header.
+- Empty lines of titles and of other text are lines of the page.
+- [`rtf_encode()`](https://merck.github.io/r2rtf/reference/rtf_encode.md)
+  stops if a table with one row does not fit in one page with its title
+  in the first page and its footnote or source in the last page. Before,
+  the page had more lines than `nrow` of
+  [`rtf_page()`](https://merck.github.io/r2rtf/reference/rtf_page.md).
 - A figure is written inside its centered paragraph. Before, it was in
   front of it, and LibreOffice displayed the figure on the left. rtflite
   has the same RTF.
@@ -116,6 +144,15 @@
 - Border types and vertical justification accept the names of the Python
   package rtflite, such as `"dashed"` and `"center"`
   (pharmaverse/rtflite#278).
+- `cell_nrow` of
+  [`rtf_footnote()`](https://merck.github.io/r2rtf/reference/rtf_footnote.md),
+  [`rtf_source()`](https://merck.github.io/r2rtf/reference/rtf_source.md),
+  and
+  [`rtf_colheader()`](https://merck.github.io/r2rtf/reference/rtf_colheader.md)
+  defines the number of lines that are used for page breaks. Before, it
+  was an error or had no effect (pharmaverse/rtflite#297).
+- The `page_by` label `"-----"` can be used in groups that are not next
+  to each other.
 - [`rtf_subline()`](https://merck.github.io/r2rtf/reference/rtf_subline.md),
   [`rtf_footnote()`](https://merck.github.io/r2rtf/reference/rtf_footnote.md),
   and
@@ -156,6 +193,9 @@
 
 ### Bug fixes
 
+- `cell_nrow` of
+  [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md)
+  can be used with `page_by` and `subline_by` (pharmaverse/rtflite#297).
 - Text with an unknown encoding, for example from
   [`read.csv()`](https://rdrr.io/r/utils/read.table.html), is displayed
   in the locale `C`. Before, `é` was displayed as `<c3><a9>`. Bytes that

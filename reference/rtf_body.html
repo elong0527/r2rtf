@@ -203,7 +203,9 @@ The name "center" is the same as "middle".</p></dd>
 
 
 <dt id="arg-cell-nrow">cell_nrow<a class="anchor" aria-label="anchor" href="#arg-cell-nrow"></a></dt>
-<dd><p>Number of rows required in each cell.</p></dd>
+<dd><p>The number of lines of each row, or of the footnote or source, that is used to define
+page breaks. Default is NULL for the number of lines calculated from the width of the text.
+The lines of <code>page_by</code> labels are always calculated.</p></dd>
 
 
 <dt id="arg-text-font">text_font<a class="anchor" aria-label="anchor" href="#arg-text-font"></a></dt>
@@ -302,13 +304,15 @@ by sections. Default is FALSE.</p></dd>
 <dd><p>A boolean value to display <code>pageby</code> header at the beginning of each page.
 Default is <code>TRUE</code>. If the value is <code>FALSE</code>, the <code>pageby</code> header is displayed in the first page of the <code>pageby</code>
 group. The special <code>pageby</code> value <code>"-----"</code> is to avoid displaying a <code>pageby</code> header for this group.
-It can be used in each variable of <code>page_by</code>. If <code>pageby_row = "first_row"</code>, the first record of the group stays in
-the table body.</p></dd>
+It can be used in each variable of <code>page_by</code>, and in groups that are not next to each other. If
+<code>pageby_row = "first_row"</code>, the first record of the group stays in the table body.</p></dd>
 
 
 <dt id="arg-pageby-row">pageby_row<a class="anchor" aria-label="anchor" href="#arg-pageby-row"></a></dt>
-<dd><p>A character vector of location of page_by variable. Possible input are 'column'
-or 'first_row'.</p></dd>
+<dd><p>The row that starts each section of <code>page_by</code>. Possible input are <code>"column"</code> for a row with the
+value of the <code>page_by</code> variable, or <code>"first_row"</code> for the first record of the section, with the columns of the table.
+If a record is the first one for several <code>page_by</code> variables, it is displayed once. It is repeated in the next
+pages of the outermost section that it starts.</p></dd>
 
 
 <dt id="arg-subline-by">subline_by<a class="anchor" aria-label="anchor" href="#arg-subline-by"></a></dt>
