@@ -270,7 +270,7 @@ r2rtf_tbl1 %>%
 #> attr(,"use_i18n")
 #> [1] FALSE
 #> attr(,"strwidth")
-#> [1] 1.928602
+#> [1] 1.958
 #> attr(,"use_color")
 #> [1] FALSE
 #> attr(,"class")
