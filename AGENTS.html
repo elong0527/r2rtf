@@ -76,7 +76,8 @@
 <div class="section level2">
 <h2 id="checks-before-a-commit">Checks before a commit<a class="anchor" aria-label="anchor" href="#checks-before-a-commit"></a></h2>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">document</span><span class="op">(</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="fu">styler</span><span class="fu">::</span><span class="fu"><a href="https://styler.r-lib.org/reference/style_pkg.html" class="external-link">style_pkg</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">document</span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">test</span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">check</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p>The working tree must only have your own changes afterwards. Look at <code>git status</code>. If a snapshot file changed and you did not intend it, restore the file.</p>
@@ -103,7 +104,11 @@
 <li>Describe the RTF before and after in the pull request.</li>
 </ol><p><strong>Release</strong></p>
 <p>Update the version in <code>DESCRIPTION</code>, <code>NEWS.md</code>, and <code>CITATION.cff</code> (also <code>date-released</code>). After the release, set the version to <code>x.y.z.9000</code> and add the heading “(development version)” to <code>NEWS.md</code>.</p>
-</div>
+<p><strong>Compare output with rtflite</strong></p>
+<p>The shared cases are in rtflite, so there is no second copy in this repository. The R code of a case is in a comment of a Python test, and the output of r2rtf is in <code>rtflite/tests/__r_snapshots__/</code>. The test <code>rtflite/tests/test_r2rtf_arguments.py</code> compares the functions and arguments of both packages.</p>
+<ul><li>The workflow <code>.github/workflows/rtflite.yaml</code> runs all cases with the base branch and with your pull request, and shows the files that are different in the summary of the job. It does not fail. If a file is different, open an issue in rtflite.</li>
+<li>To add a case, open a pull request in rtflite with a test that has the R code in a comment and compares the output, as in <code>rtflite/tests/test_r2rtf_parity.py</code>. Record the output of r2rtf with <code>python -m tests.r_snapshots</code>.</li>
+</ul></div>
 <div class="section level2">
 <h2 id="rules-for-the-code">Rules for the code<a class="anchor" aria-label="anchor" href="#rules-for-the-code"></a></h2>
 <ul><li>Units: positions, indentation, spacing, and border width are in twips (1/1440 inch). Page size, margins, and <code>cell_height</code> are in inches. Font size is in points, and in half-points in RTF (<code>\fs18</code> is 9 points).</li>
@@ -118,7 +123,7 @@
 <h2 id="git-and-pull-requests">Git and pull requests<a class="anchor" aria-label="anchor" href="#git-and-pull-requests"></a></h2>
 <ul><li>The default branch is <code>master</code>. Create a branch for each change.</li>
 <li>Do not commit automatically. Leave changes for the user to review, unless the user asks for a commit.</li>
-<li>The workflow <code>.github/workflows/style.yaml</code> can push a commit “Style code (GHA)” to your branch. Run <code>git pull</code> before the next push.</li>
+<li>The workflow <code>.github/workflows/style.yaml</code> fails if the code style of a pull request is not that of styler. Run <code><a href="https://styler.r-lib.org/reference/style_pkg.html" class="external-link">styler::style_pkg()</a></code> and commit the result.</li>
 <li>Fill in the pull request template.</li>
 </ul></div>
 <div class="section level2">
