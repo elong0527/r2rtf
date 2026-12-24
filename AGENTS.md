@@ -33,8 +33,13 @@ in `KNOWN_DIFFERENCES.md`.
 
 ``` r
 
+install.packages("pak")
 pak::local_install_dev_deps()
+pak::pak(c("devtools", "roxygen2", "styler"))
 ```
+
+The second command installs the packages that are named in
+`DESCRIPTION`, and the third one the packages for the checks below.
 
 Optional: LibreOffice 7.1 or later for
 [`write_docx()`](https://merck.github.io/r2rtf/reference/write_docx.md),
@@ -55,7 +60,8 @@ devtools::check()
 
 The working tree must only have your own changes afterwards. Look at
 `git status`. If a snapshot file changed and you did not intend it,
-restore the file.
+restore the file. Do the same with `DESCRIPTION` if
+`devtools::document()` only changed the version of roxygen2.
 
 ## How a table is created
 
@@ -111,9 +117,12 @@ the output of r2rtf is in `rtflite/tests/__r_snapshots__/`. The test
 arguments of both packages.
 
 - The workflow `.github/workflows/rtflite.yaml` runs all cases with the
-  base branch and with your pull request, and shows the files that are
-  different in the summary of the job. It does not fail. If a file is
-  different, open an issue in rtflite.
+  base branch and with your pull request. The summary of the job has the
+  arguments and the cases that are different. A difference is not a
+  failure of the job. If there is one, open an issue in rtflite. To do
+  the same on your computer, run `.github/scripts/rtflite-cases.R` with
+  each version, and compare the two directories with
+  `git diff --no-index`.
 - To add a case, open a pull request in rtflite with a test that has the
   R code in a comment and compares the output, as in
   `rtflite/tests/test_r2rtf_parity.py`. Record the output of r2rtf with

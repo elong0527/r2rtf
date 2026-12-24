@@ -70,7 +70,10 @@
 <div class="section level2">
 <h2 id="setup">Setup<a class="anchor" aria-label="anchor" href="#setup"></a></h2>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/local_install_dev_deps.html" class="external-link">local_install_dev_deps</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"pak"</span><span class="op">)</span></span>
+<span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/local_install_dev_deps.html" class="external-link">local_install_dev_deps</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"devtools"</span>, <span class="st">"roxygen2"</span>, <span class="st">"styler"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p>The second command installs the packages that are named in <code>DESCRIPTION</code>, and the third one the packages for the checks below.</p>
 <p>Optional: LibreOffice 7.1 or later for <code><a href="reference/write_docx.html">write_docx()</a></code>, <code><a href="reference/write_html.html">write_html()</a></code>, and <code><a href="reference/write_pdf.html">write_pdf()</a></code>. Without it, the tests of these functions are skipped.</p>
 </div>
 <div class="section level2">
@@ -80,7 +83,7 @@
 <span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">document</span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">test</span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">check</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p>The working tree must only have your own changes afterwards. Look at <code>git status</code>. If a snapshot file changed and you did not intend it, restore the file.</p>
+<p>The working tree must only have your own changes afterwards. Look at <code>git status</code>. If a snapshot file changed and you did not intend it, restore the file. Do the same with <code>DESCRIPTION</code> if <code>devtools::document()</code> only changed the version of roxygen2.</p>
 </div>
 <div class="section level2">
 <h2 id="how-a-table-is-created">How a table is created<a class="anchor" aria-label="anchor" href="#how-a-table-is-created"></a></h2>
@@ -106,7 +109,7 @@
 <p>Update the version in <code>DESCRIPTION</code>, <code>NEWS.md</code>, and <code>CITATION.cff</code> (also <code>date-released</code>). After the release, set the version to <code>x.y.z.9000</code> and add the heading “(development version)” to <code>NEWS.md</code>.</p>
 <p><strong>Compare output with rtflite</strong></p>
 <p>The shared cases are in rtflite, so there is no second copy in this repository. The R code of a case is in a comment of a Python test, and the output of r2rtf is in <code>rtflite/tests/__r_snapshots__/</code>. The test <code>rtflite/tests/test_r2rtf_arguments.py</code> compares the functions and arguments of both packages.</p>
-<ul><li>The workflow <code>.github/workflows/rtflite.yaml</code> runs all cases with the base branch and with your pull request, and shows the files that are different in the summary of the job. It does not fail. If a file is different, open an issue in rtflite.</li>
+<ul><li>The workflow <code>.github/workflows/rtflite.yaml</code> runs all cases with the base branch and with your pull request. The summary of the job has the arguments and the cases that are different. A difference is not a failure of the job. If there is one, open an issue in rtflite. To do the same on your computer, run <code>.github/scripts/rtflite-cases.R</code> with each version, and compare the two directories with <code>git diff --no-index</code>.</li>
 <li>To add a case, open a pull request in rtflite with a test that has the R code in a comment and compares the output, as in <code>rtflite/tests/test_r2rtf_parity.py</code>. Record the output of r2rtf with <code>python -m tests.r_snapshots</code>.</li>
 </ul></div>
 <div class="section level2">
