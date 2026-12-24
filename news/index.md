@@ -61,6 +61,8 @@
   `col_width = Inf`, or `nrow = Inf`, is an error that names the
   argument. Before, it could be written in the RTF code, for example as
   `\cellxInf` (pharmaverse/rtflite#346).
+- A `border_width` that is rounded to 0, such as 0.4, is an error.
+  Before, the RTF was not valid.
 - A missing value in the text of a title, subtitle, subline, footnote,
   source, page header, or page footer is an error. Before, the text `NA`
   was displayed (pharmaverse/rtflite#346).
@@ -574,6 +576,15 @@
 - [`assemble_rtf()`](https://merck.github.io/r2rtf/reference/assemble_rtf.md)
   does not lose tables if a file was created with
   `rtf_page(use_i18n = TRUE)` (pharmaverse/rtflite#265).
+- [`write_rtf()`](https://merck.github.io/r2rtf/reference/write_rtf.md),
+  [`write_docx()`](https://merck.github.io/r2rtf/reference/write_docx.md),
+  [`write_html()`](https://merck.github.io/r2rtf/reference/write_html.md),
+  [`write_pdf()`](https://merck.github.io/r2rtf/reference/write_pdf.md),
+  and
+  [`rtf_read_figure()`](https://merck.github.io/r2rtf/reference/rtf_read_figure.md)
+  have clear error messages for a wrong `file`, for example a directory,
+  a missing value, or a figure that does not exist. A figure file that
+  is empty is also an error. Before, the document had no picture.
 - [`write_html()`](https://merck.github.io/r2rtf/reference/write_html.md)
   writes figures into the HTML file. Before, the HTML file referred to
   pictures that did not exist (pharmaverse/rtflite#301).

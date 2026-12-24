@@ -39,8 +39,7 @@ The R package r2rtf provides flexibility to enable features below:
 - Create highly customized RTF tables and figures ready for production.
 - Simple to use parameters and data structure.
   - Customized column header: split by `"|"`.
-  - Three required parameters for the output tables (data, filename,
-    column relative width).
+  - Two required parameters for the output tables (data, filename).
   - Flexible and detail control of table structure.
 - Format control in cell, row, column and table level for:
   - Border Type: single, double, dash, dot, etc.
@@ -49,8 +48,8 @@ The R package r2rtf provides flexibility to enable features below:
   - Text appearance: **bold**, *italics*, ~~strikethrough~~, underline
     and any combinations.
   - Font size.
-  - Text and border color (657 different colors named in `color()`
-    function).
+  - Text and border color (657 different colors named in
+    [`colors()`](https://rdrr.io/r/grDevices/colors.html) function).
   - Special characters: any character in UTF-8 encoding (e.g., Greek,
     Symbol, Chinese, Japanese, Korean).
 - Append several tables into one file.

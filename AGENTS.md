@@ -73,9 +73,11 @@ restore the file. Do the same with `DESCRIPTION` if
     frame. `obj_rtf_text()` and `obj_rtf_border()` do this for all
     components.
 2.  [`rtf_encode()`](https://merck.github.io/r2rtf/reference/rtf_encode.md)
-    calculates the rows of each page (`R/rtf_nrow.R`,
-    `R/as_rtf_table.R`, `R/as_rtf_pageby.R`), and the `as_rtf_*()`
-    functions write the RTF code of each part.
+    updates the attributes that depend on other components
+    (`R/resolve_attributes.R`), and calculates the lines of each row
+    (`R/rtf_nrow.R`) and the rows of each page (`R/paginate.R`,
+    `R/as_rtf_table.R`, `R/as_rtf_pageby.R`). The `as_rtf_*()` functions
+    write the RTF code of each part.
 3.  [`write_rtf()`](https://merck.github.io/r2rtf/reference/write_rtf.md)
     writes the file.
 

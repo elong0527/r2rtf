@@ -90,7 +90,7 @@
 <h2 id="how-a-table-is-created">How a table is created<a class="anchor" aria-label="anchor" href="#how-a-table-is-created"></a></h2>
 <ol style="list-style-type: decimal"><li>Functions such as <code><a href="reference/rtf_title.html">rtf_title()</a></code> and <code><a href="reference/rtf_body.html">rtf_body()</a></code> check their arguments and store them as attributes of the data frame. <code>obj_rtf_text()</code> and <code>obj_rtf_border()</code> do this for all components.</li>
 <li>
-<code><a href="reference/rtf_encode.html">rtf_encode()</a></code> calculates the rows of each page (<code>R/rtf_nrow.R</code>, <code>R/as_rtf_table.R</code>, <code>R/as_rtf_pageby.R</code>), and the <code>as_rtf_*()</code> functions write the RTF code of each part.</li>
+<code><a href="reference/rtf_encode.html">rtf_encode()</a></code> updates the attributes that depend on other components (<code>R/resolve_attributes.R</code>), and calculates the lines of each row (<code>R/rtf_nrow.R</code>) and the rows of each page (<code>R/paginate.R</code>, <code>R/as_rtf_table.R</code>, <code>R/as_rtf_pageby.R</code>). The <code>as_rtf_*()</code> functions write the RTF code of each part.</li>
 <li>
 <code><a href="reference/write_rtf.html">write_rtf()</a></code> writes the file.</li>
 </ol></div>
