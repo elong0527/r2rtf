@@ -1,0 +1,39 @@
+# Write an RTF Table or Figure to a PDF File
+
+The write_pdf function writes an RTF encoding string to a .pdf file by
+first writing to a temporary RTF file and then converting it to PDF
+using LibreOffice.
+
+## Usage
+
+``` r
+write_pdf(rtf, file)
+```
+
+## Arguments
+
+- rtf:
+
+  A character rtf encoding string rendered by
+  [`rtf_encode()`](https://merck.github.io/r2rtf/reference/rtf_encode.md).
+
+- file:
+
+  A character string naming a file to save pdf file.
+
+## Value
+
+The path of the file, invisibly.
+
+## Details
+
+This function requires LibreOffice to be installed on the system. The
+function uses the internal `rtf_convert_format()` function to perform
+the conversion from RTF to PDF format. If LibreOffice is not found, set
+its path with `options(r2rtf.libreoffice = )`.
+
+Currently only Unix/Linux/macOS systems are supported.
+
+## Specification
+
+The contents of this section are shown in PDF user manual only.

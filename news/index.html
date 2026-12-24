@@ -61,7 +61,8 @@
 </ul></div>
 <div class="section level3">
 <h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
-<ul><li>Write <code>\\_</code> or <code>\\^</code> (for example, <code>"SITE\\_0011"</code>) to print a literal underscore or caret when <code>text_convert = TRUE</code>, while other conversions in the same text still apply (<a href="https://github.com/Merck/r2rtf/issues/299" class="external-link">#299</a>).</li>
+<ul><li>Add <code><a href="../reference/write_pdf.html">write_pdf()</a></code>, which converts encoded RTF to a PDF file with LibreOffice, as <code><a href="../reference/write_docx.html">write_docx()</a></code> and <code><a href="../reference/write_html.html">write_html()</a></code> do for their formats (pharmaverse/rtflite#280).</li>
+<li>Write <code>\\_</code> or <code>\\^</code> (for example, <code>"SITE\\_0011"</code>) to print a literal underscore or caret when <code>text_convert = TRUE</code>, while other conversions in the same text still apply (<a href="https://github.com/Merck/r2rtf/issues/299" class="external-link">#299</a>).</li>
 <li>Add <code>rows_per_page</code> in <code><a href="../reference/rtf_body.html">rtf_body()</a></code> to define the number of table body rows in each page. For example, <code>rows_per_page = c(5, 6)</code> displays the first 5 rows in page 1 and the next 6 rows in page 2 (<a href="https://github.com/Merck/r2rtf/issues/290" class="external-link">#290</a>).</li>
 <li>Border types and vertical justification accept the names of the Python package rtflite, such as <code>"dashed"</code> and <code>"center"</code> (pharmaverse/rtflite#278).</li>
 <li>

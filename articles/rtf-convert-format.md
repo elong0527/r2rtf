@@ -6,24 +6,39 @@
 including PDF, DOCX, and HTML:
 
 1.  **User-facing functions**:
-    [`write_docx()`](https://merck.github.io/r2rtf/reference/write_docx.md)
+    [`write_pdf()`](https://merck.github.io/r2rtf/reference/write_pdf.md),
+    [`write_docx()`](https://merck.github.io/r2rtf/reference/write_docx.md),
     and
     [`write_html()`](https://merck.github.io/r2rtf/reference/write_html.md) -
-    Exported functions for converting RTF encoding to DOCX or HTML
+    Exported functions for converting RTF encoding to PDF, DOCX, or HTML
 2.  **Internal function**: `r2rtf:::rtf_convert_format()` - Lower-level
     function for batch conversion of RTF files
 
 All conversion features require LibreOffice \>= 7.1 and currently
 support Unix/Linux/macOS systems only.
 
-## Using write_docx() and write_html()
+## Using write_pdf(), write_docx(), and write_html()
 
 The
-[`write_docx()`](https://merck.github.io/r2rtf/reference/write_docx.md)
+[`write_pdf()`](https://merck.github.io/r2rtf/reference/write_pdf.md),
+[`write_docx()`](https://merck.github.io/r2rtf/reference/write_docx.md),
 and
 [`write_html()`](https://merck.github.io/r2rtf/reference/write_html.md)
 functions provide a simple interface to convert RTF encoding directly to
-DOCX or HTML formats.
+PDF, DOCX, or HTML formats.
+
+### Write PDF
+
+``` r
+
+# Create RTF encoding
+rtf <- head(iris) |>
+  rtf_body() |>
+  rtf_encode()
+
+# Convert to PDF
+write_pdf(rtf, "output/table.pdf")
+```
 
 ### Write DOCX
 

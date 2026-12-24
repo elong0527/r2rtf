@@ -147,6 +147,8 @@ A BibTeX entry for LaTeX users is
   : Write an RTF Table or Figure to a DOCX File
 - [`write_html()`](https://merck.github.io/r2rtf/reference/write_html.md)
   : Write an RTF Table or Figure to an HTML File
+- [`write_pdf()`](https://merck.github.io/r2rtf/reference/write_pdf.md)
+  : Write an RTF Table or Figure to a PDF File
 
 ## Assemble Documents
 

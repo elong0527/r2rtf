@@ -37,9 +37,10 @@ pak::local_install_dev_deps()
 ```
 
 Optional: LibreOffice 7.1 or later for
-[`write_docx()`](https://merck.github.io/r2rtf/reference/write_docx.md)
+[`write_docx()`](https://merck.github.io/r2rtf/reference/write_docx.md),
+[`write_html()`](https://merck.github.io/r2rtf/reference/write_html.md),
 and
-[`write_html()`](https://merck.github.io/r2rtf/reference/write_html.md).
+[`write_pdf()`](https://merck.github.io/r2rtf/reference/write_pdf.md).
 Without it, the tests of these functions are skipped.
 
 ## Checks before a commit

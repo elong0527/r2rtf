@@ -53,6 +53,13 @@
 
 ### New features
 
+- Add
+  [`write_pdf()`](https://merck.github.io/r2rtf/reference/write_pdf.md),
+  which converts encoded RTF to a PDF file with LibreOffice, as
+  [`write_docx()`](https://merck.github.io/r2rtf/reference/write_docx.md)
+  and
+  [`write_html()`](https://merck.github.io/r2rtf/reference/write_html.md)
+  do for their formats (pharmaverse/rtflite#280).
 - Write `\\_` or `\\^` (for example, `"SITE\\_0011"`) to print a literal
   underscore or caret when `text_convert = TRUE`, while other
   conversions in the same text still apply
