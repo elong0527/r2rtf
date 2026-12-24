@@ -120,6 +120,9 @@
   - The width of text with line breaks in Courier New is the width of
     its widest line. Before, it was the sum of all lines
     (pharmaverse/rtflite#290). `\line` is a line break for all fonts.
+  - Each line of a text with line breaks is counted with its own width.
+    Before, all of its lines had the average character width of the
+    longest line, and the indentation of the first line.
   - The control words of
     [`rtf_rich_text()`](https://merck.github.io/r2rtf/reference/rtf_rich_text.md)
     have no width, and its text is measured with its own font, font
@@ -223,6 +226,12 @@
 
 ### New features
 
+- [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md)
+  accepts a table without rows. The document has one page with the
+  column header, title, footnote, and source. In a list of tables, a
+  table without rows and column header is not displayed. The next table
+  has its title, unless it has another one, and if it is the first
+  table, also its footnote, source, page header, and page footer.
 - Add
   [`write_pdf()`](https://merck.github.io/r2rtf/reference/write_pdf.md),
   which converts encoded RTF to a PDF file with LibreOffice, as
@@ -321,6 +330,9 @@
   `\totalpages` lost its name. A number directly after a control word,
   as in `\tab\totalpage`, is displayed. Before, it was a part of the
   control word (pharmaverse/rtflite#292).
+- [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md)
+  has a clear error if `page_by` and `subline_by` contain all columns of
+  the table (pharmaverse/rtflite#308).
 - [`rtf_encode()`](https://merck.github.io/r2rtf/reference/rtf_encode.md)
   for a list of tables works if several tables have more than one page,
   or if only some of them have `page_by`. Before, it stopped with an

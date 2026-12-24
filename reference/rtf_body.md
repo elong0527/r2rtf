@@ -329,6 +329,9 @@ the same data frame `tbl` with additional attributes for table body
 
 ## Details
 
+A table without rows has one page with the column header, title,
+footnote, and source.
+
 All arguments for text and borders of cells have one value, one value
 for each column of `tbl`, or one value for each cell. The values for
 each cell are a matrix with the dimension of `tbl`, or a vector in the
