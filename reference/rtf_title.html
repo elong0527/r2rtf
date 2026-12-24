@@ -71,11 +71,12 @@
 
 
 <dt id="arg-title">title<a class="anchor" aria-label="anchor" href="#arg-title"></a></dt>
-<dd><p>Title in a character vector. Each value is a separate line.</p></dd>
+<dd><p>Title in a character vector. Each value is a separate line. A missing value is an error.</p></dd>
 
 
 <dt id="arg-subtitle">subtitle<a class="anchor" aria-label="anchor" href="#arg-subtitle"></a></dt>
-<dd><p>Subtitle in a character vector. Each value is a separate line after the title.</p></dd>
+<dd><p>Subtitle in a character vector. Each value is a separate line after the title. There is no
+title if both vectors have no values.</p></dd>
 
 
 <dt id="arg-text-font">text_font<a class="anchor" aria-label="anchor" href="#arg-text-font"></a></dt>
@@ -93,7 +94,7 @@ and Cambria.</p></dd>
 are permitted as input for e.g. "ub" for bold and underlined text. To vary
 text format by column or by line of text, use character vector with length of vector equal to
 number of columns or lines e.g. c("i","u","ib"). All possible input
-can be found in <code>r2rtf:::font_format()$type</code>.</p></dd>
+can be found in <code>r2rtf:::font_format()$type</code>. A letter that is repeated has no effect.</p></dd>
 
 
 <dt id="arg-text-font-size">text_font_size<a class="anchor" aria-label="anchor" href="#arg-text-font-size"></a></dt>

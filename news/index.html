@@ -64,7 +64,11 @@
 <li>
 <code>cell_nrow</code> must be a positive whole number: one value, or one value for each row in <code><a href="../reference/rtf_body.html">rtf_body()</a></code> (pharmaverse/rtflite#296).</li>
 <li>
-<code>NULL</code> and missing values are an error if an argument needs a value, for example <code>border_width = NULL</code>, <code>text_font = NULL</code>, or <code>text_convert = NA</code>. The message has the name of the argument. Before, the RTF was not valid, the text had another font, or the message was about the code of r2rtf.</li>
+<code>NULL</code> and missing values are an error if an argument needs a value, for example <code>border_width = NULL</code>, <code>cell_height = NULL</code>, <code>text_font = NULL</code>, or <code>text_convert = NA</code>. The message has the name of the argument. Before, the RTF was not valid, the text had another font, or the message was about the code of r2rtf.</li>
+<li>An infinite number, such as <code>text_indent_left = Inf</code>, <code>col_width = Inf</code>, or <code>nrow = Inf</code>, is an error that names the argument. Before, it could be written in the RTF code, for example as <code>\cellxInf</code> (pharmaverse/rtflite#346).</li>
+<li>A missing value in the text of a title, subtitle, subline, footnote, source, page header, or page footer is an error. Before, the text <code>NA</code> was displayed (pharmaverse/rtflite#346).</li>
+<li>
+<code><a href="../reference/rtf_body.html">rtf_body()</a></code> stops if a column of the table is a list, a data frame, or a matrix with several columns. The message has the name of the column. Before, R code such as <code>c("a", "b")</code> was displayed for a list, and the values of a data frame were in the wrong rows. Convert the column to text first, for example with <code>vapply(tbl$x, toString, "")</code> for a list (pharmaverse/rtflite#347).</li>
 <li>
 <code><a href="../reference/assemble_rtf.html">assemble_rtf()</a></code> and <code><a href="../reference/assemble_docx.html">assemble_docx()</a></code> stop if an input file does not exist, and do not write a file. The message has the names of the missing files. Before, they gave a warning, and the output did not have the missing tables. A directory is not an input file (pharmaverse/rtflite#302).</li>
 <li>
@@ -95,7 +99,7 @@
 <li>The width does not depend on the operating system, an open graphics device, such as the plot pane of RStudio, and <code>getOption("device")</code>.</li>
 <li>The width of characters that are not in Latin-1 does not depend on the R version and the locale. Before, R 4.5 counted Greek text with half of its width, and Chinese text with a quarter (pharmaverse/rtflite#288).</li>
 <li>Chinese, Japanese, and Korean text without spaces can have more than one line (pharmaverse/rtflite#288).</li>
-<li>The width of text with line breaks in Courier New is the width of its widest line. Before, it was the sum of all lines (pharmaverse/rtflite#290). <code>\line</code> is a line break for all fonts.</li>
+<li>The width of text with line breaks in Courier New is the width of its widest line. Before, it was the sum of all lines (pharmaverse/rtflite#290). <code>\line</code> is a line break for all fonts. A tab has no width in all fonts.</li>
 <li>Each line of a text with line breaks is counted with its own width. Before, all of its lines had the average character width of the longest line, and the indentation of the first line.</li>
 <li>The control words of <code><a href="../reference/rtf_rich_text.html">rtf_rich_text()</a></code> have no width, and its text is measured with its own font, font size, and bold and italic format. Control words such as <code>\uc1\u8805*</code> have the width of their character (pharmaverse/rtflite#291).</li>
 <li>LaTeX commands, such as <code>\alpha</code>, have the width of their character if <code>text_convert</code> is <code>TRUE</code>. Before, their name was measured (pharmaverse/rtflite#291).</li>
@@ -108,6 +112,7 @@
 <li>Empty lines of titles and of other text are lines of the page.</li>
 <li>
 <code><a href="../reference/rtf_encode.html">rtf_encode()</a></code> stops if a table with one row does not fit in one page with its title in the first page and its footnote or source in the last page. Before, the page had more lines than <code>nrow</code> of <code><a href="../reference/rtf_page.html">rtf_page()</a></code>.</li>
+<li>Each letter of <code>text_format</code> is written once, in the order of its first occurrence. For example, <code>"bb"</code> writes <code>\b</code>, and not <code>\b\b</code> (pharmaverse/rtflite#351).</li>
 <li>A figure is written inside its centered paragraph. Before, it was in front of it, and LibreOffice displayed the figure on the left. rtflite has the same RTF.</li>
 <li>A page never has more lines than <code>nrow</code> of <code><a href="../reference/rtf_page.html">rtf_page()</a></code>, unless one row is higher than a page, or <code>rows_per_page</code> of <code><a href="../reference/rtf_body.html">rtf_body()</a></code> defines the pages. This changes page breaks of tables with rows of more than one line, with <code>subline_by</code>, or with a title, footnote, or source in the first page only. Page breaks of other tables only change if a page had more lines than <code>nrow</code> (pharmaverse/rtflite#266).</li>
 <li>Backslashes and braces in text are displayed, unless they are part of a LaTeX command, a shortcut such as <code>{^a}</code>, or a known RTF control word. Before, a value such as <code>BMI }25</code> removed the rest of the table, and the text after a backslash was hidden. Use <code>\\\\</code> in an R string for a backslash before a name that is a command (pharmaverse/rtflite#262).</li>
@@ -157,6 +162,8 @@
 <li>Arguments for the borders and cells of a footnote or source can have one value for each line (pharmaverse/rtflite#299).</li>
 <li>
 <code>border_color_first</code> and <code>border_color_last</code> of <code><a href="../reference/rtf_body.html">rtf_body()</a></code> can be used without <code>border_color_top</code> and <code>border_color_bottom</code>. The borders of the other rows are black (pharmaverse/rtflite#296).</li>
+<li>
+<code>margin</code> of <code><a href="../reference/rtf_page.html">rtf_page()</a></code> can have the value 0 (pharmaverse/rtflite#351).</li>
 <li>Convert <code>\times</code> and <code>\div</code> (pharmaverse/rtflite#263).</li>
 <li>
 <code>text_space</code> of <code><a href="../reference/rtf_body.html">rtf_body()</a></code> and <code><a href="../reference/rtf_colheader.html">rtf_colheader()</a></code>, and <code>text_hyphenation</code> of <code><a href="../reference/rtf_colheader.html">rtf_colheader()</a></code> have an effect. Before, they were ignored. The default value of <code>text_hyphenation</code> is now <code>FALSE</code>, so the output with default values does not change (pharmaverse/rtflite#268).</li>
@@ -222,6 +229,9 @@
 <li>The font SimSun (<code>text_font = 11</code>) is defined in the font table if it is used without <code>use_i18n = TRUE</code> (pharmaverse/rtflite#272).</li>
 <li>
 <code><a href="../reference/rtf_title.html">rtf_title()</a></code> without a title returns the table (pharmaverse/rtflite#272).</li>
+<li>The text of <code><a href="../reference/rtf_subline.html">rtf_subline()</a></code>, <code><a href="../reference/rtf_footnote.html">rtf_footnote()</a></code>, <code><a href="../reference/rtf_source.html">rtf_source()</a></code>, <code><a href="../reference/rtf_page_header.html">rtf_page_header()</a></code>, and <code><a href="../reference/rtf_page_footer.html">rtf_page_footer()</a></code> can be <code><a href="https://rdrr.io/r/base/character.html" class="external-link">character()</a></code>, which displays nothing, as in <code><a href="../reference/rtf_title.html">rtf_title()</a></code>. Before, it was an error (pharmaverse/rtflite#346).</li>
+<li>Numbers in the RTF code do not have an exponent. Before, <code>text_indent_left = 100000</code> wrote <code>\li1e+05</code>, which is not valid (pharmaverse/rtflite#346).</li>
+<li>The error message for a number that is 0 or negative names the argument and shows the value, for example “<code>text_font_size</code> must be a positive number; got 0” (pharmaverse/rtflite#346).</li>
 <li>LaTeX commands that start with the name of another command, such as <code>\langle</code> and <code>\lneqq</code>, are converted to their own symbol, and RTF control words such as <code>\caps</code> are not changed (pharmaverse/rtflite#263).</li>
 <li>Text with characters such as Chinese ones does not stop with “conversion failure” in recent R versions (pharmaverse/rtflite#261).</li>
 <li>

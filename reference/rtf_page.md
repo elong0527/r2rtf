@@ -42,9 +42,9 @@ rtf_page(
 
 - margin:
 
-  A numeric vector of length 6 for page margin. The value set left,
-  right, top, bottom, header and footer margin in order. Default value
-  depends on the page orientation and set by
+  A numeric vector of length 6 for page margin in inches. The value set
+  left, right, top, bottom, header and footer margin in order. A margin
+  can be 0. Default value depends on the page orientation and set by
   `r2rtf:::set_margin("wma", orientation)`
 
 - nrow:

@@ -34,7 +34,9 @@ rtf_subline(
 
 - text:
 
-  A character vector of subline. Each value is a separate line.
+  A character vector of subline. Each value is a separate line. A
+  missing value is an error. There is no subline if the vector has no
+  values. A subline of an earlier call is not removed.
 
 - text_font:
 
@@ -53,7 +55,7 @@ rtf_subline(
   text. To vary text format by column or by line of text, use character
   vector with length of vector equal to number of columns or lines e.g.
   c("i","u","ib"). All possible input can be found in
-  `r2rtf:::font_format()$type`.
+  `r2rtf:::font_format()$type`. A letter that is repeated has no effect.
 
 - text_font_size:
 

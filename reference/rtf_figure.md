@@ -18,7 +18,8 @@ rtf_figure(
 
 - tbl:
 
-  A data frame.
+  The figures from
+  [`rtf_read_figure()`](https://merck.github.io/r2rtf/reference/rtf_read_figure.md).
 
 - fig_width:
 

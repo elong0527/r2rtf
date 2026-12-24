@@ -53,10 +53,24 @@
   [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md)
   (pharmaverse/rtflite#296).
 - `NULL` and missing values are an error if an argument needs a value,
-  for example `border_width = NULL`, `text_font = NULL`, or
-  `text_convert = NA`. The message has the name of the argument. Before,
-  the RTF was not valid, the text had another font, or the message was
-  about the code of r2rtf.
+  for example `border_width = NULL`, `cell_height = NULL`,
+  `text_font = NULL`, or `text_convert = NA`. The message has the name
+  of the argument. Before, the RTF was not valid, the text had another
+  font, or the message was about the code of r2rtf.
+- An infinite number, such as `text_indent_left = Inf`,
+  `col_width = Inf`, or `nrow = Inf`, is an error that names the
+  argument. Before, it could be written in the RTF code, for example as
+  `\cellxInf` (pharmaverse/rtflite#346).
+- A missing value in the text of a title, subtitle, subline, footnote,
+  source, page header, or page footer is an error. Before, the text `NA`
+  was displayed (pharmaverse/rtflite#346).
+- [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md)
+  stops if a column of the table is a list, a data frame, or a matrix
+  with several columns. The message has the name of the column. Before,
+  R code such as `c("a", "b")` was displayed for a list, and the values
+  of a data frame were in the wrong rows. Convert the column to text
+  first, for example with `vapply(tbl$x, toString, "")` for a list
+  (pharmaverse/rtflite#347).
 - [`assemble_rtf()`](https://merck.github.io/r2rtf/reference/assemble_rtf.md)
   and
   [`assemble_docx()`](https://merck.github.io/r2rtf/reference/assemble_docx.md)
@@ -154,7 +168,8 @@
     one line (pharmaverse/rtflite#288).
   - The width of text with line breaks in Courier New is the width of
     its widest line. Before, it was the sum of all lines
-    (pharmaverse/rtflite#290). `\line` is a line break for all fonts.
+    (pharmaverse/rtflite#290). `\line` is a line break for all fonts. A
+    tab has no width in all fonts.
   - Each line of a text with line breaks is counted with its own width.
     Before, all of its lines had the average character width of the
     longest line, and the indentation of the first line.
@@ -191,6 +206,9 @@
   in the first page and its footnote or source in the last page. Before,
   the page had more lines than `nrow` of
   [`rtf_page()`](https://merck.github.io/r2rtf/reference/rtf_page.md).
+- Each letter of `text_format` is written once, in the order of its
+  first occurrence. For example, `"bb"` writes `\b`, and not `\b\b`
+  (pharmaverse/rtflite#351).
 - A figure is written inside its centered paragraph. Before, it was in
   front of it, and LibreOffice displayed the figure on the left. rtflite
   has the same RTF.
@@ -346,6 +364,9 @@
   [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md)
   can be used without `border_color_top` and `border_color_bottom`. The
   borders of the other rows are black (pharmaverse/rtflite#296).
+- `margin` of
+  [`rtf_page()`](https://merck.github.io/r2rtf/reference/rtf_page.md)
+  can have the value 0 (pharmaverse/rtflite#351).
 - Convert `\times` and `\div` (pharmaverse/rtflite#263).
 - `text_space` of
   [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md)
@@ -483,6 +504,23 @@
   is used without `use_i18n = TRUE` (pharmaverse/rtflite#272).
 - [`rtf_title()`](https://merck.github.io/r2rtf/reference/rtf_title.md)
   without a title returns the table (pharmaverse/rtflite#272).
+- The text of
+  [`rtf_subline()`](https://merck.github.io/r2rtf/reference/rtf_subline.md),
+  [`rtf_footnote()`](https://merck.github.io/r2rtf/reference/rtf_footnote.md),
+  [`rtf_source()`](https://merck.github.io/r2rtf/reference/rtf_source.md),
+  [`rtf_page_header()`](https://merck.github.io/r2rtf/reference/rtf_page_header.md),
+  and
+  [`rtf_page_footer()`](https://merck.github.io/r2rtf/reference/rtf_page_footer.md)
+  can be [`character()`](https://rdrr.io/r/base/character.html), which
+  displays nothing, as in
+  [`rtf_title()`](https://merck.github.io/r2rtf/reference/rtf_title.md).
+  Before, it was an error (pharmaverse/rtflite#346).
+- Numbers in the RTF code do not have an exponent. Before,
+  `text_indent_left = 100000` wrote `\li1e+05`, which is not valid
+  (pharmaverse/rtflite#346).
+- The error message for a number that is 0 or negative names the
+  argument and shows the value, for example “`text_font_size` must be a
+  positive number; got 0” (pharmaverse/rtflite#346).
 - LaTeX commands that start with the name of another command, such as
   `\langle` and `\lneqq`, are converted to their own symbol, and RTF
   control words such as `\caps` are not changed

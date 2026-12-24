@@ -126,12 +126,15 @@
 <td>Interface of earlier versions</td>
 </tr><tr><td>
 <code>NULL</code> in R, <code>None</code> in Python</td>
-<td>
-<code>border_first</code> and <code>border_last</code> keep the border of the first and last row (<code>""</code> removes it), and there is no RTF code for <code>text_hyphenation</code>. An error for arguments that need a value, such as <code>text_font</code>
-</td>
+<td>an error for sizes, indentations, <code>text_space_before</code>, <code>text_space_after</code>, <code>text_space</code> of a table, and other arguments that need a value, such as <code>text_font</code>. No RTF code for <code>text_justification</code> (except in <code><a href="reference/rtf_body.html">rtf_body()</a></code>), <code>cell_justification</code>, <code>cell_vertical_justification</code>, the type of a border, such as <code>border_left</code>, and <code>text_hyphenation</code> of a paragraph. <code>border_first</code> and <code>border_last</code> keep the border of the first and last row (<code>""</code> removes it). The default value for the others</td>
 <td>the default value</td>
 <td>
 <code>None</code> is a value that is not set in rtflite</td>
+</tr><tr><td>Several values for <code>cell_nrow</code>, <code>cell_height</code>, and <code>cell_justification</code>
+</td>
+<td>one value for each row of the body. For the lines of a footnote or source, <code>cell_height</code> and <code>cell_justification</code> only</td>
+<td>also one value for each cell, if the values of a row are the same. <code>cell_nrow</code> can have different values in a row, and the largest one is used</td>
+<td>These arguments belong to a row in r2rtf (<a href="https://github.com/pharmaverse/rtflite/issues/351" class="external-link">#351</a>)</td>
 </tr><tr><td>
 <code>text_space</code> of a table</td>
 <td>one value</td>

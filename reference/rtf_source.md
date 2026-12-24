@@ -48,7 +48,9 @@ rtf_source(
 
 - source:
 
-  A character vector. Each value is a separate line.
+  A character vector. Each value is a separate line. A missing value is
+  an error. There is no source if the vector has no values. A source of
+  an earlier call is not removed.
 
 - border_left:
 
@@ -167,7 +169,7 @@ rtf_source(
   text. To vary text format by column or by line of text, use character
   vector with length of vector equal to number of columns or lines e.g.
   c("i","u","ib"). All possible input can be found in
-  `r2rtf:::font_format()$type`.
+  `r2rtf:::font_format()$type`. A letter that is repeated has no effect.
 
 - text_font_size:
 

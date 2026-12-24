@@ -55,7 +55,9 @@ rtf_body(
 
 - tbl:
 
-  A data frame.
+  A data frame. The columns are displayed as text. A column that is a
+  list, a data frame, or a matrix with several columns is an error.
+  Convert it to text first.
 
 - col_rel_width:
 
@@ -219,7 +221,7 @@ rtf_body(
   text. To vary text format by column or by line of text, use character
   vector with length of vector equal to number of columns or lines e.g.
   c("i","u","ib"). All possible input can be found in
-  `r2rtf:::font_format()$type`.
+  `r2rtf:::font_format()$type`. A letter that is repeated has no effect.
 
 - text_font_size:
 
