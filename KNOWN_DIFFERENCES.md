@@ -25,12 +25,6 @@ after 2.6.0.
 | Vertical justification | `middle` | also accepts `center` |
 | Other borders | not available | `thick`, `triple`, `wavy`, `double-wavy`, `striped`, `embossed`, `engraved`, `frame` |
 
-## Text
-
-| Topic | r2rtf | rtflite |
-|----|----|----|
-| LaTeX command followed by letters, such as `\daggerText` | the command is converted | only complete names are converted, and units after `\mu`, such as `\mug` |
-
 ## How to change this list
 
 Add a row, with a link to an issue, in the pull request that creates the

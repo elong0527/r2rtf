@@ -239,11 +239,15 @@ rtf_colheader(
 - text_convert:
 
   A logical value to convert LaTeX commands, such as `"\\alpha"`, and
-  the shortcuts `^`, `_`, `>=`, and `<=`. RTF control words for
-  characters and paragraphs, such as `"\\line"`, are always used. Other
-  backslashes and braces are displayed as they are. Write `"\\_"` or
-  `"\\^"` in a string (for example, `"SITE\\_0011"`) to print a literal
-  underscore or caret.
+  the shortcuts `^`, `_`, `>=`, and `<=`. Only complete names of
+  commands are converted, so write `"{\\dagger}a"` for a symbol before a
+  letter. Units can follow the micro sign, as in `"\\mug/mL"`. RTF
+  control words for characters and paragraphs, such as `"\\line"`, are
+  always used. Other backslashes and braces are displayed as they are,
+  for example in the path `"C:\\data"`. Write `"\\\\"` in a string for a
+  backslash before the name of a command or control word, as in
+  `"C:\\\\in"`, and `"\\_"` or `"\\^"` (for example, `"SITE\\_0011"`)
+  for a literal underscore or caret.
 
 ## Value
 

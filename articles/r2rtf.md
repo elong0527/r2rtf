@@ -481,6 +481,15 @@ $`\alpha`$, $`\pm`$, $`\infty`$. You will need to use double backslash
 `"\\infty"`. A list of LaTeX commands can be found
 [here](https://www.overleaf.com/learn/latex/List_of_Greek_letters_and_math_symbols).
 
+Only complete names of commands are converted. Use braces for a symbol
+before a letter, such as `"{\\dagger}a"`. Units can follow the micro
+sign, such as `"\\mug/mL"`. RTF control words for characters and
+paragraphs, such as `\line`, `\tab`, and `\page`, are used and not
+displayed. All other backslashes are displayed, for example in the path
+`"C:\\data\\summary"`. If a name in a path is a command or a control
+word, such as `\in` or `\page`, use two backslashes in the text,
+i.e. `"C:\\\\in"`.
+
 Example below demonstrates this idea.
 
 ``` r

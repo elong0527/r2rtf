@@ -246,10 +246,14 @@ at the decimal point.</p></dd>
 
 <dt id="arg-text-convert">text_convert<a class="anchor" aria-label="anchor" href="#arg-text-convert"></a></dt>
 <dd><p>A logical value to convert LaTeX commands, such as <code>"\\alpha"</code>, and the
-shortcuts <code>^</code>, <code>_</code>, <code>&gt;=</code>, and <code>&lt;=</code>. RTF control words for characters and
+shortcuts <code>^</code>, <code>_</code>, <code>&gt;=</code>, and <code>&lt;=</code>. Only complete names of commands are
+converted, so write <code>"{\\dagger}a"</code> for a symbol before a letter. Units can
+follow the micro sign, as in <code>"\\mug/mL"</code>. RTF control words for characters and
 paragraphs, such as <code>"\\line"</code>, are always used. Other backslashes and braces
-are displayed as they are. Write <code>"\\_"</code> or <code>"\\^"</code> in a string
-(for example, <code>"SITE\\_0011"</code>) to print a literal underscore or caret.</p></dd>
+are displayed as they are, for example in the path <code>"C:\\data"</code>. Write
+<code>"\\\\"</code> in a string for a backslash before the name of a command or control
+word, as in <code>"C:\\\\in"</code>, and <code>"\\_"</code> or <code>"\\^"</code> (for example, <code>"SITE\\_0011"</code>)
+for a literal underscore or caret.</p></dd>
 
 
 <dt id="arg-as-table">as_table<a class="anchor" aria-label="anchor" href="#arg-as-table"></a></dt>

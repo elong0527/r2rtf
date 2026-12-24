@@ -184,7 +184,7 @@ A BibTeX entry for LaTeX users is
 ## Utility
 
 - [`rtf_rich_text()`](https://merck.github.io/r2rtf/reference/rtf_rich_text.md)
-  : Text to Formatted RTF Encode
+  : Format Parts of a Text
 - [`rtf_read_png()`](https://merck.github.io/r2rtf/reference/rtf_read_png.md)
   : Read PNG Figures into Binary Files
 - [`utf8Tortf()`](https://merck.github.io/r2rtf/reference/utf8Tortf.md)

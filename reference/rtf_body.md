@@ -258,11 +258,15 @@ rtf_body(
 - text_convert:
 
   A logical value to convert LaTeX commands, such as `"\\alpha"`, and
-  the shortcuts `^`, `_`, `>=`, and `<=`. RTF control words for
-  characters and paragraphs, such as `"\\line"`, are always used. Other
-  backslashes and braces are displayed as they are. Write `"\\_"` or
-  `"\\^"` in a string (for example, `"SITE\\_0011"`) to print a literal
-  underscore or caret.
+  the shortcuts `^`, `_`, `>=`, and `<=`. Only complete names of
+  commands are converted, so write `"{\\dagger}a"` for a symbol before a
+  letter. Units can follow the micro sign, as in `"\\mug/mL"`. RTF
+  control words for characters and paragraphs, such as `"\\line"`, are
+  always used. Other backslashes and braces are displayed as they are,
+  for example in the path `"C:\\data"`. Write `"\\\\"` in a string for a
+  backslash before the name of a command or control word, as in
+  `"C:\\\\in"`, and `"\\_"` or `"\\^"` (for example, `"SITE\\_0011"`)
+  for a literal underscore or caret.
 
 - group_by:
 
@@ -362,9 +366,6 @@ r2rtf_tbl1 %>%
 #> $row.names
 #> [1] 1 2
 #> 
-#> $class
-#> [1] "data.frame" "rtf_text"   "rtf_border"
-#> 
 #> $page
 #> $page$width
 #> [1] 8.5
@@ -411,6 +412,9 @@ r2rtf_tbl1 %>%
 #>    X1 X2    X3 X4    X5 X6    X7 X8
 #> 1 Trt N1 Mean1 N2 Mean2 N3 Mean3 CI
 #> 
+#> 
+#> $class
+#> [1] "data.frame" "rtf_text"   "rtf_border"
 #> 
 #> $text_font
 #>      [,1] [,2] [,3] [,4] [,5] [,6] [,7] [,8]
