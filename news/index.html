@@ -86,7 +86,8 @@
 </ul></div>
 <div class="section level3">
 <h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
-<ul><li>
+<ul><li>LaTeX commands, such as <code>\alpha</code>, are converted to the correct character in R 3.5 and 3.6. Before, another character was displayed, or <code><a href="../reference/rtf_encode.html">rtf_encode()</a></code> stopped with an error (pharmaverse/rtflite#257).</li>
+<li>
 <code>page_by</code> section rows are now always on the same page as their first data row. Making room for footnotes and data source on the last page no longer separates them, moves rows from earlier pages, or stops with the error “The page contain now table” (<a href="https://github.com/Merck/r2rtf/issues/298" class="external-link">#298</a>).</li>
 <li>The <code>page_by</code> header repeated in the next page is now from the correct section when <code>subline_by</code> is used and sublines have the same <code>page_by</code> values. Previously, the header of another section could be displayed.</li>
 <li>The outer <code>page_by</code> header is now repeated in the next page when <code>pageby_row = "first_row"</code> is used with multiple <code>page_by</code> variables.</li>

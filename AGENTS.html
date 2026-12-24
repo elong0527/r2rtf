@@ -111,7 +111,7 @@
 <li>
 <code>Imports</code> only has packages that are part of R. Do not add another one without asking.</li>
 <li>
-<code>DESCRIPTION</code> allows old versions of R. Do not use functions of recent R versions in <code>R/</code>. Examples: <code>%||%</code> needs R 4.4, and <code>|&gt;</code> needs R 4.1.</li>
+<code>DESCRIPTION</code> allows old versions of R. Do not use functions of recent R versions in <code>R/</code>. Examples: <code>%||%</code> needs R 4.4, and <code>|&gt;</code> needs R 4.1. Use <code>stringsAsFactors = FALSE</code> in <code><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame()</a></code> and <code><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame()</a></code>, because the default is <code>TRUE</code> before R 4.0.</li>
 <li>Code style is that of styler.</li>
 </ul></div>
 <div class="section level2">

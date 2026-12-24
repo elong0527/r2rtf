@@ -106,6 +106,11 @@
 
 ### Bug fixes
 
+- LaTeX commands, such as `\alpha`, are converted to the correct
+  character in R 3.5 and 3.6. Before, another character was displayed,
+  or
+  [`rtf_encode()`](https://merck.github.io/r2rtf/reference/rtf_encode.md)
+  stopped with an error (pharmaverse/rtflite#257).
 - `page_by` section rows are now always on the same page as their first
   data row. Making room for footnotes and data source on the last page
   no longer separates them, moves rows from earlier pages, or stops with

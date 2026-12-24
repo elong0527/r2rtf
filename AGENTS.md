@@ -110,7 +110,10 @@ add the heading “(development version)” to `NEWS.md`.
   without asking.
 - `DESCRIPTION` allows old versions of R. Do not use functions of recent
   R versions in `R/`. Examples: `%||%` needs R 4.4, and `|>` needs R
-  4.1.
+  4.1. Use `stringsAsFactors = FALSE` in
+  [`data.frame()`](https://rdrr.io/r/base/data.frame.html) and
+  [`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html),
+  because the default is `TRUE` before R 4.0.
 - Code style is that of styler.
 
 ## Git and pull requests
