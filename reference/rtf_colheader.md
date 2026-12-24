@@ -50,9 +50,10 @@ rtf_colheader(
   A character string that uses " \| " to separate column names. If it is
   NULL or "", there is no customized column header, and
   [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md)
-  creates one from the names of the columns. Use
-  `rtf_body(as_colheader = FALSE)` for a table without column header. A
-  customized column header replaces the one of
+  creates one from the names of the columns, with the other arguments of
+  the last call without text. They are not used if there is a customized
+  column header. Use `rtf_body(as_colheader = FALSE)` for a table
+  without column header. A customized column header replaces the one of
   [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md),
   also if `rtf_colheader()` is called after
   [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md).

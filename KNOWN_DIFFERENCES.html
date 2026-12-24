@@ -188,8 +188,8 @@
 <th>rtflite</th>
 <th>Reason</th>
 </tr></thead><tbody><tr><td>Color table</td>
-<td>all colors of <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">grDevices::colors()</a></code>, if the document has a color. The number in <code>\cf</code> is the position of the color</td>
-<td>the colors of the document. All colors with <code>RTFPage(use_color=True)</code>
+<td>all colors of <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">grDevices::colors()</a></code>, if the document has a color other than black, or with <code>rtf_page(use_color = TRUE)</code>. The number in <code>\cf</code> is the position of the color</td>
+<td>the colors of the document, also if it only has black. All colors with <code>RTFPage(use_color=True)</code>
 </td>
 <td>Size of the file</td>
 </tr><tr><td>Page header and page footer</td>
@@ -219,10 +219,12 @@
 <td>the path <code>/a/b.rtf</code> is <code>\\a\\b.rtf</code> in the Word field. The page margins are 2.5 cm</td>
 <td>the path is <code>/a/b.rtf</code>. The page margins are 1 inch, and 1.25 inch at the left and right</td>
 <td>Path of earlier versions, and margins of the officer and python-docx packages</td>
-</tr><tr><td><code>rtf_colheader("")</code></td>
-<td>the default header with the names of the columns</td>
+</tr><tr><td>
+<code><a href="reference/rtf_colheader.html">rtf_colheader()</a></code> and <code>rtf_colheader("")</code>
+</td>
+<td>the header with the names of the columns, if the table has no other header</td>
 <td>
-<code>RTFColumnHeader(text="")</code> displays no header</td>
+<code>RTFColumnHeader()</code> is this header, also below another one. <code>RTFColumnHeader(text="")</code> displays no header</td>
 <td>
 <code>rtf_body(as_colheader = FALSE)</code> displays no header in r2rtf</td>
 </tr><tr><td>Width of Calibri, Georgia, and Cambria, which is used for page breaks</td>

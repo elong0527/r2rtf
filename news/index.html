@@ -77,6 +77,9 @@
 <ul><li>A column header from <code><a href="../reference/rtf_colheader.html">rtf_colheader()</a></code> without <code>col_rel_width</code> has the column widths of <code><a href="../reference/rtf_body.html">rtf_body()</a></code>, if it has one cell for each column that is displayed. Before, its columns had the same width, so they were not aligned with the table. Use <code>col_rel_width = 1</code> for equal widths (pharmaverse/rtflite#300).</li>
 <li>
 <code><a href="../reference/rtf_colheader.html">rtf_colheader()</a></code> after <code><a href="../reference/rtf_body.html">rtf_body()</a></code> replaces the default column header with the names of the columns. Before, it added a row below it (pharmaverse/rtflite#300).</li>
+<li>
+<code><a href="../reference/rtf_colheader.html">rtf_colheader()</a></code> without text uses its other arguments for the default column header, for example <code>rtf_colheader(text_format = "b")</code>. Before, they were ignored (pharmaverse/rtflite#385).</li>
+<li>The lines of <code>subline_by</code> with several columns are in the order of the argument. Before, they were in the order of the columns of the table (pharmaverse/rtflite#382).</li>
 <li>Each line of a footnote or source in the table is a row if the lines have different values of an argument, such as <code>text_format = c("b", "i")</code>. Before, all lines had the first value of each argument except <code>text_convert</code> (pharmaverse/rtflite#299).</li>
 <li>Each line of a title, subline, footnote, or source is a paragraph if the lines have different values of an indentation or space, or of <code>text_hyphenation</code>. Before, only <code>text_justification</code> could be different, and the first value of the others was used (pharmaverse/rtflite#299).</li>
 <li>
@@ -190,6 +193,8 @@
 <code>page_by</code>, <code>subline_by</code>, and <code>group_by</code> do not mix up groups if their values have a hyphen, such as <code>"A-B"</code> and <code>"C"</code>, and <code>"A"</code> and <code>"B-C"</code> (pharmaverse/rtflite#267).</li>
 <li>
 <code>pageby_row = "first_row"</code> can be used with <code>group_by</code> (pharmaverse/rtflite#267).</li>
+<li>
+<code>group_by</code> can be used with <code>page_by</code> or <code>subline_by</code> if the table displays only one column. Before, it was an error (pharmaverse/rtflite#383).</li>
 <li>The value <code>"-----"</code> removes the row of its variable if there is more than one <code>page_by</code> variable (pharmaverse/rtflite#267).</li>
 <li>The first record of a group with the label <code>"-----"</code> is displayed if <code>pageby_row = "first_row"</code>. Before, it was removed from the table (pharmaverse/rtflite#267).</li>
 <li>All <code>page_by</code> rows are repeated in the next page if there are three or more <code>page_by</code> variables (pharmaverse/rtflite#267).</li>

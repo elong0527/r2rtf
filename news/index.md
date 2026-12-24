@@ -95,6 +95,13 @@
   [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md)
   replaces the default column header with the names of the columns.
   Before, it added a row below it (pharmaverse/rtflite#300).
+- [`rtf_colheader()`](https://merck.github.io/r2rtf/reference/rtf_colheader.md)
+  without text uses its other arguments for the default column header,
+  for example `rtf_colheader(text_format = "b")`. Before, they were
+  ignored (pharmaverse/rtflite#385).
+- The lines of `subline_by` with several columns are in the order of the
+  argument. Before, they were in the order of the columns of the table
+  (pharmaverse/rtflite#382).
 - Each line of a footnote or source in the table is a row if the lines
   have different values of an argument, such as
   `text_format = c("b", "i")`. Before, all lines had the first value of
@@ -386,6 +393,9 @@
   (pharmaverse/rtflite#267).
 - `pageby_row = "first_row"` can be used with `group_by`
   (pharmaverse/rtflite#267).
+- `group_by` can be used with `page_by` or `subline_by` if the table
+  displays only one column. Before, it was an error
+  (pharmaverse/rtflite#383).
 - The value `"-----"` removes the row of its variable if there is more
   than one `page_by` variable (pharmaverse/rtflite#267).
 - The first record of a group with the label `"-----"` is displayed if

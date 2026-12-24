@@ -85,8 +85,9 @@
 <dt id="arg-colheader">colheader<a class="anchor" aria-label="anchor" href="#arg-colheader"></a></dt>
 <dd><p>A character string that uses " | " to separate column names. If it is NULL
 or "", there is no customized column header, and <code><a href="rtf_body.html">rtf_body()</a></code> creates one from
-the names of the columns. Use <code>rtf_body(as_colheader = FALSE)</code> for a table
-without column header. A customized column header replaces the one of
+the names of the columns, with the other arguments of the last call without text.
+They are not used if there is a customized column header. Use
+<code>rtf_body(as_colheader = FALSE)</code> for a table without column header. A customized column header replaces the one of
 <code><a href="rtf_body.html">rtf_body()</a></code>, also if <code>rtf_colheader()</code> is called after <code><a href="rtf_body.html">rtf_body()</a></code>.</p></dd>
 
 
