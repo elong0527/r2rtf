@@ -30,8 +30,10 @@ ae_t1 <- r2rtf_adae %>%
     n_ae = n_distinct(USUBJID),
     pct = n_ae / unique(n_subj) * 100
   ) %>%
-  dplyr::filter(n_ae > 5) %>%
-  # only show AE terms with at least 5 subjects in one treatment group.
+  # only show AE terms with more than 5 subjects in one or more treatment groups.
+  group_by(AEDECOD) %>%
+  dplyr::filter(any(n_ae > 5)) %>%
+  ungroup() %>%
   pivot_longer(cols = c(n_ae, pct), names_to = "var", values_to = "value") %>%
   unite(temp, TRTA, var) %>%
   pivot_wider(names_from = temp, values_from = value, values_fill = 0) %>%
@@ -52,25 +54,25 @@ knitr::kable(ae_t1)
 
 | AEDECOD | Placebo_n_ae | Placebo_pct | Xanomeline High Dose_n_ae | Xanomeline High Dose_pct | Xanomeline Low Dose_n_ae | Xanomeline Low Dose_pct |
 |:---|---:|:---|---:|:---|---:|:---|
+| APPLICATION SITE DERMATITIS | 5 | 7.25 | 7 | 8.86 | 9 | 11.69 |
+| APPLICATION SITE ERYTHEMA | 3 | 4.35 | 15 | 18.99 | 12 | 15.58 |
+| APPLICATION SITE IRRITATION | 3 | 4.35 | 9 | 11.39 | 9 | 11.69 |
 | APPLICATION SITE PRURITUS | 6 | 8.70 | 22 | 27.85 | 22 | 28.57 |
-| DIARRHOEA | 9 | 13.04 | 0 | 0.00 | 0 | 0.00 |
+| APPLICATION SITE VESICLES | 1 | 1.45 | 6 | 7.59 | 4 | 5.19 |
+| COUGH | 3 | 4.35 | 5 | 6.33 | 6 | 7.79 |
+| DIARRHOEA | 9 | 13.04 | 4 | 5.06 | 5 | 6.49 |
+| DIZZINESS | 2 | 2.90 | 12 | 15.19 | 8 | 10.39 |
 | ERYTHEMA | 9 | 13.04 | 14 | 17.72 | 15 | 19.48 |
-| HEADACHE | 7 | 10.14 | 6 | 7.59 | 0 | 0.00 |
+| HEADACHE | 7 | 10.14 | 6 | 7.59 | 3 | 3.90 |
+| HYPERHIDROSIS | 2 | 2.90 | 8 | 10.13 | 4 | 5.19 |
+| NASOPHARYNGITIS | 2 | 2.90 | 6 | 7.59 | 4 | 5.19 |
+| NAUSEA | 3 | 4.35 | 6 | 7.59 | 3 | 3.90 |
 | PRURITUS | 8 | 11.59 | 26 | 32.91 | 23 | 29.87 |
-| UPPER RESPIRATORY TRACT INFECTION | 6 | 8.70 | 0 | 0.00 | 0 | 0.00 |
-| APPLICATION SITE DERMATITIS | 0 | 0.00 | 7 | 8.86 | 9 | 11.69 |
-| APPLICATION SITE ERYTHEMA | 0 | 0.00 | 15 | 18.99 | 12 | 15.58 |
-| APPLICATION SITE IRRITATION | 0 | 0.00 | 9 | 11.39 | 9 | 11.69 |
-| APPLICATION SITE VESICLES | 0 | 0.00 | 6 | 7.59 | 0 | 0.00 |
-| DIZZINESS | 0 | 0.00 | 12 | 15.19 | 8 | 10.39 |
-| HYPERHIDROSIS | 0 | 0.00 | 8 | 10.13 | 0 | 0.00 |
-| NASOPHARYNGITIS | 0 | 0.00 | 6 | 7.59 | 0 | 0.00 |
-| NAUSEA | 0 | 0.00 | 6 | 7.59 | 0 | 0.00 |
-| RASH | 0 | 0.00 | 11 | 13.92 | 13 | 16.88 |
-| SINUS BRADYCARDIA | 0 | 0.00 | 8 | 10.13 | 7 | 9.09 |
-| VOMITING | 0 | 0.00 | 7 | 8.86 | 0 | 0.00 |
-| COUGH | 0 | 0.00 | 0 | 0.00 | 6 | 7.79 |
-| SKIN IRRITATION | 0 | 0.00 | 0 | 0.00 | 6 | 7.79 |
+| RASH | 5 | 7.25 | 11 | 13.92 | 13 | 16.88 |
+| SINUS BRADYCARDIA | 2 | 2.90 | 8 | 10.13 | 7 | 9.09 |
+| SKIN IRRITATION | 3 | 4.35 | 5 | 6.33 | 6 | 7.79 |
+| UPPER RESPIRATORY TRACT INFECTION | 6 | 8.70 | 3 | 3.80 | 1 | 1.30 |
+| VOMITING | 3 | 4.35 | 7 | 8.86 | 3 | 3.90 |
 
 ### Step 2: Define table format
 

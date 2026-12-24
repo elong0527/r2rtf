@@ -1,8 +1,7 @@
 # RTF Examples for Controlling Table Details
 
 This vignette documents how to use `.rtf_row` to customize table in
-details. All output tables are saved in the `vignettes/rtf` folder and
-assembled in `vignettes/r2rtf_examples.docx` document.
+details. All output tables are saved in the `vignettes/rtf` folder.
 
 ## Border Type
 

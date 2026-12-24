@@ -91,8 +91,10 @@ number of decimal places with fixed-point formatting.</p>
 <span>    n_ae <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/n_distinct.html" class="external-link">n_distinct</a></span><span class="op">(</span><span class="va">USUBJID</span><span class="op">)</span>,</span>
 <span>    pct <span class="op">=</span> <span class="va">n_ae</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">n_subj</span><span class="op">)</span> <span class="op">*</span> <span class="fl">100</span></span>
 <span>  <span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
-<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">n_ae</span> <span class="op">&gt;</span> <span class="fl">5</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
-<span>  <span class="co"># only show AE terms with at least 5 subjects in one treatment group.</span></span>
+<span>  <span class="co"># only show AE terms with more than 5 subjects in one or more treatment groups.</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">AEDECOD</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/any.html" class="external-link">any</a></span><span class="op">(</span><span class="va">n_ae</span> <span class="op">&gt;</span> <span class="fl">5</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">ungroup</a></span><span class="op">(</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html" class="external-link">pivot_longer</a></span><span class="op">(</span>cols <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">n_ae</span>, <span class="va">pct</span><span class="op">)</span>, names_to <span class="op">=</span> <span class="st">"var"</span>, values_to <span class="op">=</span> <span class="st">"value"</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/unite.html" class="external-link">unite</a></span><span class="op">(</span><span class="va">temp</span>, <span class="va">TRTA</span>, <span class="va">var</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html" class="external-link">pivot_wider</a></span><span class="op">(</span>names_from <span class="op">=</span> <span class="va">temp</span>, values_from <span class="op">=</span> <span class="va">value</span>, values_fill <span class="op">=</span> <span class="fl">0</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
@@ -126,6 +128,33 @@ number of decimal places with fixed-point formatting.</p>
 </tr></thead>
 <tbody>
 <tr class="odd">
+<td align="left">APPLICATION SITE DERMATITIS</td>
+<td align="right">5</td>
+<td align="left">7.25</td>
+<td align="right">7</td>
+<td align="left">8.86</td>
+<td align="right">9</td>
+<td align="left">11.69</td>
+</tr>
+<tr class="even">
+<td align="left">APPLICATION SITE ERYTHEMA</td>
+<td align="right">3</td>
+<td align="left">4.35</td>
+<td align="right">15</td>
+<td align="left">18.99</td>
+<td align="right">12</td>
+<td align="left">15.58</td>
+</tr>
+<tr class="odd">
+<td align="left">APPLICATION SITE IRRITATION</td>
+<td align="right">3</td>
+<td align="left">4.35</td>
+<td align="right">9</td>
+<td align="left">11.39</td>
+<td align="right">9</td>
+<td align="left">11.69</td>
+</tr>
+<tr class="even">
 <td align="left">APPLICATION SITE PRURITUS</td>
 <td align="right">6</td>
 <td align="left">8.70</td>
@@ -134,14 +163,41 @@ number of decimal places with fixed-point formatting.</p>
 <td align="right">22</td>
 <td align="left">28.57</td>
 </tr>
+<tr class="odd">
+<td align="left">APPLICATION SITE VESICLES</td>
+<td align="right">1</td>
+<td align="left">1.45</td>
+<td align="right">6</td>
+<td align="left">7.59</td>
+<td align="right">4</td>
+<td align="left">5.19</td>
+</tr>
 <tr class="even">
+<td align="left">COUGH</td>
+<td align="right">3</td>
+<td align="left">4.35</td>
+<td align="right">5</td>
+<td align="left">6.33</td>
+<td align="right">6</td>
+<td align="left">7.79</td>
+</tr>
+<tr class="odd">
 <td align="left">DIARRHOEA</td>
 <td align="right">9</td>
 <td align="left">13.04</td>
-<td align="right">0</td>
-<td align="left">0.00</td>
-<td align="right">0</td>
-<td align="left">0.00</td>
+<td align="right">4</td>
+<td align="left">5.06</td>
+<td align="right">5</td>
+<td align="left">6.49</td>
+</tr>
+<tr class="even">
+<td align="left">DIZZINESS</td>
+<td align="right">2</td>
+<td align="left">2.90</td>
+<td align="right">12</td>
+<td align="left">15.19</td>
+<td align="right">8</td>
+<td align="left">10.39</td>
 </tr>
 <tr class="odd">
 <td align="left">ERYTHEMA</td>
@@ -158,10 +214,37 @@ number of decimal places with fixed-point formatting.</p>
 <td align="left">10.14</td>
 <td align="right">6</td>
 <td align="left">7.59</td>
-<td align="right">0</td>
-<td align="left">0.00</td>
+<td align="right">3</td>
+<td align="left">3.90</td>
 </tr>
 <tr class="odd">
+<td align="left">HYPERHIDROSIS</td>
+<td align="right">2</td>
+<td align="left">2.90</td>
+<td align="right">8</td>
+<td align="left">10.13</td>
+<td align="right">4</td>
+<td align="left">5.19</td>
+</tr>
+<tr class="even">
+<td align="left">NASOPHARYNGITIS</td>
+<td align="right">2</td>
+<td align="left">2.90</td>
+<td align="right">6</td>
+<td align="left">7.59</td>
+<td align="right">4</td>
+<td align="left">5.19</td>
+</tr>
+<tr class="odd">
+<td align="left">NAUSEA</td>
+<td align="right">3</td>
+<td align="left">4.35</td>
+<td align="right">6</td>
+<td align="left">7.59</td>
+<td align="right">3</td>
+<td align="left">3.90</td>
+</tr>
+<tr class="even">
 <td align="left">PRURITUS</td>
 <td align="right">8</td>
 <td align="left">11.59</td>
@@ -170,91 +253,10 @@ number of decimal places with fixed-point formatting.</p>
 <td align="right">23</td>
 <td align="left">29.87</td>
 </tr>
-<tr class="even">
-<td align="left">UPPER RESPIRATORY TRACT INFECTION</td>
-<td align="right">6</td>
-<td align="left">8.70</td>
-<td align="right">0</td>
-<td align="left">0.00</td>
-<td align="right">0</td>
-<td align="left">0.00</td>
-</tr>
-<tr class="odd">
-<td align="left">APPLICATION SITE DERMATITIS</td>
-<td align="right">0</td>
-<td align="left">0.00</td>
-<td align="right">7</td>
-<td align="left">8.86</td>
-<td align="right">9</td>
-<td align="left">11.69</td>
-</tr>
-<tr class="even">
-<td align="left">APPLICATION SITE ERYTHEMA</td>
-<td align="right">0</td>
-<td align="left">0.00</td>
-<td align="right">15</td>
-<td align="left">18.99</td>
-<td align="right">12</td>
-<td align="left">15.58</td>
-</tr>
-<tr class="odd">
-<td align="left">APPLICATION SITE IRRITATION</td>
-<td align="right">0</td>
-<td align="left">0.00</td>
-<td align="right">9</td>
-<td align="left">11.39</td>
-<td align="right">9</td>
-<td align="left">11.69</td>
-</tr>
-<tr class="even">
-<td align="left">APPLICATION SITE VESICLES</td>
-<td align="right">0</td>
-<td align="left">0.00</td>
-<td align="right">6</td>
-<td align="left">7.59</td>
-<td align="right">0</td>
-<td align="left">0.00</td>
-</tr>
-<tr class="odd">
-<td align="left">DIZZINESS</td>
-<td align="right">0</td>
-<td align="left">0.00</td>
-<td align="right">12</td>
-<td align="left">15.19</td>
-<td align="right">8</td>
-<td align="left">10.39</td>
-</tr>
-<tr class="even">
-<td align="left">HYPERHIDROSIS</td>
-<td align="right">0</td>
-<td align="left">0.00</td>
-<td align="right">8</td>
-<td align="left">10.13</td>
-<td align="right">0</td>
-<td align="left">0.00</td>
-</tr>
-<tr class="odd">
-<td align="left">NASOPHARYNGITIS</td>
-<td align="right">0</td>
-<td align="left">0.00</td>
-<td align="right">6</td>
-<td align="left">7.59</td>
-<td align="right">0</td>
-<td align="left">0.00</td>
-</tr>
-<tr class="even">
-<td align="left">NAUSEA</td>
-<td align="right">0</td>
-<td align="left">0.00</td>
-<td align="right">6</td>
-<td align="left">7.59</td>
-<td align="right">0</td>
-<td align="left">0.00</td>
-</tr>
 <tr class="odd">
 <td align="left">RASH</td>
-<td align="right">0</td>
-<td align="left">0.00</td>
+<td align="right">5</td>
+<td align="left">7.25</td>
 <td align="right">11</td>
 <td align="left">13.92</td>
 <td align="right">13</td>
@@ -262,39 +264,39 @@ number of decimal places with fixed-point formatting.</p>
 </tr>
 <tr class="even">
 <td align="left">SINUS BRADYCARDIA</td>
-<td align="right">0</td>
-<td align="left">0.00</td>
+<td align="right">2</td>
+<td align="left">2.90</td>
 <td align="right">8</td>
 <td align="left">10.13</td>
 <td align="right">7</td>
 <td align="left">9.09</td>
 </tr>
 <tr class="odd">
-<td align="left">VOMITING</td>
-<td align="right">0</td>
-<td align="left">0.00</td>
-<td align="right">7</td>
-<td align="left">8.86</td>
-<td align="right">0</td>
-<td align="left">0.00</td>
+<td align="left">SKIN IRRITATION</td>
+<td align="right">3</td>
+<td align="left">4.35</td>
+<td align="right">5</td>
+<td align="left">6.33</td>
+<td align="right">6</td>
+<td align="left">7.79</td>
 </tr>
 <tr class="even">
-<td align="left">COUGH</td>
-<td align="right">0</td>
-<td align="left">0.00</td>
-<td align="right">0</td>
-<td align="left">0.00</td>
+<td align="left">UPPER RESPIRATORY TRACT INFECTION</td>
 <td align="right">6</td>
-<td align="left">7.79</td>
+<td align="left">8.70</td>
+<td align="right">3</td>
+<td align="left">3.80</td>
+<td align="right">1</td>
+<td align="left">1.30</td>
 </tr>
 <tr class="odd">
-<td align="left">SKIN IRRITATION</td>
-<td align="right">0</td>
-<td align="left">0.00</td>
-<td align="right">0</td>
-<td align="left">0.00</td>
-<td align="right">6</td>
-<td align="left">7.79</td>
+<td align="left">VOMITING</td>
+<td align="right">3</td>
+<td align="left">4.35</td>
+<td align="right">7</td>
+<td align="left">8.86</td>
+<td align="right">3</td>
+<td align="left">3.90</td>
 </tr>
 </tbody>
 </table>

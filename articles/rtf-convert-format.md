@@ -106,8 +106,8 @@ r2rtf:::rtf_convert_format(input = "rtf/ae_example.rtf", format = "html")
 There is one known limitation after RTF file convert to HTML files:
 
 - table border issue.
-  - “dash”, “small dash”, “dot dash”, and “dot dot” border type are not
-    supported
+  - “small dash”, “dot dash”, “dot dot”, “thick”, “triple”, “wavy”,
+    “double-wavy”, “striped”, and “frame” border types are not displayed
 
 [TABLE]
 
