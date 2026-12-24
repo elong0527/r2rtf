@@ -14,11 +14,11 @@ assemble_rtf(input, output, landscape = FALSE)
 
 - input:
 
-  Character vector of file path.
+  Character vector of file path. All files must exist.
 
 - output:
 
-  Character string to the output file path.
+  Character string to the output file path, with the extension `.rtf`.
 
 - landscape:
 

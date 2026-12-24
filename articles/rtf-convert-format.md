@@ -66,6 +66,9 @@ rtf <- head(cars) |>
 write_html(rtf, "output/table.html")
 ```
 
+Figures are inside the HTML file, so it can be moved or sent without
+other files.
+
 ## Using rtf_convert_format() (Advanced)
 
 The internal `r2rtf:::rtf_convert_format()` function provides more

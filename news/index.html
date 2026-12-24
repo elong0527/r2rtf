@@ -63,6 +63,10 @@
 <code>text_indent_reference</code> of a footnote or source is also checked if it is displayed as a table (pharmaverse/rtflite#296).</li>
 <li>
 <code>cell_nrow</code> must be a positive whole number: one value, or one value for each row in <code><a href="../reference/rtf_body.html">rtf_body()</a></code> (pharmaverse/rtflite#296).</li>
+<li>
+<code><a href="../reference/assemble_rtf.html">assemble_rtf()</a></code> and <code><a href="../reference/assemble_docx.html">assemble_docx()</a></code> stop if an input file does not exist, and do not write a file. The message has the names of the missing files. Before, they gave a warning, and the output did not have the missing tables. A directory is not an input file (pharmaverse/rtflite#302).</li>
+<li>
+<code><a href="../reference/write_rtf.html">write_rtf()</a></code>, <code><a href="../reference/write_docx.html">write_docx()</a></code>, <code><a href="../reference/write_html.html">write_html()</a></code>, and <code><a href="../reference/write_pdf.html">write_pdf()</a></code> stop if the text does not start with <code>{\rtf</code>, for example because <code><a href="../reference/rtf_encode.html">rtf_encode()</a></code> is missing. Before, they wrote the values of the table as text (pharmaverse/rtflite#304).</li>
 </ul></div>
 <div class="section level3">
 <h3 id="changes-in-output-development-version">Changes in output<a class="anchor" aria-label="anchor" href="#changes-in-output-development-version"></a></h3>
@@ -185,7 +189,13 @@
 <li>
 <code><a href="../reference/assemble_rtf.html">assemble_rtf()</a></code> does not lose tables if a file was created with <code>rtf_page(use_i18n = TRUE)</code> (pharmaverse/rtflite#265).</li>
 <li>
-<code><a href="../reference/assemble_docx.html">assemble_docx()</a></code> uses the correct <code>landscape</code> value if an input file is missing (pharmaverse/rtflite#265).</li>
+<code><a href="../reference/write_html.html">write_html()</a></code> writes figures into the HTML file. Before, the HTML file referred to pictures that did not exist (pharmaverse/rtflite#301).</li>
+<li>
+<code><a href="../reference/write_html.html">write_html()</a></code> does not write an empty file in R 3.5 (pharmaverse/rtflite#301).</li>
+<li>
+<code><a href="../reference/write_docx.html">write_docx()</a></code> and <code><a href="../reference/write_html.html">write_html()</a></code> only write the output file. Before, <code>write_html(x, "a.htm")</code> deleted the file <code>a.html</code> in the same directory (pharmaverse/rtflite#301).</li>
+<li>
+<code><a href="../reference/assemble_docx.html">assemble_docx()</a></code> creates the directory of the output file, as <code><a href="../reference/assemble_rtf.html">assemble_rtf()</a></code> does. It works if the path of an input file has the character <code>&amp;</code> or <code>&lt;</code>. Before, it stopped with an error (pharmaverse/rtflite#302).</li>
 <li>
 <code>col_rel_width</code> with a wrong number of values, or with values that are not positive, is an error (pharmaverse/rtflite#271).</li>
 <li>

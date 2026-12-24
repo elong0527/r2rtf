@@ -52,6 +52,22 @@
   for each row in
   [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md)
   (pharmaverse/rtflite#296).
+- [`assemble_rtf()`](https://merck.github.io/r2rtf/reference/assemble_rtf.md)
+  and
+  [`assemble_docx()`](https://merck.github.io/r2rtf/reference/assemble_docx.md)
+  stop if an input file does not exist, and do not write a file. The
+  message has the names of the missing files. Before, they gave a
+  warning, and the output did not have the missing tables. A directory
+  is not an input file (pharmaverse/rtflite#302).
+- [`write_rtf()`](https://merck.github.io/r2rtf/reference/write_rtf.md),
+  [`write_docx()`](https://merck.github.io/r2rtf/reference/write_docx.md),
+  [`write_html()`](https://merck.github.io/r2rtf/reference/write_html.md),
+  and
+  [`write_pdf()`](https://merck.github.io/r2rtf/reference/write_pdf.md)
+  stop if the text does not start with `{\rtf`, for example because
+  [`rtf_encode()`](https://merck.github.io/r2rtf/reference/rtf_encode.md)
+  is missing. Before, they wrote the values of the table as text
+  (pharmaverse/rtflite#304).
 
 ### Changes in output
 
@@ -360,9 +376,21 @@
 - [`assemble_rtf()`](https://merck.github.io/r2rtf/reference/assemble_rtf.md)
   does not lose tables if a file was created with
   `rtf_page(use_i18n = TRUE)` (pharmaverse/rtflite#265).
+- [`write_html()`](https://merck.github.io/r2rtf/reference/write_html.md)
+  writes figures into the HTML file. Before, the HTML file referred to
+  pictures that did not exist (pharmaverse/rtflite#301).
+- [`write_html()`](https://merck.github.io/r2rtf/reference/write_html.md)
+  does not write an empty file in R 3.5 (pharmaverse/rtflite#301).
+- [`write_docx()`](https://merck.github.io/r2rtf/reference/write_docx.md)
+  and
+  [`write_html()`](https://merck.github.io/r2rtf/reference/write_html.md)
+  only write the output file. Before, `write_html(x, "a.htm")` deleted
+  the file `a.html` in the same directory (pharmaverse/rtflite#301).
 - [`assemble_docx()`](https://merck.github.io/r2rtf/reference/assemble_docx.md)
-  uses the correct `landscape` value if an input file is missing
-  (pharmaverse/rtflite#265).
+  creates the directory of the output file, as
+  [`assemble_rtf()`](https://merck.github.io/r2rtf/reference/assemble_rtf.md)
+  does. It works if the path of an input file has the character `&` or
+  `<`. Before, it stopped with an error (pharmaverse/rtflite#302).
 - `col_rel_width` with a wrong number of values, or with values that are
   not positive, is an error (pharmaverse/rtflite#271).
 - `|` in the name of a column does not split the cell of the default
