@@ -112,13 +112,20 @@ rtf_body(
 
 - border_first:
 
-  First top border type of the whole table. All possible input can be
-  found in `r2rtf:::border_type()$name`.
+  Top border type of the first row of the table body in each page.
+  `NULL` is the same as `border_top`. If there is no column header, the
+  first row of the table has `border_first` of
+  [`rtf_page()`](https://merck.github.io/r2rtf/reference/rtf_page.md).
+  All possible input can be found in `r2rtf:::border_type()$name`.
 
 - border_last:
 
-  Last bottom border type of the whole table. All possible input can be
-  found in `r2rtf:::border_type()$name`.
+  Bottom border type of the last row of the table body in each page.
+  `NULL` is the same as `border_bottom`. The last row of the table has
+  `border_last` of
+  [`rtf_page()`](https://merck.github.io/r2rtf/reference/rtf_page.md),
+  unless a footnote or source is displayed below it as a table. All
+  possible input can be found in `r2rtf:::border_type()$name`.
 
 - border_color_left:
 

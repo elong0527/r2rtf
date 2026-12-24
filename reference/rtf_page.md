@@ -59,12 +59,14 @@ rtf_page(
 - border_first:
 
   First top border type of the whole table. All possible input can be
-  found in `r2rtf:::border_type()$name`.
+  found in `r2rtf:::border_type()$name`. `NULL` keeps the top border of
+  the first row, and `""` removes it.
 
 - border_last:
 
   Last bottom border type of the whole table. All possible input can be
-  found in `r2rtf:::border_type()$name`.
+  found in `r2rtf:::border_type()$name`. `NULL` keeps the bottom border
+  of the last row, and `""` removes it.
 
 - border_color_first:
 

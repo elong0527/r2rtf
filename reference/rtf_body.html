@@ -140,12 +140,15 @@ All possible input can be found in <code>r2rtf:::border_type()$name</code>.</p><
 
 
 <dt id="arg-border-first">border_first<a class="anchor" aria-label="anchor" href="#arg-border-first"></a></dt>
-<dd><p>First top border type of the whole table.
+<dd><p>Top border type of the first row of the table body in each page. <code>NULL</code> is the same as
+<code>border_top</code>. If there is no column header, the first row of the table has <code>border_first</code> of <code><a href="rtf_page.html">rtf_page()</a></code>.
 All possible input can be found in <code>r2rtf:::border_type()$name</code>.</p></dd>
 
 
 <dt id="arg-border-last">border_last<a class="anchor" aria-label="anchor" href="#arg-border-last"></a></dt>
-<dd><p>Last bottom border type of the whole table.
+<dd><p>Bottom border type of the last row of the table body in each page. <code>NULL</code> is the same as
+<code>border_bottom</code>. The last row of the table has <code>border_last</code> of <code><a href="rtf_page.html">rtf_page()</a></code>, unless a footnote or source is
+displayed below it as a table.
 All possible input can be found in <code>r2rtf:::border_type()$name</code>.</p></dd>
 
 

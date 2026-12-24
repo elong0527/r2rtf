@@ -446,6 +446,10 @@
   does not remove the color of the first row of
   [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md) if
   there is a column header.
+- `border_first` and `border_last` of
+  [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md)
+  can be `NULL`, which is the same as `border_top` and `border_bottom`.
+  Before, it could stop with “incorrect number of subscripts on matrix”.
 - `border_color_first` and `border_color_last` of
   [`rtf_page()`](https://merck.github.io/r2rtf/reference/rtf_page.md) do
   not write the invalid code `\brdrcfNA`, and do not remove border

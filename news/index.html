@@ -213,6 +213,8 @@
 <li>
 <code>border_color_first</code> of <code><a href="../reference/rtf_page.html">rtf_page()</a></code> does not remove the color of the first row of <code><a href="../reference/rtf_body.html">rtf_body()</a></code> if there is a column header.</li>
 <li>
+<code>border_first</code> and <code>border_last</code> of <code><a href="../reference/rtf_body.html">rtf_body()</a></code> can be <code>NULL</code>, which is the same as <code>border_top</code> and <code>border_bottom</code>. Before, it could stop with “incorrect number of subscripts on matrix”.</li>
+<li>
 <code>border_color_first</code> and <code>border_color_last</code> of <code><a href="../reference/rtf_page.html">rtf_page()</a></code> do not write the invalid code <code>\brdrcfNA</code>, and do not remove border colors of <code><a href="../reference/rtf_body.html">rtf_body()</a></code> (pharmaverse/rtflite#264).</li>
 <li>
 <code>rtf_footnote(as_table = FALSE)</code> and left-aligned sources can be added before the page attributes exist (pharmaverse/rtflite#264).</li>
