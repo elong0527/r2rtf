@@ -144,7 +144,10 @@
 <li>With <code>verbose = TRUE</code>, <code>page</code> and <code>margin</code> of <code><a href="../reference/rtf_encode.html">rtf_encode()</a></code> have one value for each page.</li>
 </ul></li>
 <li>
-<code><a href="../reference/assemble_rtf.html">assemble_rtf()</a></code> writes each file as a section with its own page size, orientation, margins, page header, and page footer. Before, all pages had the orientation of the last file and the page header of the first file (pharmaverse/rtflite#265). A section that starts with a table has empty lines of 1 point before it, because LibreOffice needs them to display the sections.</li>
+<code><a href="../reference/assemble_rtf.html">assemble_rtf()</a></code> writes each file as a section with its own page size, orientation, margins, page header, and page footer. Before, all pages had the orientation of the last file and the page header of the first file (pharmaverse/rtflite#265). A section that starts with a table has empty lines of 1 point before it, because LibreOffice needs them to display the sections.
+<ul><li>A file without a page header or page footer has an empty one of 1 point after a file that has one. Only a page that is completely full can still continue on another page (pharmaverse/rtflite#411).</li>
+<li>Each file starts on a new page, also if it was opened and saved in LibreOffice. The fonts of all files must have the same numbers, for example if all files were saved in LibreOffice (pharmaverse/rtflite#412).</li>
+</ul></li>
 <li>The width of text in Courier New, Georgia, and Symbol (<code>text_font</code> 9, 7, and 10) is close to the real width. Before, Courier New was measured 13% too narrow. This changes page breaks of tables with these fonts (pharmaverse/rtflite#269).</li>
 </ul></div>
 <div class="section level3">
@@ -274,6 +277,8 @@
 <li>
 <code><a href="../reference/write_html.html">write_html()</a></code> writes all lines of a title if they have different values of <code>text_justification</code>, and the text after a <code>\par</code> in a title, subline, footnote, or source that is not displayed as a table. Before, only the first line was in the HTML file.</li>
 <li>
+<code><a href="../reference/write_html.html">write_html()</a></code> writes the page numbers of the RTF file for <code>\pagenumber</code>, <code>\pagefield</code>, and <code>\pagenumber_hardcoding</code> in a page header or page footer. Before, LibreOffice displayed wrong numbers, for example <code>Page 0 of 2</code> on the first page (pharmaverse/rtflite#414).</li>
+<li>
 <code><a href="../reference/write_html.html">write_html()</a></code> does not write an empty file in R 3.5 (pharmaverse/rtflite#301).</li>
 <li>
 <code><a href="../reference/write_rtf.html">write_rtf()</a></code> writes a valid document for the result of <code>rtf_encode(verbose = TRUE)</code> (pharmaverse/rtflite#386).</li>
@@ -281,6 +286,7 @@
 <code><a href="../reference/write_docx.html">write_docx()</a></code> and <code><a href="../reference/write_html.html">write_html()</a></code> can run at the same time in the processes of <code><a href="https://rdrr.io/r/parallel/mclapply.html" class="external-link">parallel::mclapply()</a></code>. Before, some files were missing (pharmaverse/rtflite#386).</li>
 <li>
 <code><a href="../reference/write_docx.html">write_docx()</a></code> and <code><a href="../reference/write_html.html">write_html()</a></code> only write the output file. Before, <code>write_html(x, "a.htm")</code> deleted the file <code>a.html</code> in the same directory (pharmaverse/rtflite#301).</li>
+<li>The internal function <code>rtf_convert_format()</code> stops if different input files have the same output file, for example <code>a/ae.rtf</code> and <code>b/ae.rtf</code>, and does not write a file. Before, only the output of the last file was kept (pharmaverse/rtflite#413).</li>
 <li>
 <code><a href="../reference/assemble_docx.html">assemble_docx()</a></code> creates the directory of the output file, as <code><a href="../reference/assemble_rtf.html">assemble_rtf()</a></code> does. It works if the path of an input file has the character <code>&amp;</code> or <code>&lt;</code>. Before, it stopped with an error (pharmaverse/rtflite#302).</li>
 <li>
