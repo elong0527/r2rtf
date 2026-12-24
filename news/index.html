@@ -50,7 +50,8 @@
 </ul></div>
 <div class="section level3">
 <h3 id="changes-in-output-development-version">Changes in output<a class="anchor" aria-label="anchor" href="#changes-in-output-development-version"></a></h3>
-<ul><li>A page never has more lines than <code>nrow</code> of <code><a href="../reference/rtf_page.html">rtf_page()</a></code>, unless one row is higher than a page, or <code>rows_per_page</code> of <code><a href="../reference/rtf_body.html">rtf_body()</a></code> defines the pages. This changes page breaks of tables with rows of more than one line, with <code>subline_by</code>, or with a title, footnote, or source in the first page only. Page breaks of other tables only change if a page had more lines than <code>nrow</code> (pharmaverse/rtflite#266).</li>
+<ul><li>A figure is written inside its centered paragraph. Before, it was in front of it, and LibreOffice displayed the figure on the left. rtflite has the same RTF.</li>
+<li>A page never has more lines than <code>nrow</code> of <code><a href="../reference/rtf_page.html">rtf_page()</a></code>, unless one row is higher than a page, or <code>rows_per_page</code> of <code><a href="../reference/rtf_body.html">rtf_body()</a></code> defines the pages. This changes page breaks of tables with rows of more than one line, with <code>subline_by</code>, or with a title, footnote, or source in the first page only. Page breaks of other tables only change if a page had more lines than <code>nrow</code> (pharmaverse/rtflite#266).</li>
 <li>Backslashes and braces in text are displayed, unless they are part of a LaTeX command, a shortcut such as <code>{^a}</code>, or a known RTF control word. Before, a value such as <code>BMI }25</code> removed the rest of the table, and the text after a backslash was hidden. Use <code>\\\\</code> in an R string for a backslash before a name that is a command (pharmaverse/rtflite#262).</li>
 <li>Characters that are not ASCII, such as <code>°</code>, <code>é</code>, and <code>≥</code>, are displayed correctly in all text without <code>rtf_page(use_i18n = TRUE)</code>, which now only adds the font SimSun (pharmaverse/rtflite#261).</li>
 <li>
@@ -91,7 +92,9 @@
 </ul></div>
 <div class="section level3">
 <h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
-<ul><li>Line breaks in cells, titles, footnotes, and sources are used to define page breaks (pharmaverse/rtflite#266).</li>
+<ul><li>
+<code>\pagenumber_hardcoding</code> is replaced by the page number in documents with figures.</li>
+<li>Line breaks in cells, titles, footnotes, and sources are used to define page breaks (pharmaverse/rtflite#266).</li>
 <li>
 <code>border_last</code> of <code><a href="../reference/rtf_page.html">rtf_page()</a></code> is displayed below the last row of the table if the footnote or source is only in the first page (pharmaverse/rtflite#266).</li>
 <li>

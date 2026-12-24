@@ -28,6 +28,9 @@
 
 ### Changes in output
 
+- A figure is written inside its centered paragraph. Before, it was in
+  front of it, and LibreOffice displayed the figure on the left. rtflite
+  has the same RTF.
 - A page never has more lines than `nrow` of
   [`rtf_page()`](https://merck.github.io/r2rtf/reference/rtf_page.md),
   unless one row is higher than a page, or `rows_per_page` of
@@ -130,6 +133,8 @@
 
 ### Bug fixes
 
+- `\pagenumber_hardcoding` is replaced by the page number in documents
+  with figures.
 - Line breaks in cells, titles, footnotes, and sources are used to
   define page breaks (pharmaverse/rtflite#266).
 - `border_last` of
