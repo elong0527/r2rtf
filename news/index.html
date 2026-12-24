@@ -256,6 +256,8 @@
 <li>
 <code><a href="../reference/write_html.html">write_html()</a></code> writes figures into the HTML file. Before, the HTML file referred to pictures that did not exist (pharmaverse/rtflite#301).</li>
 <li>
+<code><a href="../reference/write_html.html">write_html()</a></code> writes all lines of a title, subline, footnote, or source if they have different values of an argument, such as <code>text_justification = c("l", "c")</code>, and the text after a <code>\par</code>. Before, only the first line was in the HTML file, and <code>C:\params</code> was displayed as <code>C:\cellams</code>.</li>
+<li>
 <code><a href="../reference/write_html.html">write_html()</a></code> does not write an empty file in R 3.5 (pharmaverse/rtflite#301).</li>
 <li>
 <code><a href="../reference/write_rtf.html">write_rtf()</a></code> writes a valid document for the result of <code>rtf_encode(verbose = TRUE)</code> (pharmaverse/rtflite#386).</li>

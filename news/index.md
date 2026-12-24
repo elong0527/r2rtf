@@ -578,6 +578,12 @@
   writes figures into the HTML file. Before, the HTML file referred to
   pictures that did not exist (pharmaverse/rtflite#301).
 - [`write_html()`](https://merck.github.io/r2rtf/reference/write_html.md)
+  writes all lines of a title, subline, footnote, or source if they have
+  different values of an argument, such as
+  `text_justification = c("l", "c")`, and the text after a `\par`.
+  Before, only the first line was in the HTML file, and `C:\params` was
+  displayed as `C:\cellams`.
+- [`write_html()`](https://merck.github.io/r2rtf/reference/write_html.md)
   does not write an empty file in R 3.5 (pharmaverse/rtflite#301).
 - [`write_rtf()`](https://merck.github.io/r2rtf/reference/write_rtf.md)
   writes a valid document for the result of `rtf_encode(verbose = TRUE)`
