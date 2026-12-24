@@ -80,7 +80,8 @@
 <span>  pageby_header <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  pageby_row <span class="op">=</span> <span class="st">"column"</span>,</span>
 <span>  subline_by <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  last_row <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>  last_row <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  rows_per_page <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -303,6 +304,16 @@ or 'first_row'.</p></dd>
 <dd><p>A boolean value to indicate whether the table contains the last row of the
 final table.</p></dd>
 
+
+<dt id="arg-rows-per-page">rows_per_page<a class="anchor" aria-label="anchor" href="#arg-rows-per-page"></a></dt>
+<dd><p>A numeric vector of the number of table body rows in each page. For example,
+<code>c(5, 6)</code> displays the first 5 rows in page 1 and the next 6 rows in page 2. The last value is used
+for all remaining pages. A page also ends at the end of a section if <code>new_page = TRUE</code> or <code>subline_by</code>
+is used. Section rows of <code>page_by</code> are not counted, including the first row of each section if
+<code>pageby_row = "first_row"</code>. Default is NULL to define pages by <code>nrow</code> in <code><a href="rtf_page.html">rtf_page()</a></code>. If the value is
+not NULL, <code>nrow</code> does not split pages, and there is a warning for pages with more lines than <code>nrow</code>.
+It is not supported in a list of tables.</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
@@ -521,6 +532,12 @@ final table.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> NULL</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Display the first 2 rows in page 1 and the next 4 rows in page 2</span></span></span>
+<span class="r-in"><span><span class="va">r2rtf_tbl1</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">6</span>, <span class="op">]</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span></span>
+<span class="r-in"><span>  <span class="fu">rtf_body</span><span class="op">(</span>rows_per_page <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">4</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="rtf_encode.html">rtf_encode</a></span><span class="op">(</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="write_rtf.html">write_rtf</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"rows_per_page.rtf"</span><span class="op">)</span><span class="op">)</span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
