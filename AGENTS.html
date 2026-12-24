@@ -94,7 +94,7 @@
 <h2 id="recipes">Recipes<a class="anchor" aria-label="anchor" href="#recipes"></a></h2>
 <p><strong>Add or change an argument</strong></p>
 <ol style="list-style-type: decimal"><li>Change the signature and the <code>@param</code> text together. Parameters of several functions are described in <code>R/rtf_footnote.R</code> and inherited.</li>
-<li>Check the value with <code>check_args()</code> and <code>match_arg()</code>.</li>
+<li>Check the value with <code>check_args()</code> and <code>match_arg()</code>, and the number of values with <code>check_size()</code>.</li>
 <li>Store it as an attribute, and use it in the <code>as_rtf_*()</code> function.</li>
 <li>If the attribute has one value for each cell, add it to <code>rtf_subset()</code>.</li>
 <li>Run <code>devtools::document()</code>, add tests, and add an entry to <code>NEWS.md</code>.</li>

@@ -148,11 +148,11 @@ Note:
 
 - The `col_rel_width` in the
   [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md)
-  function controls the relative width of the table body, and of the
-  default column header with the names of the columns. A column header
-  that is created by
-  [`rtf_colheader()`](https://merck.github.io/r2rtf/reference/rtf_colheader.md)
-  has its own `col_rel_width`, as in the next example.
+  function controls the relative width of the table body, and of a
+  column header with the same number of columns. A column header with
+  another number of columns needs its own `col_rel_width` in
+  [`rtf_colheader()`](https://merck.github.io/r2rtf/reference/rtf_colheader.md).
+  By default, its columns have the same width.
 - The total column width is defined in the `col_width` argument of the
   [`rtf_page()`](https://merck.github.io/r2rtf/reference/rtf_page.md)
   function.
@@ -213,7 +213,7 @@ In `rtf_*()` functions such as
 the `text_justification` argument is used to align text. Default is
 `"c"` for center justification. To vary text justification by column,
 use character vector with length of vector equal to number of columns
-displayed (e.g., `c("c","l","r")`).
+(e.g., `c("c","l","r")`).
 
 All possible inputs can be found in the first column of
 `r2rtf:::justification()`.
@@ -266,7 +266,7 @@ r2rtf:::font_format()
 
 Combination of format type are permitted as input (e.g., `"ub"` for bold
 and underlined text). To vary text format by column, use character
-vector with length of vector equal to number of columns displayed (e.g.,
+vector with length of vector equal to number of columns (e.g.,
 `c("i", "u", "ib")`).
 
 Below is an example to make first column in bold and normal for the

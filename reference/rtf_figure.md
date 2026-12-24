@@ -16,11 +16,11 @@ rtf_figure(tbl, fig_width = 5, fig_height = 5, fig_format = NULL)
 
 - fig_width:
 
-  the width of figures in inch
+  the width of figures in inch, one value or one value for each figure
 
 - fig_height:
 
-  the height of figures in inch
+  the height of figures in inch, one value or one value for each figure
 
 - fig_format:
 

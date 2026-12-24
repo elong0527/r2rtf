@@ -79,8 +79,9 @@ respectively:
 - Figure height and width: `fig_height` and `fig_width` arguments in
   `rtf_figure`.
 
-The figure height and width can be set up for each figure in a vector.
-The code below provides an example for these features.
+The figure height and width have one value for all figures, or one value
+for each figure in a vector. The code below provides an example for
+these features.
 
 ``` r
 

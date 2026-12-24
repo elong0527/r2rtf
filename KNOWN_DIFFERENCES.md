@@ -14,6 +14,7 @@ after 2.6.0.
 |----|----|----|----|
 | Location of titles, footnotes, and sources | `page_title`, `page_footnote`, and `page_source` of [`rtf_encode()`](https://merck.github.io/r2rtf/reference/rtf_encode.md) | the same names in `RTFPage` | A document is an object in rtflite |
 | Hyphenation of table cells | not available for [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md) | `text_hyphenation` of `RTFBody` | Each rtflite component has the same text attributes |
+| Number of values for a table with `page_by` or `subline_by` | one value for each column of the data. Only `col_rel_width` can leave out the columns that are not displayed | also one value for each displayed column | Vectors in r2rtf are matched to the columns of the data frame ([\#298](https://github.com/pharmaverse/rtflite/issues/298)) |
 | Unknown arguments | an error of R | an error of the component | Design of the languages |
 
 ## Option values

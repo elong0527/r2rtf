@@ -86,32 +86,36 @@
 <dd><p>A character string that uses " | " to separate column names. If it is NULL
 or "", there is no customized column header, and <code><a href="rtf_body.html">rtf_body()</a></code> creates one from
 the names of the columns. Use <code>rtf_body(as_colheader = FALSE)</code> for a table
-without column header.</p></dd>
+without column header. A customized column header replaces the one of
+<code><a href="rtf_body.html">rtf_body()</a></code>, also if <code>rtf_colheader()</code> is called after <code><a href="rtf_body.html">rtf_body()</a></code>.</p></dd>
 
 
 <dt id="arg-col-rel-width">col_rel_width<a class="anchor" aria-label="anchor" href="#arg-col-rel-width"></a></dt>
 <dd><p>A Column relative width in a vector e.g. c(2,1,1) refers to 2:1:1.
-Default is NULL for equal column width.</p></dd>
+Default is NULL. Then a header with one cell for each column that is
+displayed in the table has the column widths of <code><a href="rtf_body.html">rtf_body()</a></code>, and any other
+header has equal column width. Columns in <code>page_by</code> and <code>subline_by</code> are
+not displayed as columns.</p></dd>
 
 
 <dt id="arg-border-left">border_left<a class="anchor" aria-label="anchor" href="#arg-border-left"></a></dt>
-<dd><p>Left border type. To vary left border by column, use
-character vector with length of vector equal to number of columns displayed
+<dd><p>Left border type. To vary left border by column or by line of a footnote or source, use
+character vector with length of vector equal to number of columns or lines
 e.g. c("single","single","single"). All possible input can be found in
 <code>r2rtf:::border_type()$name</code>. The names "dotted", "dashed", "small-dash",
 "dash-dotted", and "dash-dot-dotted" of the Python package rtflite are also accepted.</p></dd>
 
 
 <dt id="arg-border-right">border_right<a class="anchor" aria-label="anchor" href="#arg-border-right"></a></dt>
-<dd><p>Right border type. To vary right border by column, use
-character vector with length of vector equal to number of columns displayed
+<dd><p>Right border type. To vary right border by column or by line of a footnote or source, use
+character vector with length of vector equal to number of columns or lines
 e.g. c("single","single","single"). All possible input can be found in
 <code>r2rtf:::border_type()$name</code>.</p></dd>
 
 
 <dt id="arg-border-top">border_top<a class="anchor" aria-label="anchor" href="#arg-border-top"></a></dt>
-<dd><p>Top border type. To vary top border by column, use
-character vector with length of vector equal to number of columns displayed
+<dd><p>Top border type. To vary top border by column or by line of a footnote or source, use
+character vector with length of vector equal to number of columns or lines
 e.g. c("single","single","single"). If it is the first row in a table for this
 page, the top border is set to "double" otherwise the border is set to "single".
 All possible input can be found in <code>r2rtf:::border_type()$name</code>.</p></dd>
@@ -119,36 +123,36 @@ All possible input can be found in <code>r2rtf:::border_type()$name</code>.</p><
 
 <dt id="arg-border-bottom">border_bottom<a class="anchor" aria-label="anchor" href="#arg-border-bottom"></a></dt>
 <dd><p>Bottom border type.
-To vary bottom border by column, use character vector with length of vector
-equal to number of columns displayed e.g. c("single","single","single").
+To vary bottom border by column or by line of a footnote or source, use character vector with length of vector
+equal to number of columns or lines e.g. c("single","single","single").
 All possible input can be found in <code>r2rtf:::border_type()$name</code>.</p></dd>
 
 
 <dt id="arg-border-color-left">border_color_left<a class="anchor" aria-label="anchor" href="#arg-border-color-left"></a></dt>
 <dd><p>Left border color type. Default is NULL for black. To vary left
-border color by column, use character vector with length of vector
-equal to number of columns displayed e.g. c("white","red","blue").
+border color by column or by line of a footnote or source, use character vector with length of vector
+equal to number of columns or lines e.g. c("white","red","blue").
 All possible input can be found in <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">grDevices::colors()</a></code>.</p></dd>
 
 
 <dt id="arg-border-color-right">border_color_right<a class="anchor" aria-label="anchor" href="#arg-border-color-right"></a></dt>
 <dd><p>Right border color type. Default is NULL for black. To vary right
-border color by column, use character vector with length of vector
-equal to number of columns displayed e.g. c("white","red","blue").
+border color by column or by line of a footnote or source, use character vector with length of vector
+equal to number of columns or lines e.g. c("white","red","blue").
 All possible input can be found in <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">grDevices::colors()</a></code>.</p></dd>
 
 
 <dt id="arg-border-color-top">border_color_top<a class="anchor" aria-label="anchor" href="#arg-border-color-top"></a></dt>
 <dd><p>Top border color type. Default is NULL for black. To vary top
-border color by column, use character vector with length of vector
-equal to number of columns displayed e.g. c("white","red","blue").
+border color by column or by line of a footnote or source, use character vector with length of vector
+equal to number of columns or lines e.g. c("white","red","blue").
 All possible input can be found in <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">grDevices::colors()</a></code>.</p></dd>
 
 
 <dt id="arg-border-color-bottom">border_color_bottom<a class="anchor" aria-label="anchor" href="#arg-border-color-bottom"></a></dt>
 <dd><p>Bottom border color type. Default is NULL for black. To vary bottom
-border color by column, use character vector with length of vector
-equal to number of columns displayed e.g. c("white","red","blue").
+border color by column or by line of a footnote or source, use character vector with length of vector
+equal to number of columns or lines e.g. c("white","red","blue").
 All possible input can be found in <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">grDevices::colors()</a></code>.</p></dd>
 
 
@@ -179,8 +183,8 @@ The lines of <code>page_by</code> labels are always calculated.</p></dd>
 
 <dt id="arg-text-font">text_font<a class="anchor" aria-label="anchor" href="#arg-text-font"></a></dt>
 <dd><p>Text font type. Default is 1 for Times New Roman. To vary text font type
-by column, use numeric vector with length of vector equal to number of
-columns displayed e.g. c(1,2,3).All possible input can be found
+by column or by line of text, use numeric vector with length of vector equal to number of
+columns or lines e.g. c(1,2,3).All possible input can be found
 in <code>r2rtf:::font_type()$type</code>.
 The width of text, which is used for page breaks, is measured with Times New
 Roman for Calibri, Symbol, and SimSun, and with Arial for Helvetica, Georgia,
@@ -190,35 +194,35 @@ and Cambria.</p></dd>
 <dt id="arg-text-format">text_format<a class="anchor" aria-label="anchor" href="#arg-text-format"></a></dt>
 <dd><p>Text format type. Default is NULL for normal. Combination of format type
 are permitted as input for e.g. "ub" for bold and underlined text. To vary
-text format by column, use character vector with length of vector equal to
-number of columns displayed e.g. c("i","u","ib"). All possible input
+text format by column or by line of text, use character vector with length of vector equal to
+number of columns or lines e.g. c("i","u","ib"). All possible input
 can be found in <code>r2rtf:::font_format()$type</code>.</p></dd>
 
 
 <dt id="arg-text-font-size">text_font_size<a class="anchor" aria-label="anchor" href="#arg-text-font-size"></a></dt>
-<dd><p>Text font size.  To vary text font size by column, use
-numeric vector with length of vector equal to number of columns
-displayed e.g. c(9,20,40).</p></dd>
+<dd><p>Text font size.  To vary text font size by column or by line of text, use
+numeric vector with length of vector equal to number of columns or lines
+e.g. c(9,20,40).</p></dd>
 
 
 <dt id="arg-text-color">text_color<a class="anchor" aria-label="anchor" href="#arg-text-color"></a></dt>
-<dd><p>Text color type. Default is NULL for black. To vary text color by column,
-use character vector with length of vector equal to number of columns
-displayed e.g. c("white","red","blue"). All possible input can be found
+<dd><p>Text color type. Default is NULL for black. To vary text color by column or by line of text,
+use character vector with length of vector equal to number of columns or lines
+e.g. c("white","red","blue"). All possible input can be found
 in <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">grDevices::colors()</a></code>.</p></dd>
 
 
 <dt id="arg-text-background-color">text_background_color<a class="anchor" aria-label="anchor" href="#arg-text-background-color"></a></dt>
 <dd><p>Text background color type. Default is NULL for white. To vary
-text color by column, use character vector with length of vector
-equal to number of columns displayed e.g. c("white","red","blue").
+text color by column or by line of text, use character vector with length of vector
+equal to number of columns or lines e.g. c("white","red","blue").
 All possible input can be found in <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">grDevices::colors()</a></code>.</p></dd>
 
 
 <dt id="arg-text-justification">text_justification<a class="anchor" aria-label="anchor" href="#arg-text-justification"></a></dt>
 <dd><p>Justification type for text. The default value is in the usage above.
-To vary text justification by column, use character vector with
-length of vector equal to number of columns displayed e.g. c("c","l","r").
+To vary text justification by column or by line of text, use character vector with
+length of vector equal to number of columns or lines e.g. c("c","l","r").
 All possible input can be found in <code>r2rtf:::justification()$type</code>.
 The type "d" is the same as "j" (justified). It does not align numbers
 at the decimal point.</p></dd>
@@ -265,6 +269,12 @@ are displayed as they are. Write <code>"\\_"</code> or <code>"\\^"</code> in a s
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>The same data frame <code>tbl</code> with additional attributes for table column header.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>All arguments for text and borders have one value, or one value for each column of the header.
+<code>cell_height</code>, <code>cell_justification</code>, and <code>text_space</code> have one value. Any other number of values
+is an error.</p>
     </div>
     <div class="section level2">
     <h2 id="specification">Specification<a class="anchor" aria-label="anchor" href="#specification"></a></h2>

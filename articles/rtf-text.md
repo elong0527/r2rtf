@@ -120,16 +120,9 @@ r2rtf:::write_rtf_para(res, "rtf/text-font-size-1.rtf")
 
 ``` r
 
-res <- r2rtf:::rtf_paragraph(r2rtf:::rtf_text(text,
+res <- r2rtf:::rtf_paragraph(r2rtf:::rtf_text(rep(text[1], 7),
   format = c("b", "i", "bi", "^", "_", "u", "s")
 ))
-```
-
-    ## Warning in matrix(text_rtf, nrow = nrow(text), ncol = ncol(text)): data length
-    ## [7] is not a sub-multiple or multiple of the number of rows [5]
-
-``` r
-
 r2rtf:::write_rtf_para(res, "rtf/text-format-1.rtf")
 ```
 
@@ -137,16 +130,9 @@ r2rtf:::write_rtf_para(res, "rtf/text-format-1.rtf")
 
 ``` r
 
-res <- r2rtf:::rtf_paragraph(r2rtf:::rtf_text(text,
+res <- r2rtf:::rtf_paragraph(r2rtf:::rtf_text(rep(text[1], 10),
   font = 1:10
 ))
-```
-
-    ## Warning in matrix(text_rtf, nrow = nrow(text), ncol = ncol(text)): data length
-    ## differs from size of matrix: [10 != 5 x 1]
-
-``` r
-
 r2rtf:::write_rtf_para(res, "rtf/text-font-type.rtf")
 ```
 

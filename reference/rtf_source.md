@@ -47,70 +47,70 @@ rtf_source(
 
 - source:
 
-  A character string.
+  A character vector. Each value is a separate line.
 
 - border_left:
 
-  Left border type. To vary left border by column, use character vector
-  with length of vector equal to number of columns displayed e.g.
-  c("single","single","single"). All possible input can be found in
-  `r2rtf:::border_type()$name`. The names "dotted", "dashed",
-  "small-dash", "dash-dotted", and "dash-dot-dotted" of the Python
-  package rtflite are also accepted.
+  Left border type. To vary left border by column or by line of a
+  footnote or source, use character vector with length of vector equal
+  to number of columns or lines e.g. c("single","single","single"). All
+  possible input can be found in `r2rtf:::border_type()$name`. The names
+  "dotted", "dashed", "small-dash", "dash-dotted", and "dash-dot-dotted"
+  of the Python package rtflite are also accepted.
 
 - border_right:
 
-  Right border type. To vary right border by column, use character
-  vector with length of vector equal to number of columns displayed e.g.
-  c("single","single","single"). All possible input can be found in
-  `r2rtf:::border_type()$name`.
+  Right border type. To vary right border by column or by line of a
+  footnote or source, use character vector with length of vector equal
+  to number of columns or lines e.g. c("single","single","single"). All
+  possible input can be found in `r2rtf:::border_type()$name`.
 
 - border_top:
 
-  Top border type. To vary top border by column, use character vector
-  with length of vector equal to number of columns displayed e.g.
-  c("single","single","single"). If it is the first row in a table for
-  this page, the top border is set to "double" otherwise the border is
-  set to "single". All possible input can be found in
-  `r2rtf:::border_type()$name`.
+  Top border type. To vary top border by column or by line of a footnote
+  or source, use character vector with length of vector equal to number
+  of columns or lines e.g. c("single","single","single"). If it is the
+  first row in a table for this page, the top border is set to "double"
+  otherwise the border is set to "single". All possible input can be
+  found in `r2rtf:::border_type()$name`.
 
 - border_bottom:
 
-  Bottom border type. To vary bottom border by column, use character
-  vector with length of vector equal to number of columns displayed e.g.
-  c("single","single","single"). All possible input can be found in
-  `r2rtf:::border_type()$name`.
+  Bottom border type. To vary bottom border by column or by line of a
+  footnote or source, use character vector with length of vector equal
+  to number of columns or lines e.g. c("single","single","single"). All
+  possible input can be found in `r2rtf:::border_type()$name`.
 
 - border_color_left:
 
   Left border color type. Default is NULL for black. To vary left border
-  color by column, use character vector with length of vector equal to
-  number of columns displayed e.g. c("white","red","blue"). All possible
-  input can be found in
+  color by column or by line of a footnote or source, use character
+  vector with length of vector equal to number of columns or lines e.g.
+  c("white","red","blue"). All possible input can be found in
   [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html).
 
 - border_color_right:
 
   Right border color type. Default is NULL for black. To vary right
-  border color by column, use character vector with length of vector
-  equal to number of columns displayed e.g. c("white","red","blue"). All
-  possible input can be found in
+  border color by column or by line of a footnote or source, use
+  character vector with length of vector equal to number of columns or
+  lines e.g. c("white","red","blue"). All possible input can be found in
   [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html).
 
 - border_color_top:
 
   Top border color type. Default is NULL for black. To vary top border
-  color by column, use character vector with length of vector equal to
-  number of columns displayed e.g. c("white","red","blue"). All possible
-  input can be found in
+  color by column or by line of a footnote or source, use character
+  vector with length of vector equal to number of columns or lines e.g.
+  c("white","red","blue"). All possible input can be found in
   [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html).
 
 - border_color_bottom:
 
   Bottom border color type. Default is NULL for black. To vary bottom
-  border color by column, use character vector with length of vector
-  equal to number of columns displayed e.g. c("white","red","blue"). All
-  possible input can be found in
+  border color by column or by line of a footnote or source, use
+  character vector with length of vector equal to number of columns or
+  lines e.g. c("white","red","blue"). All possible input can be found in
   [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html).
 
 - border_width:
@@ -141,50 +141,52 @@ rtf_source(
 - text_font:
 
   Text font type. Default is 1 for Times New Roman. To vary text font
-  type by column, use numeric vector with length of vector equal to
-  number of columns displayed e.g. c(1,2,3).All possible input can be
-  found in `r2rtf:::font_type()$type`. The width of text, which is used
-  for page breaks, is measured with Times New Roman for Calibri, Symbol,
-  and SimSun, and with Arial for Helvetica, Georgia, and Cambria.
+  type by column or by line of text, use numeric vector with length of
+  vector equal to number of columns or lines e.g. c(1,2,3).All possible
+  input can be found in `r2rtf:::font_type()$type`. The width of text,
+  which is used for page breaks, is measured with Times New Roman for
+  Calibri, Symbol, and SimSun, and with Arial for Helvetica, Georgia,
+  and Cambria.
 
 - text_format:
 
   Text format type. Default is NULL for normal. Combination of format
   type are permitted as input for e.g. "ub" for bold and underlined
-  text. To vary text format by column, use character vector with length
-  of vector equal to number of columns displayed e.g. c("i","u","ib").
-  All possible input can be found in `r2rtf:::font_format()$type`.
+  text. To vary text format by column or by line of text, use character
+  vector with length of vector equal to number of columns or lines e.g.
+  c("i","u","ib"). All possible input can be found in
+  `r2rtf:::font_format()$type`.
 
 - text_font_size:
 
-  Text font size. To vary text font size by column, use numeric vector
-  with length of vector equal to number of columns displayed e.g.
-  c(9,20,40).
+  Text font size. To vary text font size by column or by line of text,
+  use numeric vector with length of vector equal to number of columns or
+  lines e.g. c(9,20,40).
 
 - text_color:
 
   Text color type. Default is NULL for black. To vary text color by
-  column, use character vector with length of vector equal to number of
-  columns displayed e.g. c("white","red","blue"). All possible input can
-  be found in
+  column or by line of text, use character vector with length of vector
+  equal to number of columns or lines e.g. c("white","red","blue"). All
+  possible input can be found in
   [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html).
 
 - text_background_color:
 
   Text background color type. Default is NULL for white. To vary text
-  color by column, use character vector with length of vector equal to
-  number of columns displayed e.g. c("white","red","blue"). All possible
-  input can be found in
+  color by column or by line of text, use character vector with length
+  of vector equal to number of columns or lines e.g.
+  c("white","red","blue"). All possible input can be found in
   [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html).
 
 - text_justification:
 
   Justification type for text. The default value is in the usage above.
-  To vary text justification by column, use character vector with length
-  of vector equal to number of columns displayed e.g. c("c","l","r").
-  All possible input can be found in `r2rtf:::justification()$type`. The
-  type "d" is the same as "j" (justified). It does not align numbers at
-  the decimal point.
+  To vary text justification by column or by line of text, use character
+  vector with length of vector equal to number of columns or lines e.g.
+  c("c","l","r"). All possible input can be found in
+  `r2rtf:::justification()$type`. The type "d" is the same as "j"
+  (justified). It does not align numbers at the decimal point.
 
 - text_indent_first:
 
@@ -233,6 +235,16 @@ rtf_source(
 
 the same data frame `tbl` with additional attributes for data source of
 a table
+
+## Details
+
+All arguments for text and borders have one value, or one value for each
+line of the source. Any other number of values is an error. The lines
+are one paragraph. If they have different values of
+`text_justification`, an indentation, or a space, each line is a
+paragraph. If `as_table = TRUE`, the lines are displayed in one table
+cell. If the lines have an indentation, or different values of an
+argument, each line is a row of the table.
 
 ## Specification
 
