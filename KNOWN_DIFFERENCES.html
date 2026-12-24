@@ -107,6 +107,26 @@
 <td>not available</td>
 <td>available</td>
 <td>It joins DOCX files without Word fields</td>
+</tr><tr><td>Search for LibreOffice</td>
+<td>names with a version, such as <code>libreoffice24.8</code>, before <code>libreoffice</code> and <code>soffice</code>. The version is not checked for the path in the option</td>
+<td>names with a version after <code>soffice</code> and <code>libreoffice</code>. The version is always checked</td>
+<td>Behavior of earlier versions</td>
+</tr><tr><td>Time limit of a conversion</td>
+<td>no limit</td>
+<td>120 seconds. <code>LibreOfficeConverter(timeout=None)</code> has no limit</td>
+<td>A conversion that does not end is an error in rtflite</td>
+</tr><tr><td>File of <code><a href="reference/write_rtf.html">write_rtf()</a></code>
+</td>
+<td>also a connection, or <code>""</code> for the console</td>
+<td>the path of a file</td>
+<td>Usual way in each language</td>
+</tr><tr><td>Figures</td>
+<td>
+<code><a href="reference/rtf_figure.html">rtf_figure()</a></code> has the content of the files, which is the result of <code><a href="reference/rtf_read_figure.html">rtf_read_figure()</a></code>
+</td>
+<td>
+<code>RTFFigure</code> has the paths of the files</td>
+<td>A document is one object in rtflite, which reads the files</td>
 </tr></tbody></table></div>
 <div class="section level2">
 <h2 id="values-of-arguments">Values of arguments<a class="anchor" aria-label="anchor" href="#values-of-arguments"></a></h2>
@@ -155,6 +175,21 @@
 <td>the same as <code>"page_margin"</code>
 </td>
 <td>Earlier name in rtflite</td>
+</tr><tr><td>Text and border attributes of a table, with a value for each row or cell</td>
+<td>a matrix, or a vector with the values of all cells, row by row. There is no form with one value for each row</td>
+<td>a list for each row, or a tuple with one value for each row</td>
+<td>Python has lists and tuples</td>
+</tr><tr><td>No <code>text</code> in <code><a href="reference/rtf_page_footer.html">rtf_page_footer()</a></code> and <code><a href="reference/rtf_subline.html">rtf_subline()</a></code>
+</td>
+<td>an error</td>
+<td>
+<code>RTFPageFooter()</code> and <code>RTFSubline()</code> display nothing</td>
+<td>
+<code>None</code> is a value that is not set in rtflite</td>
+</tr><tr><td>Two columns of the data with the same name</td>
+<td>displayed</td>
+<td>an error</td>
+<td>Columns of polars data frames have different names</td>
 </tr></tbody></table></div>
 <div class="section level2">
 <h2 id="text">Text<a class="anchor" aria-label="anchor" href="#text"></a></h2>
@@ -183,6 +218,21 @@
 <td><code>100000</code></td>
 <td>Text of the language. Format numbers before <code><a href="reference/rtf_body.html">rtf_body()</a></code>
 </td>
+</tr><tr><td>Small numbers</td>
+<td><code>1e-04</code></td>
+<td><code>0.0001</code></td>
+<td>Text of the language</td>
+</tr><tr><td>Floating-point numbers with more than 18 digits</td>
+<td>an exponent or all digits, such as <code>1234567890123456768</code>
+</td>
+<td>always an exponent, such as <code>1.23456789012346e+18</code>
+</td>
+<td>Text of the language</td>
+</tr><tr><td>Durations</td>
+<td>a number without its unit, such as <code>1.5</code>
+</td>
+<td><code>1:30:00</code></td>
+<td>Text of the language</td>
 </tr></tbody></table></div>
 <div class="section level2">
 <h2 id="output">Output<a class="anchor" aria-label="anchor" href="#output"></a></h2>
@@ -226,6 +276,16 @@
 <code>RTFColumnHeader()</code> is this header, also below another one. <code>RTFColumnHeader(text="")</code> displays no header</td>
 <td>
 <code>rtf_body(as_colheader = FALSE)</code> displays no header in r2rtf</td>
+</tr><tr><td><code>rtf_colheader(character(0))</code></td>
+<td>the header with the names of the columns, if the table has no other header</td>
+<td>
+<code>RTFColumnHeader(text=[])</code> displays no header</td>
+<td>
+<code>rtf_body(as_colheader = FALSE)</code> displays no header in r2rtf</td>
+</tr><tr><td><code><a href="reference/write_html.html">write_html()</a></code></td>
+<td>titles, footnotes, page headers, and other paragraphs are rows of a table, and the height of lines is removed</td>
+<td>the output of LibreOffice is not changed</td>
+<td>Behavior of earlier versions</td>
 </tr><tr><td>Width of Calibri, Georgia, and Cambria, which is used for page breaks</td>
 <td>Calibri is measured with Times New Roman, the others with Arial</td>
 <td>measured with fonts of the same width</td>

@@ -255,7 +255,7 @@ r2rtf:::as_rtf_init() %>% cat()
 
 head(iris) %>%
   rtf_page() %>%
-  r2rtf::as_rtf_margin() %>%
+  r2rtf:::as_rtf_margin() %>%
   cat()
 ```
 
@@ -263,7 +263,7 @@ head(iris) %>%
 
 ``` r
 
-r2rtf::as_rtf_new_page() %>% cat()
+r2rtf:::as_rtf_new_page() %>% cat()
 ```
 
 `r2rtf:::as_rtf_page()` define a page width (`\paperw`) and
@@ -321,7 +321,7 @@ head(iris) %>%
 ``` r
 
 head(iris) %>%
-  rtf_title("example") %>%
+  rtf_body() %>%
   r2rtf:::as_rtf_table() %>%
   cat()
 ```

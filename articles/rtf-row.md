@@ -1,11 +1,14 @@
 # RTF Examples for Controlling Table Details
 
-This vignette documents how to use `.rtf_row` to customize table in
-details. All output tables are saved in the `vignettes/rtf` folder.
+This vignette documents how to use
+[`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md) to
+customize table in details. All output tables are saved in the
+`vignettes/rtf` folder.
 
 ## Border Type
 
-`.rtf_row` supports 16 different types of border as listed below.
+[`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md)
+supports 16 different types of border as listed below.
 
 ``` r
 
@@ -37,11 +40,13 @@ db %>%
   write_rtf("rtf/border-type.rtf")
 ```
 
-For each cell, the top border and left border is defined in each cell.
-The right border only defined in last column. The bottom border only
-defined in last row. This example show that top border and left border
-type are used for all cell border as single. Only last column use right
-border as double. Only last row use bottom border as dash line.
+The top, left, and bottom borders are defined for each cell. The right
+border is only defined for the last column. This example uses a dashed
+line for the top border and a double line for the left border of each
+cell, and a single line for the right border of the last column. The
+first and last line of the table are double lines, which is the default
+of `border_first` and `border_last` in
+[`rtf_page()`](https://merck.github.io/r2rtf/reference/rtf_page.md).
 
 ``` r
 
@@ -146,8 +151,9 @@ rtf_db %>%
 
 ## Cell Justification
 
-The table cell allow to be left, center or right justified. the cell is
-also allow to align by decimal.
+The text of a table cell can be left, center, or right justified, or
+justified on both sides (`"j"`). The type `"d"` is the same as `"j"`. It
+does not align numbers at the decimal point.
 
 The numeric display example keeps calculations unrounded until display.
 `r2rtf:::format_fixed_ties_away()` then applies ties-away-from-zero
@@ -189,8 +195,12 @@ db[, rep(1, 4)] %>%
 
 Column width is determined by width ratio between the row using
 `col_rel_width`. The default is to have the same width for each column.
-The actual width is calculate with actual width `col_total_width`. The
-default value of `col_total_width` is page_width divided by 1.4.
+The actual width is calculated with the total width of the table, which
+is the `col_width` argument in
+[`rtf_page()`](https://merck.github.io/r2rtf/reference/rtf_page.md). The
+default value of `col_width` is the page width minus 2.25 inches for
+portrait and 2.5 inches for landscape pages, which is 6.25 and 8.5
+inches for the default page size.
 
 This example shows the default setting
 
@@ -216,8 +226,10 @@ iris %>%
 
 ## Text Appearance
 
-The `.rtf_row` function allow **bold**, *italics*, ~~strikethrough~~,
-underline and any combinations of them.
+The `text_format` argument in
+[`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md)
+allows **bold**, *italics*, ~~strikethrough~~, underline and any
+combinations of them.
 
 ``` r
 

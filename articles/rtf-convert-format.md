@@ -75,11 +75,12 @@ The internal `r2rtf:::rtf_convert_format()` function provides more
 control for batch processing of existing RTF files.
 
 By default, `r2rtf:::rtf_convert_format` converts RTF files to PDF
-format. The PDF file will be saved in the same folder with same file
-name by default.
-
-In the example below, `ae_example.pdf` will be created in the same
+format. The PDF file will be saved in the working directory with the
+same file name by default. Use the `output_dir` argument for another
 folder.
+
+In the example below, `ae_example.pdf` will be created in the working
+directory, and not in the `rtf` folder.
 
 ``` r
 
@@ -90,7 +91,7 @@ r2rtf:::rtf_convert_format(input = "rtf/ae_example.rtf")
 
 ``` r
 
-r2rtf:::rtf_convert_format(input = list.files("rtf", pattern = "*.rtf"))
+r2rtf:::rtf_convert_format(input = list.files("rtf", pattern = "*.rtf", full.names = TRUE))
 ```
 
 - The `format` argument allows you to specify output format as `pdf`,

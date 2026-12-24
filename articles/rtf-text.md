@@ -2,8 +2,7 @@
 
 This vignette documents how to use `rtf_text` and `rtf_paragraph` to
 customize text and paragraph in details. All output tables are saved in
-the `vignettes/rtf` folder and assembled in
-`vignettes/r2rtf_examples.docx` document.
+the `vignettes/rtf` folder.
 
 ``` r
 

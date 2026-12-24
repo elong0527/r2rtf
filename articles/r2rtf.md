@@ -211,9 +211,17 @@ In `rtf_*()` functions such as
 [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md),
 [`rtf_footnote()`](https://merck.github.io/r2rtf/reference/rtf_footnote.md),
 the `text_justification` argument is used to align text. Default is
-`"c"` for center justification. To vary text justification by column,
-use character vector with length of vector equal to number of columns
-(e.g., `c("c","l","r")`).
+`"c"` for center justification in most functions. It is `"l"` for left
+justification in
+[`rtf_footnote()`](https://merck.github.io/r2rtf/reference/rtf_footnote.md)
+and
+[`rtf_subline()`](https://merck.github.io/r2rtf/reference/rtf_subline.md),
+and for the columns in `page_by` and `subline_by` of
+[`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md), and
+`"r"` for right justification in
+[`rtf_page_header()`](https://merck.github.io/r2rtf/reference/rtf_page_header.md).
+To vary text justification by column, use character vector with length
+of vector equal to number of columns (e.g., `c("c","l","r")`).
 
 All possible inputs can be found in the first column of
 `r2rtf:::justification()`.
@@ -641,7 +649,7 @@ function to group/separate table by single cell row with assigned
 
 A row header will be generated at the beginning of each `page_by` group.
 
-If `new_page = TRUE`, different values of `group_by` will be broken into
+If `new_page = TRUE`, different values of `page_by` will be broken into
 different pages. Default is `FALSE`.
 
 Below example showed using treatment group as `page_by` variable.

@@ -271,9 +271,14 @@ pages, column header will repeat at each page by default.</p>
 <p>In <code>rtf_*()</code> functions such as <code><a href="../reference/rtf_body.html">rtf_body()</a></code>,
 <code><a href="../reference/rtf_footnote.html">rtf_footnote()</a></code>, the <code>text_justification</code>
 argument is used to align text. Default is <code>"c"</code> for center
-justification. To vary text justification by column, use character
-vector with length of vector equal to number of columns (e.g.,
-<code>c("c","l","r")</code>).</p>
+justification in most functions. It is <code>"l"</code> for left
+justification in <code><a href="../reference/rtf_footnote.html">rtf_footnote()</a></code> and
+<code><a href="../reference/rtf_subline.html">rtf_subline()</a></code>, and for the columns in <code>page_by</code>
+and <code>subline_by</code> of <code><a href="../reference/rtf_body.html">rtf_body()</a></code>, and
+<code>"r"</code> for right justification in
+<code><a href="../reference/rtf_page_header.html">rtf_page_header()</a></code>. To vary text justification by column,
+use character vector with length of vector equal to number of columns
+(e.g., <code>c("c","l","r")</code>).</p>
 <p>All possible inputs can be found in the first column of
 <code>r2rtf:::justification()</code>.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
@@ -651,7 +656,7 @@ row with assigned <code>page_by</code> variable’s value in it.</p>
 <p>A row header will be generated at the beginning of each
 <code>page_by</code> group.</p>
 <p>If <code>new_page = TRUE</code>, different values of
-<code>group_by</code> will be broken into different pages. Default is
+<code>page_by</code> will be broken into different pages. Default is
 <code>FALSE</code>.</p>
 <p>Below example showed using treatment group as <code>page_by</code>
 variable.</p>
