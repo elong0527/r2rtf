@@ -214,7 +214,9 @@ rtf_colheader(
 
 - text_convert:
 
-  A logical value to convert special characters.
+  A logical value to convert special characters. Write `"\\_"` or
+  `"\\^"` in a string (for example, `"SITE\\_0011"`) to print a literal
+  underscore or caret.
 
 ## Value
 
