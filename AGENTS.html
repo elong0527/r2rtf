@@ -132,7 +132,7 @@
 <div class="section level2">
 <h2 id="pitfalls">Pitfalls<a class="anchor" aria-label="anchor" href="#pitfalls"></a></h2>
 <ul><li>Attributes of a data frame are lost by many functions, for example of dplyr. Change the data before the first <code>rtf_*()</code> function.</li>
-<li>Text widths depend on the graphics device, so page breaks can depend on it as well. Use <code>with_graphics_device()</code> to measure text.</li>
+<li>Text widths must not depend on the open graphics device, because page breaks depend on them. Use <code>with_graphics_device()</code> to measure text.</li>
 </ul></div>
 </div>
 
