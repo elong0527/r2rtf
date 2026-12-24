@@ -173,6 +173,15 @@ for the setting of the program that displays the document.</p></dd>
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>All arguments for text have one value, or one value for each paragraph. Any other number of
 values is an error.</p>
+<p>The page header and page footer are written once for a document, and displayed on each page.
+<code>\\pagenumber_hardcoding</code> is a field with the number of the page, and <code>\\totalpage</code> is the number of
+pages. In a document from <code><a href="assemble_rtf.html">assemble_rtf()</a></code>, they are the page and the pages of the file, so the
+numbers start again. <code>\\pagenumber</code> in the title of this file, and in the files after it, continues
+with these numbers. LibreOffice also counts a blank page between two pages with odd numbers, so
+<code>\\pagefield</code> can be higher than the number of pages. Use only one kind of numbers in the files:
+<code>\\pagenumber</code> and <code>\\pagefield</code>, or <code>\\pagenumber_hardcoding</code> and <code>\\totalpage</code>.</p>
+<p>A list of tables in <code><a href="rtf_encode.html">rtf_encode()</a></code> has one page header and one page footer. Use <code><a href="assemble_rtf.html">assemble_rtf()</a></code> if
+the tables need different ones.</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

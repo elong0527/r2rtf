@@ -68,6 +68,10 @@
 <li>
 <code><a href="../reference/assemble_rtf.html">assemble_rtf()</a></code> and <code><a href="../reference/assemble_docx.html">assemble_docx()</a></code> stop if an input file does not exist, and do not write a file. The message has the names of the missing files. Before, they gave a warning, and the output did not have the missing tables. A directory is not an input file (pharmaverse/rtflite#302).</li>
 <li>
+<code><a href="../reference/assemble_rtf.html">assemble_rtf()</a></code> stops if the end of an input file is missing, for example because the program that wrote it was stopped, or if a brace has no pair. The message has the name of the file (pharmaverse/rtflite#386).</li>
+<li>
+<code><a href="../reference/rtf_encode.html">rtf_encode()</a></code> stops if the tables of a list have different page headers or different page footers, also if only the format is different, because a document has one of each. Use <code><a href="../reference/assemble_rtf.html">assemble_rtf()</a></code> for them. Before, LibreOffice displayed the first one on all pages (pharmaverse/rtflite#349).</li>
+<li>
 <code><a href="../reference/write_rtf.html">write_rtf()</a></code>, <code><a href="../reference/write_docx.html">write_docx()</a></code>, <code><a href="../reference/write_html.html">write_html()</a></code>, and <code><a href="../reference/write_pdf.html">write_pdf()</a></code> stop if the text does not start with <code>{\rtf</code>, for example because <code><a href="../reference/rtf_encode.html">rtf_encode()</a></code> is missing. Before, they wrote the values of the table as text (pharmaverse/rtflite#304).</li>
 <li>
 <code><a href="../reference/rtf_rich_text.html">rtf_rich_text()</a></code> stops if there is no space after a tag, as in <code>{.emph}</code> and <code>{.strong, a}</code>, or if a text with a tag has a brace without a pair. It also stops if <code>text</code> is not text, or if a name or value of <code>theme</code> is not valid. The values of a style need a name, so <code>list(.big = 10)</code> is an error. The message has the name of the argument or the style (pharmaverse/rtflite#313).</li>
@@ -121,6 +125,7 @@
 <code><a href="../reference/rtf_rich_text.html">rtf_rich_text()</a></code> only replaces the tags, and the component that displays the text converts LaTeX commands and shortcuts, if <code>text_convert</code> is <code>TRUE</code>. Before, text was converted twice, so the underscore of <code>{.emph SITE\_01}</code> was a subscript (pharmaverse/rtflite#291).</li>
 <li>
 <code><a href="../reference/rtf_rich_text.html">rtf_rich_text()</a></code> writes attributes in the same order as rtflite: font, font size, formats, text color, and background color. A style without attributes writes <code>{\uc1 text}</code> (pharmaverse/rtflite#313).</li>
+<li>The page header and page footer are written once for a document, and not for each page. <code>\pagenumber_hardcoding</code> is a field in them. Before, LibreOffice displayed the number of the first page on all pages, also in the files of <code><a href="../reference/write_pdf.html">write_pdf()</a></code> and <code><a href="../reference/write_docx.html">write_docx()</a></code>. In a document from <code><a href="../reference/assemble_rtf.html">assemble_rtf()</a></code>, the page numbers start again in a file with this field, so <code>\pagenumber</code> in the files after it is not the page of the document. With <code>verbose = TRUE</code>, <code>page</code> and <code>margin</code> of <code><a href="../reference/rtf_encode.html">rtf_encode()</a></code> have one value for each page (pharmaverse/rtflite#349).</li>
 <li>
 <code><a href="../reference/assemble_rtf.html">assemble_rtf()</a></code> writes each file as a section with its own page size, orientation, margins, page header, and page footer. Before, all pages had the orientation of the last file and the page header of the first file (pharmaverse/rtflite#265). A section that starts with a table has empty lines of 1 point before it, because LibreOffice needs them to display the sections.</li>
 <li>The width of text in Courier New, Georgia, and Symbol (<code>text_font</code> 9, 7, and 10) is close to the real width. Before, Courier New was measured 13% too narrow. This changes page breaks of tables with these fonts (pharmaverse/rtflite#269).</li>
@@ -164,6 +169,8 @@
 <li>Find LibreOffice with the name <code>soffice</code> or any version number. The option <code>r2rtf.libreoffice</code> sets its path (pharmaverse/rtflite#260).</li>
 <li>
 <code><a href="../reference/write_rtf.html">write_rtf()</a></code> creates the directory of the file (pharmaverse/rtflite#260).</li>
+<li>
+<code><a href="../reference/assemble_rtf.html">assemble_rtf()</a></code> displays characters that are not ASCII in files of earlier versions, for example <code>café</code>, if the file is in UTF-8. LibreOffice displays other characters in the single file (pharmaverse/rtflite#386).</li>
 <li>
 <code><a href="../reference/assemble_rtf.html">assemble_rtf()</a></code> combines files of rtflite, also if they have different color tables or landscape pages. If an input file is not an RTF document of r2rtf or rtflite, the message has its name (pharmaverse/rtflite#339).</li>
 </ul></div>
@@ -240,6 +247,10 @@
 <code><a href="../reference/write_html.html">write_html()</a></code> writes figures into the HTML file. Before, the HTML file referred to pictures that did not exist (pharmaverse/rtflite#301).</li>
 <li>
 <code><a href="../reference/write_html.html">write_html()</a></code> does not write an empty file in R 3.5 (pharmaverse/rtflite#301).</li>
+<li>
+<code><a href="../reference/write_rtf.html">write_rtf()</a></code> writes a valid document for the result of <code>rtf_encode(verbose = TRUE)</code> (pharmaverse/rtflite#386).</li>
+<li>
+<code><a href="../reference/write_docx.html">write_docx()</a></code>, <code><a href="../reference/write_html.html">write_html()</a></code>, and <code><a href="../reference/write_pdf.html">write_pdf()</a></code> can run at the same time in the processes of <code><a href="https://rdrr.io/r/parallel/mclapply.html" class="external-link">parallel::mclapply()</a></code> (pharmaverse/rtflite#386).</li>
 <li>
 <code><a href="../reference/write_docx.html">write_docx()</a></code> and <code><a href="../reference/write_html.html">write_html()</a></code> only write the output file. Before, <code>write_html(x, "a.htm")</code> deleted the file <code>a.html</code> in the same directory (pharmaverse/rtflite#301).</li>
 <li>

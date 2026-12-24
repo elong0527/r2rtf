@@ -64,6 +64,17 @@
   message has the names of the missing files. Before, they gave a
   warning, and the output did not have the missing tables. A directory
   is not an input file (pharmaverse/rtflite#302).
+- [`assemble_rtf()`](https://merck.github.io/r2rtf/reference/assemble_rtf.md)
+  stops if the end of an input file is missing, for example because the
+  program that wrote it was stopped, or if a brace has no pair. The
+  message has the name of the file (pharmaverse/rtflite#386).
+- [`rtf_encode()`](https://merck.github.io/r2rtf/reference/rtf_encode.md)
+  stops if the tables of a list have different page headers or different
+  page footers, also if only the format is different, because a document
+  has one of each. Use
+  [`assemble_rtf()`](https://merck.github.io/r2rtf/reference/assemble_rtf.md)
+  for them. Before, LibreOffice displayed the first one on all pages
+  (pharmaverse/rtflite#349).
 - [`write_rtf()`](https://merck.github.io/r2rtf/reference/write_rtf.md),
   [`write_docx()`](https://merck.github.io/r2rtf/reference/write_docx.md),
   [`write_html()`](https://merck.github.io/r2rtf/reference/write_html.md),
@@ -238,6 +249,20 @@
   writes attributes in the same order as rtflite: font, font size,
   formats, text color, and background color. A style without attributes
   writes `{\uc1 text}` (pharmaverse/rtflite#313).
+- The page header and page footer are written once for a document, and
+  not for each page. `\pagenumber_hardcoding` is a field in them.
+  Before, LibreOffice displayed the number of the first page on all
+  pages, also in the files of
+  [`write_pdf()`](https://merck.github.io/r2rtf/reference/write_pdf.md)
+  and
+  [`write_docx()`](https://merck.github.io/r2rtf/reference/write_docx.md).
+  In a document from
+  [`assemble_rtf()`](https://merck.github.io/r2rtf/reference/assemble_rtf.md),
+  the page numbers start again in a file with this field, so
+  `\pagenumber` in the files after it is not the page of the document.
+  With `verbose = TRUE`, `page` and `margin` of
+  [`rtf_encode()`](https://merck.github.io/r2rtf/reference/rtf_encode.md)
+  have one value for each page (pharmaverse/rtflite#349).
 - [`assemble_rtf()`](https://merck.github.io/r2rtf/reference/assemble_rtf.md)
   writes each file as a section with its own page size, orientation,
   margins, page header, and page footer. Before, all pages had the
@@ -345,6 +370,10 @@
   option `r2rtf.libreoffice` sets its path (pharmaverse/rtflite#260).
 - [`write_rtf()`](https://merck.github.io/r2rtf/reference/write_rtf.md)
   creates the directory of the file (pharmaverse/rtflite#260).
+- [`assemble_rtf()`](https://merck.github.io/r2rtf/reference/assemble_rtf.md)
+  displays characters that are not ASCII in files of earlier versions,
+  for example `café`, if the file is in UTF-8. LibreOffice displays
+  other characters in the single file (pharmaverse/rtflite#386).
 - [`assemble_rtf()`](https://merck.github.io/r2rtf/reference/assemble_rtf.md)
   combines files of rtflite, also if they have different color tables or
   landscape pages. If an input file is not an RTF document of r2rtf or
@@ -512,6 +541,16 @@
   pictures that did not exist (pharmaverse/rtflite#301).
 - [`write_html()`](https://merck.github.io/r2rtf/reference/write_html.md)
   does not write an empty file in R 3.5 (pharmaverse/rtflite#301).
+- [`write_rtf()`](https://merck.github.io/r2rtf/reference/write_rtf.md)
+  writes a valid document for the result of `rtf_encode(verbose = TRUE)`
+  (pharmaverse/rtflite#386).
+- [`write_docx()`](https://merck.github.io/r2rtf/reference/write_docx.md),
+  [`write_html()`](https://merck.github.io/r2rtf/reference/write_html.md),
+  and
+  [`write_pdf()`](https://merck.github.io/r2rtf/reference/write_pdf.md)
+  can run at the same time in the processes of
+  [`parallel::mclapply()`](https://rdrr.io/r/parallel/mclapply.html)
+  (pharmaverse/rtflite#386).
 - [`write_docx()`](https://merck.github.io/r2rtf/reference/write_docx.md)
   and
   [`write_html()`](https://merck.github.io/r2rtf/reference/write_html.md)

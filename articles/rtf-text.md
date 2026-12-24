@@ -295,7 +295,9 @@ assemble_rtf(
 across document) - Use when: You need absolute document page numbers -
 Behavior: When combining tables with
 [`assemble_rtf()`](https://merck.github.io/r2rtf/reference/assemble_rtf.md),
-pages continue numbering across all tables
+pages continue numbering across all tables. If a file has
+`\pagenumber_hardcoding` in its page header or page footer, the numbers
+start again in this file, and the files after it continue with them
 
 **`\pagenumber_hardcoding` (Hardcoded Table Pages):** - Shows: Table 1
 displays “1/3, 2/3, 3/3”, Table 2 displays “1/1” (each restarts) - Use

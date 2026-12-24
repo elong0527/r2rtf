@@ -369,8 +369,10 @@ counter works within a single table.</p>
 <p><strong><code>\pagenumber</code> (Dynamic Field):</strong> - Shows:
 1, 2, 3, 4, 5, … (continuous across document) - Use when: You need
 absolute document page numbers - Behavior: When combining tables with
-<code><a href="../reference/assemble_rtf.html">assemble_rtf()</a></code>, pages continue numbering across all
-tables</p>
+<code><a href="../reference/assemble_rtf.html">assemble_rtf()</a></code>, pages continue numbering across all tables.
+If a file has <code>\pagenumber_hardcoding</code> in its page header or
+page footer, the numbers start again in this file, and the files after
+it continue with them</p>
 <p><strong><code>\pagenumber_hardcoding</code> (Hardcoded Table
 Pages):</strong> - Shows: Table 1 displays “1/3, 2/3, 3/3”, Table 2
 displays “1/1” (each restarts) - Use when: You need table-relative page
