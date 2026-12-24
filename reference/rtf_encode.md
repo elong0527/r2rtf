@@ -33,13 +33,13 @@ rtf_encode(
 
 - page_footnote:
 
-  A character of title displaying location. Possible values are "first",
-  "last" and "all".
+  A character of footnote displaying location. Possible values are
+  "first", "last" and "all".
 
 - page_source:
 
-  A character of title displaying location. Possible values are "first",
-  "last" and "all".
+  A character of data source displaying location. Possible values are
+  "first", "last" and "all".
 
 - verbose:
 
@@ -47,8 +47,9 @@ rtf_encode(
 
 ## Value
 
-    For \code{rtf_encode}, a vector of RTF code.
-    For \code{write_rtf}, no return value.
+A list of character strings with RTF code: `start`, `body`, and `end`.
+For a table with `verbose = TRUE`, the list has more items for the parts
+of the document.
 
 ## Specification
 
@@ -94,8 +95,7 @@ t2 <- r2rtf_tbl2 %>%
   ) %>%
   rtf_body(
     col_rel_width = c(8, 7, 5),
-    text_justification = c("l", "c", "c"),
-    last_row = FALSE
+    text_justification = c("l", "c", "c")
   )
 # concatenate a list of table and save to an RTF file
 t2 %>%

@@ -18,6 +18,10 @@ utf8Tortf(text)
   character on a keyboard), the character is as is. If the unicode of a
   character is larger or equal to 128, the character will be encoded.
 
+## Value
+
+A character string with RTF code.
+
 ## Specification
 
 The contents of this section are shown in PDF user manual only.

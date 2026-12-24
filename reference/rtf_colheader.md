@@ -34,7 +34,7 @@ rtf_colheader(
   text_space = 1,
   text_space_before = 15,
   text_space_after = 15,
-  text_hyphenation = TRUE,
+  text_hyphenation = FALSE,
   text_convert = TRUE
 )
 ```
@@ -47,8 +47,11 @@ rtf_colheader(
 
 - colheader:
 
-  A character string that uses " \| " to separate column names. Default
-  is NULL for a blank column header.
+  A character string that uses " \| " to separate column names. If it is
+  NULL or "", there is no customized column header, and
+  [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md)
+  creates one from the names of the columns. Use
+  `rtf_body(as_colheader = FALSE)` for a table without column header.
 
 - col_rel_width:
 
@@ -60,7 +63,9 @@ rtf_colheader(
   Left border type. To vary left border by column, use character vector
   with length of vector equal to number of columns displayed e.g.
   c("single","single","single"). All possible input can be found in
-  `r2rtf:::border_type()$name`.
+  `r2rtf:::border_type()$name`. The names "dotted", "dashed",
+  "small-dash", "dash-dotted", and "dash-dot-dotted" of the Python
+  package rtflite are also accepted.
 
 - border_right:
 
@@ -127,13 +132,13 @@ rtf_colheader(
 
 - cell_justification:
 
-  Justification type for cell. All possible input can be found in
-  `r2rtf:::justification()$type`.
+  Justification type for cell. All possible input are "l", "c", and "r".
 
 - cell_vertical_justification:
 
   Vertical justification type for cell. All possible input can be found
-  in `r2rtf:::vertical_justification()$type`.
+  in `r2rtf:::vertical_justification()$type`. The name "center" is the
+  same as "middle".
 
 - cell_nrow:
 
@@ -144,7 +149,9 @@ rtf_colheader(
   Text font type. Default is 1 for Times New Roman. To vary text font
   type by column, use numeric vector with length of vector equal to
   number of columns displayed e.g. c(1,2,3).All possible input can be
-  found in `r2rtf:::font_type()$type`.
+  found in `r2rtf:::font_type()$type`. The width of text, which is used
+  for page breaks, is measured with Times New Roman for Calibri, Symbol,
+  and SimSun, and with Arial for Helvetica, Georgia, and Cambria.
 
 - text_format:
 
@@ -178,10 +185,12 @@ rtf_colheader(
 
 - text_justification:
 
-  Justification type for text. Default is "c" for center justification.
+  Justification type for text. The default value is in the usage above.
   To vary text justification by column, use character vector with length
   of vector equal to number of columns displayed e.g. c("c","l","r").
-  All possible input can be found in `r2rtf:::justification()$type`.
+  All possible input can be found in `r2rtf:::justification()$type`. The
+  type "d" is the same as "j" (justified). It does not align numbers at
+  the decimal point.
 
 - text_indent_first:
 
@@ -197,7 +206,8 @@ rtf_colheader(
 
 - text_space:
 
-  Line space between paragraph in twips. Default is 0.
+  Line space. All possible input are 1 (single, the default), 1.5, and 2
+  (double).
 
 - text_space_before:
 
@@ -210,11 +220,15 @@ rtf_colheader(
 - text_hyphenation:
 
   A logical value to control whether display text linked with
-  hyphenation.
+  hyphenation. Default is FALSE. To vary it by column, use a logical
+  vector with one value for each column.
 
 - text_convert:
 
-  A logical value to convert special characters. Write `"\\_"` or
+  A logical value to convert LaTeX commands, such as `"\\alpha"`, and
+  the shortcuts `^`, `_`, `>=`, and `<=`. RTF control words for
+  characters and paragraphs, such as `"\\line"`, are always used. Other
+  backslashes and braces are displayed as they are. Write `"\\_"` or
   `"\\^"` in a string (for example, `"SITE\\_0011"`) to print a literal
   underscore or caret.
 

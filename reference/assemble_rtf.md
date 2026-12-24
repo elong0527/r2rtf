@@ -1,7 +1,8 @@
 # Assemble Multiple RTF Table Listing and Figure Into One RTF Document
 
 The function assemble multiple RTF table, listing, and figures into one
-document as RTF file.
+document as RTF file. Each file is a section with its own page size,
+orientation, margins, page header, and page footer.
 
 ## Usage
 
@@ -21,7 +22,11 @@ assemble_rtf(input, output, landscape = FALSE)
 
 - landscape:
 
-  Logical value to determine page direction.
+  Deprecated. Each file keeps its own page direction.
+
+## Value
+
+The path of the output file, invisibly.
 
 ## Specification
 

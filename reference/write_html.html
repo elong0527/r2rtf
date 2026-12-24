@@ -11,7 +11,7 @@ using LibreOffice."><meta property="og:image" content="https://merck.github.io/r
 
     <a class="navbar-brand me-2" href="../index.html">r2rtf</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.1.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -62,10 +62,15 @@ using LibreOffice.</p>
 
 </dl></div>
     <div class="section level2">
+    <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
+    <p>The path of the file, invisibly.</p>
+    </div>
+    <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>This function requires LibreOffice to be installed on the system.
 The function uses the internal <code>rtf_convert_format()</code> function
-to perform the conversion from RTF to HTML format.</p>
+to perform the conversion from RTF to HTML format.
+If LibreOffice is not found, set its path with <code>options(r2rtf.libreoffice = )</code>.</p>
 <p>Currently only Unix/Linux/macOS systems are supported.</p>
     </div>
     <div class="section level2">

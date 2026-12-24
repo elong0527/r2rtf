@@ -17,7 +17,16 @@ write_rtf(rtf, file)
 
 - file:
 
-  A character string naming a file to save rtf file.
+  A character string naming a file to save rtf file. The directory is
+  created if it does not exist. As in
+  [`write()`](https://rdrr.io/r/base/write.html), it can also be a
+  connection, such as
+  [`stdout()`](https://rdrr.io/r/base/showConnections.html), or `""` to
+  write to the console.
+
+## Value
+
+The path of the file, invisibly.
 
 ## Specification
 

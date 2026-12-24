@@ -54,7 +54,9 @@ rtf_source(
   Left border type. To vary left border by column, use character vector
   with length of vector equal to number of columns displayed e.g.
   c("single","single","single"). All possible input can be found in
-  `r2rtf:::border_type()$name`.
+  `r2rtf:::border_type()$name`. The names "dotted", "dashed",
+  "small-dash", "dash-dotted", and "dash-dot-dotted" of the Python
+  package rtflite are also accepted.
 
 - border_right:
 
@@ -121,13 +123,13 @@ rtf_source(
 
 - cell_justification:
 
-  Justification type for cell. All possible input can be found in
-  `r2rtf:::justification()$type`.
+  Justification type for cell. All possible input are "l", "c", and "r".
 
 - cell_vertical_justification:
 
   Vertical justification type for cell. All possible input can be found
-  in `r2rtf:::vertical_justification()$type`.
+  in `r2rtf:::vertical_justification()$type`. The name "center" is the
+  same as "middle".
 
 - cell_nrow:
 
@@ -138,7 +140,9 @@ rtf_source(
   Text font type. Default is 1 for Times New Roman. To vary text font
   type by column, use numeric vector with length of vector equal to
   number of columns displayed e.g. c(1,2,3).All possible input can be
-  found in `r2rtf:::font_type()$type`.
+  found in `r2rtf:::font_type()$type`. The width of text, which is used
+  for page breaks, is measured with Times New Roman for Calibri, Symbol,
+  and SimSun, and with Arial for Helvetica, Georgia, and Cambria.
 
 - text_format:
 
@@ -172,10 +176,12 @@ rtf_source(
 
 - text_justification:
 
-  Justification type for text. Default is "c" for center justification.
+  Justification type for text. The default value is in the usage above.
   To vary text justification by column, use character vector with length
   of vector equal to number of columns displayed e.g. c("c","l","r").
-  All possible input can be found in `r2rtf:::justification()$type`.
+  All possible input can be found in `r2rtf:::justification()$type`. The
+  type "d" is the same as "j" (justified). It does not align numbers at
+  the decimal point.
 
 - text_indent_first:
 
@@ -196,7 +202,8 @@ rtf_source(
 
 - text_space:
 
-  Line space between paragraph in twips. Default is 0.
+  Line space. All possible input are 1 (single, the default), 1.5, and 2
+  (double).
 
 - text_space_before:
 
@@ -208,7 +215,10 @@ rtf_source(
 
 - text_convert:
 
-  A logical value to convert special characters. Write `"\\_"` or
+  A logical value to convert LaTeX commands, such as `"\\alpha"`, and
+  the shortcuts `^`, `_`, `>=`, and `<=`. RTF control words for
+  characters and paragraphs, such as `"\\line"`, are always used. Other
+  backslashes and braces are displayed as they are. Write `"\\_"` or
   `"\\^"` in a string (for example, `"SITE\\_0011"`) to print a literal
   underscore or caret.
 
@@ -270,4 +280,8 @@ r2rtf_tbl1 %>%
 #> [1] FALSE
 #> attr(,"col_rel_width")
 #> [1] 1
+#> attr(,"text_indent_reference")
+#> [1] "table"
+#> attr(,"text_indent_space")
+#> [1] 0
 ```

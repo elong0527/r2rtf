@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">r2rtf</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.1.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -69,7 +69,7 @@
 <span>  text_space <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  text_space_before <span class="op">=</span> <span class="fl">15</span>,</span>
 <span>  text_space_after <span class="op">=</span> <span class="fl">15</span>,</span>
-<span>  text_hyphenation <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  text_hyphenation <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  text_convert <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -83,8 +83,10 @@
 
 
 <dt id="arg-colheader">colheader<a class="anchor" aria-label="anchor" href="#arg-colheader"></a></dt>
-<dd><p>A character string that uses " | " to separate column names.
-Default is NULL for a blank column header.</p></dd>
+<dd><p>A character string that uses " | " to separate column names. If it is NULL
+or "", there is no customized column header, and <code><a href="rtf_body.html">rtf_body()</a></code> creates one from
+the names of the columns. Use <code>rtf_body(as_colheader = FALSE)</code> for a table
+without column header.</p></dd>
 
 
 <dt id="arg-col-rel-width">col_rel_width<a class="anchor" aria-label="anchor" href="#arg-col-rel-width"></a></dt>
@@ -96,7 +98,8 @@ Default is NULL for equal column width.</p></dd>
 <dd><p>Left border type. To vary left border by column, use
 character vector with length of vector equal to number of columns displayed
 e.g. c("single","single","single"). All possible input can be found in
-<code>r2rtf:::border_type()$name</code>.</p></dd>
+<code>r2rtf:::border_type()$name</code>. The names "dotted", "dashed", "small-dash",
+"dash-dotted", and "dash-dot-dotted" of the Python package rtflite are also accepted.</p></dd>
 
 
 <dt id="arg-border-right">border_right<a class="anchor" aria-label="anchor" href="#arg-border-right"></a></dt>
@@ -159,12 +162,13 @@ All possible input can be found in <code><a href="https://rdrr.io/r/grDevices/co
 
 <dt id="arg-cell-justification">cell_justification<a class="anchor" aria-label="anchor" href="#arg-cell-justification"></a></dt>
 <dd><p>Justification type for cell.
-All possible input can be found in <code>r2rtf:::justification()$type</code>.</p></dd>
+All possible input are "l", "c", and "r".</p></dd>
 
 
 <dt id="arg-cell-vertical-justification">cell_vertical_justification<a class="anchor" aria-label="anchor" href="#arg-cell-vertical-justification"></a></dt>
 <dd><p>Vertical justification type for cell.
-All possible input can be found in <code>r2rtf:::vertical_justification()$type</code>.</p></dd>
+All possible input can be found in <code>r2rtf:::vertical_justification()$type</code>.
+The name "center" is the same as "middle".</p></dd>
 
 
 <dt id="arg-cell-nrow">cell_nrow<a class="anchor" aria-label="anchor" href="#arg-cell-nrow"></a></dt>
@@ -175,7 +179,10 @@ All possible input can be found in <code>r2rtf:::vertical_justification()$type</
 <dd><p>Text font type. Default is 1 for Times New Roman. To vary text font type
 by column, use numeric vector with length of vector equal to number of
 columns displayed e.g. c(1,2,3).All possible input can be found
-in <code>r2rtf:::font_type()$type</code>.</p></dd>
+in <code>r2rtf:::font_type()$type</code>.
+The width of text, which is used for page breaks, is measured with Times New
+Roman for Calibri, Symbol, and SimSun, and with Arial for Helvetica, Georgia,
+and Cambria.</p></dd>
 
 
 <dt id="arg-text-format">text_format<a class="anchor" aria-label="anchor" href="#arg-text-format"></a></dt>
@@ -207,10 +214,12 @@ All possible input can be found in <code><a href="https://rdrr.io/r/grDevices/co
 
 
 <dt id="arg-text-justification">text_justification<a class="anchor" aria-label="anchor" href="#arg-text-justification"></a></dt>
-<dd><p>Justification type for text. Default is "c" for center justification.
+<dd><p>Justification type for text. The default value is in the usage above.
 To vary text justification by column, use character vector with
 length of vector equal to number of columns displayed e.g. c("c","l","r").
-All possible input can be found in <code>r2rtf:::justification()$type</code>.</p></dd>
+All possible input can be found in <code>r2rtf:::justification()$type</code>.
+The type "d" is the same as "j" (justified). It does not align numbers
+at the decimal point.</p></dd>
 
 
 <dt id="arg-text-indent-first">text_indent_first<a class="anchor" aria-label="anchor" href="#arg-text-indent-first"></a></dt>
@@ -226,7 +235,7 @@ All possible input can be found in <code>r2rtf:::justification()$type</code>.</p
 
 
 <dt id="arg-text-space">text_space<a class="anchor" aria-label="anchor" href="#arg-text-space"></a></dt>
-<dd><p>Line space between paragraph in twips. Default is 0.</p></dd>
+<dd><p>Line space. All possible input are 1 (single, the default), 1.5, and 2 (double).</p></dd>
 
 
 <dt id="arg-text-space-before">text_space_before<a class="anchor" aria-label="anchor" href="#arg-text-space-before"></a></dt>
@@ -238,11 +247,17 @@ All possible input can be found in <code>r2rtf:::justification()$type</code>.</p
 
 
 <dt id="arg-text-hyphenation">text_hyphenation<a class="anchor" aria-label="anchor" href="#arg-text-hyphenation"></a></dt>
-<dd><p>A logical value to control whether display text linked with hyphenation.</p></dd>
+<dd><p>A logical value to control whether display text linked with hyphenation.
+Default is FALSE. To vary it by column, use a logical vector with one
+value for each column.</p></dd>
 
 
 <dt id="arg-text-convert">text_convert<a class="anchor" aria-label="anchor" href="#arg-text-convert"></a></dt>
-<dd><p>A logical value to convert special characters. Write <code>"\\_"</code> or <code>"\\^"</code> in a string (for example, <code>"SITE\\_0011"</code>) to print a literal underscore or caret.</p></dd>
+<dd><p>A logical value to convert LaTeX commands, such as <code>"\\alpha"</code>, and the
+shortcuts <code>^</code>, <code>_</code>, <code>&gt;=</code>, and <code>&lt;=</code>. RTF control words for characters and
+paragraphs, such as <code>"\\line"</code>, are always used. Other backslashes and braces
+are displayed as they are. Write <code>"\\_"</code> or <code>"\\^"</code> in a string
+(for example, <code>"SITE\\_0011"</code>) to print a literal underscore or caret.</p></dd>
 
 </dl></div>
     <div class="section level2">

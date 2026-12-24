@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">r2rtf</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.1.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -36,9 +36,53 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="r2rtf-development-version">r2rtf (development version)<a class="anchor" aria-label="anchor" href="#r2rtf-development-version"></a></h2>
 <div class="section level3">
+<h3 id="breaking-changes-development-version">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-development-version"></a></h3>
+<ul><li>Abbreviated option values, such as <code>page_footnote = "l"</code>, are an error. Before, they were accepted but not recognized, which removed footnotes or wrote <code>NA</code> in the RTF (pharmaverse/rtflite#258).</li>
+<li>
+<code>border_first</code>, <code>border_last</code>, <code>border_color_first</code>, and <code>border_color_last</code> are checked, and <code>cell_justification</code> only accepts <code>"l"</code>, <code>"c"</code>, and <code>"r"</code> (pharmaverse/rtflite#258, pharmaverse/rtflite#278).</li>
+<li>
+<code><a href="../reference/rtf_encode.html">rtf_encode()</a></code> stops if the input is not a table. Before, it returned <code>NULL</code> (pharmaverse/rtflite#258).</li>
+<li>
+<code>rtf_footnote("")</code> does not add an empty row to the table (pharmaverse/rtflite#272).</li>
+</ul></div>
+<div class="section level3">
+<h3 id="changes-in-output-development-version">Changes in output<a class="anchor" aria-label="anchor" href="#changes-in-output-development-version"></a></h3>
+<ul><li>Backslashes and braces in text are displayed, unless they are part of a LaTeX command, a shortcut such as <code>{^a}</code>, or a known RTF control word. Before, a value such as <code>BMI }25</code> removed the rest of the table, and the text after a backslash was hidden. Use <code>\\\\</code> in an R string for a backslash before a name that is a command (pharmaverse/rtflite#262).</li>
+<li>Characters that are not ASCII, such as <code>°</code>, <code>é</code>, and <code>≥</code>, are displayed correctly in all text without <code>rtf_page(use_i18n = TRUE)</code>, which now only adds the font SimSun (pharmaverse/rtflite#261).</li>
+<li>
+<code>&gt;=</code> and <code>&lt;=</code> do not add a space after the symbol (pharmaverse/rtflite#263).</li>
+<li>The default column header, which has the names of the columns, uses the <code>col_rel_width</code> of <code><a href="../reference/rtf_body.html">rtf_body()</a></code>. Before, all of its cells had the same width (pharmaverse/rtflite#271).</li>
+<li>Column positions are rounded in a different way, so the last column always ends at the width of the table. Positions can change by a few twips (pharmaverse/rtflite#271).</li>
+<li>
+<code><a href="../reference/rtf_rich_text.html">rtf_rich_text()</a></code> only writes the attributes of the theme. Font and font size are those of the text around it. Before, text in a table was always displayed in 12 point (pharmaverse/rtflite#270).</li>
+<li>
+<code><a href="../reference/assemble_rtf.html">assemble_rtf()</a></code> writes each file as a section with its own page size, orientation, margins, page header, and page footer. Before, all pages had the orientation of the last file and the page header of the first file (pharmaverse/rtflite#265).</li>
+<li>The width of text in Courier New, Georgia, and Symbol (<code>text_font</code> 9, 7, and 10) is close to the real width. Before, Courier New was measured 13% too narrow. This changes page breaks of tables with these fonts (pharmaverse/rtflite#269).</li>
+</ul></div>
+<div class="section level3">
 <h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
 <ul><li>Write <code>\\_</code> or <code>\\^</code> (for example, <code>"SITE\\_0011"</code>) to print a literal underscore or caret when <code>text_convert = TRUE</code>, while other conversions in the same text still apply (<a href="https://github.com/Merck/r2rtf/issues/299" class="external-link">#299</a>).</li>
 <li>Add <code>rows_per_page</code> in <code><a href="../reference/rtf_body.html">rtf_body()</a></code> to define the number of table body rows in each page. For example, <code>rows_per_page = c(5, 6)</code> displays the first 5 rows in page 1 and the next 6 rows in page 2 (<a href="https://github.com/Merck/r2rtf/issues/290" class="external-link">#290</a>).</li>
+<li>Border types and vertical justification accept the names of the Python package rtflite, such as <code>"dashed"</code> and <code>"center"</code> (pharmaverse/rtflite#278).</li>
+<li>
+<code><a href="../reference/rtf_subline.html">rtf_subline()</a></code>, <code><a href="../reference/rtf_footnote.html">rtf_footnote()</a></code>, and <code><a href="../reference/rtf_source.html">rtf_source()</a></code> accept one <code>text_justification</code> for each line (pharmaverse/rtflite#272).</li>
+<li>Convert <code>\times</code> and <code>\div</code> (pharmaverse/rtflite#263).</li>
+<li>
+<code>text_space</code> of <code><a href="../reference/rtf_body.html">rtf_body()</a></code> and <code><a href="../reference/rtf_colheader.html">rtf_colheader()</a></code>, and <code>text_hyphenation</code> of <code><a href="../reference/rtf_colheader.html">rtf_colheader()</a></code> have an effect. Before, they were ignored. The default value of <code>text_hyphenation</code> is now <code>FALSE</code>, so the output with default values does not change (pharmaverse/rtflite#268).</li>
+<li>
+<code><a href="../reference/rtf_rich_text.html">rtf_rich_text()</a></code> accepts a character vector, text without tags, and nested tags (pharmaverse/rtflite#270).</li>
+<li>
+<code><a href="../reference/rtf_read_figure.html">rtf_read_figure()</a></code> accepts files with the extension <code>.jpg</code> and extensions in upper case. Other formats are an error (pharmaverse/rtflite#259).</li>
+<li>Find LibreOffice with the name <code>soffice</code> or any version number. The option <code>r2rtf.libreoffice</code> sets its path (pharmaverse/rtflite#260).</li>
+<li>
+<code><a href="../reference/write_rtf.html">write_rtf()</a></code> creates the directory of the file (pharmaverse/rtflite#260).</li>
+</ul></div>
+<div class="section level3">
+<h3 id="deprecated-development-version">Deprecated<a class="anchor" aria-label="anchor" href="#deprecated-development-version"></a></h3>
+<ul><li>
+<code>last_row</code> of <code><a href="../reference/rtf_body.html">rtf_body()</a></code> has never had an effect, and gives a warning if it is <code>FALSE</code> (pharmaverse/rtflite#268).</li>
+<li>
+<code>landscape</code> of <code><a href="../reference/assemble_rtf.html">assemble_rtf()</a></code> has never had an effect, and gives a warning if it is <code>TRUE</code> (pharmaverse/rtflite#265).</li>
 </ul></div>
 <div class="section level3">
 <h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
@@ -46,6 +90,38 @@
 <code>page_by</code> section rows are now always on the same page as their first data row. Making room for footnotes and data source on the last page no longer separates them, moves rows from earlier pages, or stops with the error “The page contain now table” (<a href="https://github.com/Merck/r2rtf/issues/298" class="external-link">#298</a>).</li>
 <li>The <code>page_by</code> header repeated in the next page is now from the correct section when <code>subline_by</code> is used and sublines have the same <code>page_by</code> values. Previously, the header of another section could be displayed.</li>
 <li>The outer <code>page_by</code> header is now repeated in the next page when <code>pageby_row = "first_row"</code> is used with multiple <code>page_by</code> variables.</li>
+<li>Tables can be created again on R versions before 4.4.0. r2rtf 1.2.0 to 1.3.1 used the operator <code>%||%</code> without defining it, which stopped with <code>could not find function "%||%"</code> (pharmaverse/rtflite#257).</li>
+<li>Error messages for invalid arguments show the name of the argument and the value (pharmaverse/rtflite#272).</li>
+<li>Titles are not repeated if <code>text_space_before</code> or <code>text_space_after</code> has several values. The first value is used (pharmaverse/rtflite#272).</li>
+<li>Values in twips, such as <code>text_space_before = 100.5</code>, are rounded. Before, <code>.5</code> was displayed in the document (pharmaverse/rtflite#272).</li>
+<li>The font SimSun (<code>text_font = 11</code>) is defined in the font table if it is used without <code>use_i18n = TRUE</code> (pharmaverse/rtflite#272).</li>
+<li>
+<code><a href="../reference/rtf_title.html">rtf_title()</a></code> without a title returns the table (pharmaverse/rtflite#272).</li>
+<li>LaTeX commands that start with the name of another command, such as <code>\langle</code> and <code>\lneqq</code>, are converted to their own symbol, and RTF control words such as <code>\caps</code> are not changed (pharmaverse/rtflite#263).</li>
+<li>Text with characters such as Chinese ones does not stop with “conversion failure” in recent R versions (pharmaverse/rtflite#261).</li>
+<li>
+<code><a href="../reference/utf8Tortf.html">utf8Tortf()</a></code> returns the correct value for U+8000 and for characters after U+FFFF, such as emoji (pharmaverse/rtflite#261).</li>
+<li>Fix the font family of Cambria in the font table (pharmaverse/rtflite#279).</li>
+<li>The output does not depend on the order in which <code><a href="../reference/rtf_page.html">rtf_page()</a></code>, <code><a href="../reference/rtf_title.html">rtf_title()</a></code>, <code><a href="../reference/rtf_body.html">rtf_body()</a></code>, <code><a href="../reference/rtf_footnote.html">rtf_footnote()</a></code>, and the other functions are called. Before, colors were lost and text had another indentation if <code><a href="../reference/rtf_page.html">rtf_page()</a></code> was called last (pharmaverse/rtflite#264). The exception is <code><a href="../reference/rtf_colheader.html">rtf_colheader()</a></code> after <code><a href="../reference/rtf_body.html">rtf_body()</a></code>, which adds a row to the default column header.</li>
+<li>
+<code>border_color_first</code> and <code>border_color_last</code> of <code><a href="../reference/rtf_page.html">rtf_page()</a></code> do not write the invalid code <code>\brdrcfNA</code>, and do not remove border colors of <code><a href="../reference/rtf_body.html">rtf_body()</a></code> (pharmaverse/rtflite#264).</li>
+<li>
+<code>rtf_footnote(as_table = FALSE)</code> and left-aligned sources can be added before the page attributes exist (pharmaverse/rtflite#264).</li>
+<li>A list of tables that all have colors has a color table (pharmaverse/rtflite#264).</li>
+<li>
+<code><a href="../reference/write_docx.html">write_docx()</a></code> and <code><a href="../reference/write_html.html">write_html()</a></code> work with spaces, parentheses, and other special characters in the file name, and if LibreOffice is open. They stop if the file is not created (pharmaverse/rtflite#260).</li>
+<li>
+<code><a href="../reference/assemble_rtf.html">assemble_rtf()</a></code> does not lose tables if a file was created with <code>rtf_page(use_i18n = TRUE)</code> (pharmaverse/rtflite#265).</li>
+<li>
+<code><a href="../reference/assemble_docx.html">assemble_docx()</a></code> uses the correct <code>landscape</code> value if an input file is missing (pharmaverse/rtflite#265).</li>
+<li>
+<code>col_rel_width</code> with a wrong number of values, or with values that are not positive, is an error (pharmaverse/rtflite#271).</li>
+<li>
+<code>|</code> in the name of a column does not split the cell of the default column header (pharmaverse/rtflite#271).</li>
+</ul></div>
+<div class="section level3">
+<h3 id="documentation-development-version">Documentation<a class="anchor" aria-label="anchor" href="#documentation-development-version"></a></h3>
+<ul><li>Correct default values and units in the help pages, and describe the return value of all functions (pharmaverse/rtflite#273).</li>
 </ul></div>
 </div>
     <div class="section level2">

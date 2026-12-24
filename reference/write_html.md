@@ -21,11 +21,16 @@ write_html(rtf, file)
 
   A character string naming a file to save html file.
 
+## Value
+
+The path of the file, invisibly.
+
 ## Details
 
 This function requires LibreOffice to be installed on the system. The
 function uses the internal `rtf_convert_format()` function to perform
-the conversion from RTF to HTML format.
+the conversion from RTF to HTML format. If LibreOffice is not found, set
+its path with `options(r2rtf.libreoffice = )`.
 
 Currently only Unix/Linux/macOS systems are supported.
 

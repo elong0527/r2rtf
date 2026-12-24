@@ -58,8 +58,10 @@ rtf_body(
 
 - col_rel_width:
 
-  Column relative width in a vector e.g. c(2,1,1) refers to 2:1:1.
-  Default is NULL for equal column width.
+  Column relative width in a vector e.g. c(2,1,1) refers to 2:1:1. A
+  single value is used for all columns. The width of columns in
+  `subline_by` and `page_by` can be left out. Default is NULL for equal
+  column width.
 
 - as_colheader:
 
@@ -72,7 +74,9 @@ rtf_body(
   Left border type. To vary left border by column, use character vector
   with length of vector equal to number of columns displayed e.g.
   c("single","single","single"). All possible input can be found in
-  `r2rtf:::border_type()$name`.
+  `r2rtf:::border_type()$name`. The names "dotted", "dashed",
+  "small-dash", "dash-dotted", and "dash-dot-dotted" of the Python
+  package rtflite are also accepted.
 
 - border_right:
 
@@ -161,13 +165,13 @@ rtf_body(
 
 - cell_justification:
 
-  Justification type for cell. All possible input can be found in
-  `r2rtf:::justification()$type`.
+  Justification type for cell. All possible input are "l", "c", and "r".
 
 - cell_vertical_justification:
 
   Vertical justification type for cell. All possible input can be found
-  in `r2rtf:::vertical_justification()$type`.
+  in `r2rtf:::vertical_justification()$type`. The name "center" is the
+  same as "middle".
 
 - cell_nrow:
 
@@ -178,7 +182,9 @@ rtf_body(
   Text font type. Default is 1 for Times New Roman. To vary text font
   type by column, use numeric vector with length of vector equal to
   number of columns displayed e.g. c(1,2,3).All possible input can be
-  found in `r2rtf:::font_type()$type`.
+  found in `r2rtf:::font_type()$type`. The width of text, which is used
+  for page breaks, is measured with Times New Roman for Calibri, Symbol,
+  and SimSun, and with Arial for Helvetica, Georgia, and Cambria.
 
 - text_format:
 
@@ -212,7 +218,8 @@ rtf_body(
 
 - text_justification:
 
-  Justification type for text. Default is "c" for center justification.
+  Justification type for text. Default is NULL for center justification,
+  and left justification for the columns in `page_by` and `subline_by`.
   To vary text justification by column, use character vector with length
   of vector equal to number of columns displayed e.g. c("c","l","r").
   All possible input can be found in `r2rtf:::justification()$type`.
@@ -231,7 +238,8 @@ rtf_body(
 
 - text_space:
 
-  Line space between paragraph in twips. Default is 0.
+  Line space. All possible input are 1 (single, the default), 1.5, and 2
+  (double).
 
 - text_space_before:
 
@@ -243,7 +251,10 @@ rtf_body(
 
 - text_convert:
 
-  A logical value to convert special characters. Write `"\\_"` or
+  A logical value to convert LaTeX commands, such as `"\\alpha"`, and
+  the shortcuts `^`, `_`, `>=`, and `<=`. RTF control words for
+  characters and paragraphs, such as `"\\line"`, are always used. Other
+  backslashes and braces are displayed as they are. Write `"\\_"` or
   `"\\^"` in a string (for example, `"SITE\\_0011"`) to print a literal
   underscore or caret.
 
@@ -279,8 +290,8 @@ rtf_body(
 
 - last_row:
 
-  A boolean value to indicate whether the table contains the last row of
-  the final table.
+  Deprecated, this argument has no effect. A boolean value to indicate
+  whether the table contains the last row of the final table.
 
 - rows_per_page:
 
@@ -320,8 +331,7 @@ data(r2rtf_tbl1)
 r2rtf_tbl1 %>%
   rtf_body(
     col_rel_width = c(3, 1, 3, 1, 3, 1, 3, 5),
-    text_justification = c("l", rep("c", 7)),
-    last_row = FALSE
+    text_justification = c("l", rep("c", 7))
   ) %>%
   attributes()
 #> $names
@@ -487,7 +497,7 @@ r2rtf_tbl1 %>%
 #> [1] 3 1 3 1 3 1 3 5
 #> 
 #> $last_row
-#> [1] FALSE
+#> [1] TRUE
 #> 
 #> $rtf_by_subline
 #> $rtf_by_subline$new_page

@@ -25,7 +25,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">r2rtf</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.1.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -152,7 +152,7 @@ table size, space, border type (e.g., single, double, dash, dot, etc.),
 color (e.g., 657 different colors named in <code>color()</code>
 function), line width, column width, row height, text format (e.g.,
 bold, italics, strikethrough, underline and any combinations), font
-size, text color, alignment (e.g., left, right, center, decimal), etc.
+size, text color, alignment (e.g., left, right, center, justified), etc.
 Format control can be at the cell, row, column, or table level.</p>
 <p>With the help of functions <code>obj_rtf_text()</code> and
 <code>obj_rtf_border()</code>, it is straightforward to pass the user
@@ -322,7 +322,7 @@ rows of <code>iris</code> data</p>
 <span><span class="co">#&gt; {\f4\fswiss\fcharset1\fprq2 Helvetica;}</span></span>
 <span><span class="co">#&gt; {\f5\fswiss\fcharset1\fprq2 Calibri;}</span></span>
 <span><span class="co">#&gt; {\f6\froman\fcharset1\fprq2 Georgia;}</span></span>
-<span><span class="co">#&gt; {\f7\ffroman\fcharset1\fprq2 Cambria;}</span></span>
+<span><span class="co">#&gt; {\f7\froman\fcharset1\fprq2 Cambria;}</span></span>
 <span><span class="co">#&gt; {\f8\fmodern\fcharset0\fprq2 Courier New;}</span></span>
 <span><span class="co">#&gt; {\f9\ftech\fcharset2\fprq2 Symbol;}</span></span>
 <span><span class="co">#&gt; }</span></span>
@@ -352,7 +352,7 @@ rows of <code>iris</code> data</p>
 <span><span class="co">#&gt; {\f4\fswiss\fcharset1\fprq2 Helvetica;}</span></span>
 <span><span class="co">#&gt; {\f5\fswiss\fcharset1\fprq2 Calibri;}</span></span>
 <span><span class="co">#&gt; {\f6\froman\fcharset1\fprq2 Georgia;}</span></span>
-<span><span class="co">#&gt; {\f7\ffroman\fcharset1\fprq2 Cambria;}</span></span>
+<span><span class="co">#&gt; {\f7\froman\fcharset1\fprq2 Cambria;}</span></span>
 <span><span class="co">#&gt; {\f8\fmodern\fcharset0\fprq2 Courier New;}</span></span>
 <span><span class="co">#&gt; {\f9\ftech\fcharset2\fprq2 Symbol;}</span></span>
 <span><span class="co">#&gt; }</span></span>
@@ -412,7 +412,7 @@ message will be provided as a result from <code>match_arg()</code>.</p>
 <span><span class="co">#&gt; 5     5             Helvetica  \\fswiss     \\f4 Helvetica   \\fcharset1</span></span>
 <span><span class="co">#&gt; 6     6               Calibri  \\fswiss     \\f5   Calibri   \\fcharset1</span></span>
 <span><span class="co">#&gt; 7     7               Georgia  \\froman     \\f6   Georgia   \\fcharset1</span></span>
-<span><span class="co">#&gt; 8     8               Cambria \\ffroman     \\f7   Cambria   \\fcharset1</span></span>
+<span><span class="co">#&gt; 8     8               Cambria  \\froman     \\f7   Cambria   \\fcharset1</span></span>
 <span><span class="co">#&gt; 9     9           Courier New \\fmodern     \\f8   Courier   \\fcharset0</span></span>
 <span><span class="co">#&gt; 10   10                Symbol   \\ftech     \\f9     Times   \\fcharset2</span></span>
 <span><span class="co">#&gt; 11   11                SimSun    \\fnil    \\f10    SimSun \\fcharset134</span></span>
@@ -423,17 +423,22 @@ message will be provided as a result from <code>match_arg()</code>.</p>
 <span><span class="co">#&gt; 4            4</span></span>
 <span><span class="co">#&gt; 5            4</span></span>
 <span><span class="co">#&gt; 6            1</span></span>
-<span><span class="co">#&gt; 7            9</span></span>
+<span><span class="co">#&gt; 7            4</span></span>
 <span><span class="co">#&gt; 8            4</span></span>
 <span><span class="co">#&gt; 9            9</span></span>
-<span><span class="co">#&gt; 10           9</span></span>
+<span><span class="co">#&gt; 10           1</span></span>
 <span><span class="co">#&gt; 11           1</span></span></code></pre></div>
-<p>Superscripts, under scripts are taken care of by using
-<code>convert()</code> function to translate them into LaTeX code and
-Unicode. For example:</p>
+<p>Superscripts, subscripts, and LaTeX commands are translated to RTF
+code by the function <code>convert()</code>. For example:</p>
 <div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">r2rtf</span><span class="fu">:::</span><span class="fu">convert</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"^"</span>, <span class="st">"&lt;="</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "\\super "       "\\uc1\\u8804* "</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu">r2rtf</span><span class="fu">:::</span><span class="fu">convert</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"x{^2}"</span>, <span class="st">"&lt;="</span>, <span class="st">"\\alpha"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "x{\\super 2}"  "\\uc1\\u8804*" "\\uc1\\u945*"</span></span></code></pre></div>
+<p>RTF control words for characters and paragraphs, such as
+<code>\line</code>, can be used in text. All other backslashes and
+braces are displayed as they are:</p>
+<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">r2rtf</span><span class="fu">:::</span><span class="fu">convert</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"{1, 2}"</span>, <span class="st">"C:\\data"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "\\{1, 2\\}" "C:\\\\data"</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="pageby">Pageby<a class="anchor" aria-label="anchor" href="#pageby"></a>
@@ -443,7 +448,7 @@ category (e.g. baseline characteristic table). To achieve this, user
 first need to sort input data frame by page_by variable then define it
 in <code><a href="../reference/rtf_body.html">rtf_body()</a></code>. Border and text attributes are controlled
 together with other variables in the vectors.</p>
-<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">iris</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html" class="external-link">arrange</a></span><span class="op">(</span><span class="va">Species</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../reference/rtf_colheader.html">rtf_colheader</a></span><span class="op">(</span><span class="st">"Sepal Length | Sepal Width | Petal Length | PetalWidth"</span>, <span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>

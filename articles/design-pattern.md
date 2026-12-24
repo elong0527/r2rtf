@@ -112,7 +112,7 @@ type (e.g., single, double, dash, dot, etc.), color (e.g., 657 different
 colors named in `color()` function), line width, column width, row
 height, text format (e.g., bold, italics, strikethrough, underline and
 any combinations), font size, text color, alignment (e.g., left, right,
-center, decimal), etc. Format control can be at the cell, row, column,
+center, justified), etc. Format control can be at the cell, row, column,
 or table level.
 
 With the help of functions `obj_rtf_text()` and `obj_rtf_border()`, it
@@ -362,7 +362,7 @@ paste(
 #> {\f4\fswiss\fcharset1\fprq2 Helvetica;}
 #> {\f5\fswiss\fcharset1\fprq2 Calibri;}
 #> {\f6\froman\fcharset1\fprq2 Georgia;}
-#> {\f7\ffroman\fcharset1\fprq2 Cambria;}
+#> {\f7\froman\fcharset1\fprq2 Cambria;}
 #> {\f8\fmodern\fcharset0\fprq2 Courier New;}
 #> {\f9\ftech\fcharset2\fprq2 Symbol;}
 #> }
@@ -392,7 +392,7 @@ paste(
 #> {\f4\fswiss\fcharset1\fprq2 Helvetica;}
 #> {\f5\fswiss\fcharset1\fprq2 Calibri;}
 #> {\f6\froman\fcharset1\fprq2 Georgia;}
-#> {\f7\ffroman\fcharset1\fprq2 Cambria;}
+#> {\f7\froman\fcharset1\fprq2 Cambria;}
 #> {\f8\fmodern\fcharset0\fprq2 Courier New;}
 #> {\f9\ftech\fcharset2\fprq2 Symbol;}
 #> }
@@ -459,7 +459,7 @@ r2rtf:::font_type()
 #> 5     5             Helvetica  \\fswiss     \\f4 Helvetica   \\fcharset1
 #> 6     6               Calibri  \\fswiss     \\f5   Calibri   \\fcharset1
 #> 7     7               Georgia  \\froman     \\f6   Georgia   \\fcharset1
-#> 8     8               Cambria \\ffroman     \\f7   Cambria   \\fcharset1
+#> 8     8               Cambria  \\froman     \\f7   Cambria   \\fcharset1
 #> 9     9           Courier New \\fmodern     \\f8   Courier   \\fcharset0
 #> 10   10                Symbol   \\ftech     \\f9     Times   \\fcharset2
 #> 11   11                SimSun    \\fnil    \\f10    SimSun \\fcharset134
@@ -470,20 +470,30 @@ r2rtf:::font_type()
 #> 4            4
 #> 5            4
 #> 6            1
-#> 7            9
+#> 7            4
 #> 8            4
 #> 9            9
-#> 10           9
+#> 10           1
 #> 11           1
 ```
 
-Superscripts, under scripts are taken care of by using `convert()`
-function to translate them into LaTeX code and Unicode. For example:
+Superscripts, subscripts, and LaTeX commands are translated to RTF code
+by the function `convert()`. For example:
 
 ``` r
 
-r2rtf:::convert(c("^", "<="))
-#> [1] "\\super "       "\\uc1\\u8804* "
+r2rtf:::convert(c("x{^2}", "<=", "\\alpha"))
+#> [1] "x{\\super 2}"  "\\uc1\\u8804*" "\\uc1\\u945*"
+```
+
+RTF control words for characters and paragraphs, such as `\line`, can be
+used in text. All other backslashes and braces are displayed as they
+are:
+
+``` r
+
+r2rtf:::convert(c("{1, 2}", "C:\\data"))
+#> [1] "\\{1, 2\\}" "C:\\\\data"
 ```
 
 ## Pageby

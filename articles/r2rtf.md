@@ -148,19 +148,20 @@ Note:
 
 - The `col_rel_width` in the
   [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md)
-  function only control relative width of table body. Therefore the
-  column header is not aligned as expected. More details will be
-  provided in next example to take care of column header width.
+  function controls the relative width of the table body, and of the
+  default column header with the names of the columns. A column header
+  that is created by
+  [`rtf_colheader()`](https://merck.github.io/r2rtf/reference/rtf_colheader.md)
+  has its own `col_rel_width`, as in the next example.
 - The total column width is defined in the `col_width` argument of the
   [`rtf_page()`](https://merck.github.io/r2rtf/reference/rtf_page.md)
   function.
 
 ## Column Headers
 
-In the previous example, we found an issue of misaligned column header.
-We can fix the issue by using the
+The
 [`rtf_colheader()`](https://merck.github.io/r2rtf/reference/rtf_colheader.md)
-function.
+function creates a customized column header.
 
 In `rtf_colheader`, `colheader` argument is used to provide content of
 column header. We used `"|"` to separate the columns.

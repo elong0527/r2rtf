@@ -28,7 +28,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">r2rtf</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.1.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -216,9 +216,10 @@ to use <code>col_rel_width = c(6,4,4,4)</code> or
 <embed src="pdf/intro-ae2.pdf" width="100%" height="400px" style="display: block; margin: auto;" type="application/pdf"><p>Note:</p>
 <ul>
 <li>The <code>col_rel_width</code> in the <code><a href="../reference/rtf_body.html">rtf_body()</a></code>
-function only control relative width of table body. Therefore the column
-header is not aligned as expected. More details will be provided in next
-example to take care of column header width.</li>
+function controls the relative width of the table body, and of the
+default column header with the names of the columns. A column header
+that is created by <code><a href="../reference/rtf_colheader.html">rtf_colheader()</a></code> has its own
+<code>col_rel_width</code>, as in the next example.</li>
 <li>The total column width is defined in the <code>col_width</code>
 argument of the <code><a href="../reference/rtf_page.html">rtf_page()</a></code> function.</li>
 </ul>
@@ -226,9 +227,8 @@ argument of the <code><a href="../reference/rtf_page.html">rtf_page()</a></code>
 <div class="section level2">
 <h2 id="column-headers">Column Headers<a class="anchor" aria-label="anchor" href="#column-headers"></a>
 </h2>
-<p>In the previous example, we found an issue of misaligned column
-header. We can fix the issue by using the <code><a href="../reference/rtf_colheader.html">rtf_colheader()</a></code>
-function.</p>
+<p>The <code><a href="../reference/rtf_colheader.html">rtf_colheader()</a></code> function creates a customized column
+header.</p>
 <p>In <code>rtf_colheader</code>, <code>colheader</code> argument is
 used to provide content of column header. We used <code>"|"</code> to
 separate the columns.</p>

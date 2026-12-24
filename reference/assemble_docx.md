@@ -23,6 +23,10 @@ assemble_docx(input, output, landscape = FALSE)
 
   Logical vector to determine page direction.
 
+## Value
+
+The path of the output file, invisibly.
+
 ## Specification
 
 The contents of this section are shown in PDF user manual only.

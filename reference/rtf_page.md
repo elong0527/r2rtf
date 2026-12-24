@@ -38,7 +38,7 @@ rtf_page(
 
 - height:
 
-  A numeric value of page width in inches.
+  A numeric value of page height in inches.
 
 - margin:
 
@@ -79,7 +79,7 @@ rtf_page(
 - col_width:
 
   A numeric value of total column width in inch. Default is
-  `width - ifelse(orientation == "portrait", 2, 2.5)`
+  `width - ifelse(orientation == "portrait", 2.25, 2.5)`
 
 - use_color:
 

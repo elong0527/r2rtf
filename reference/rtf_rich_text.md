@@ -15,12 +15,22 @@ rtf_rich_text(
 
 - text:
 
-  Plain text.
+  A character vector. Text in braces that starts with a tag, such as
+  `{.emph text}`, is formatted. Tags can be nested. Other braces are not
+  changed.
 
 - theme:
 
-  Named list defining themes for tags. See `rtf_text()` for details on
-  possible formatting.
+  Named list defining themes for tags. Each item is a list with any of
+  `font`, `font_size`, `format`, `color`, and `background_color`. Other
+  attributes are those of the text around the tag, for example of the
+  table cell.
+
+## Value
+
+A character vector of the same length as `text`.
+
+A character string with RTF code.
 
 ## Specification
 
@@ -40,6 +50,5 @@ rtf_rich_text(
     .zebra = list(color = "white", background_color = "black")
   )
 )
-#>      [,1]                                                                                                                                           
-#> [1,] "\\fs24{\\f0 This is \\fs24{\\f0\\i important}. This is \\fs24{\\f0\\b relevant}. This is \\fs24{\\f0\\cf1\\chshdng0\\chcbpat24\\cb24 ZEBRA}.}"
+#> [1] "This is {\\i important}. This is {\\b relevant}. This is {\\cf1\\chshdng0\\chcbpat24\\cb24 ZEBRA}."
 ```
