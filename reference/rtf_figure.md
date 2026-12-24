@@ -5,7 +5,13 @@ Add Figure Attributes
 ## Usage
 
 ``` r
-rtf_figure(tbl, fig_width = 5, fig_height = 5, fig_format = NULL)
+rtf_figure(
+  tbl,
+  fig_width = 5,
+  fig_height = 5,
+  fig_format = NULL,
+  fig_align = "center"
+)
 ```
 
 ## Arguments
@@ -25,6 +31,10 @@ rtf_figure(tbl, fig_width = 5, fig_height = 5, fig_format = NULL)
 - fig_format:
 
   the figure format defined in `r2rtf:::fig_format()`
+
+- fig_align:
+
+  the alignment of all figures, `"left"`, `"center"`, or `"right"`
 
 ## Value
 

@@ -73,7 +73,14 @@ rtf_colheader(
   to number of columns or lines e.g. c("single","single","single"). All
   possible input can be found in `r2rtf:::border_type()$name`. The names
   "dotted", "dashed", "small-dash", "dash-dotted", and "dash-dot-dotted"
-  of the Python package rtflite are also accepted.
+  of the Python package rtflite are also accepted. LibreOffice 24.2,
+  which
+  [`write_docx()`](https://merck.github.io/r2rtf/reference/write_docx.md),
+  [`write_html()`](https://merck.github.io/r2rtf/reference/write_html.md),
+  and
+  [`write_pdf()`](https://merck.github.io/r2rtf/reference/write_pdf.md)
+  use, does not display "thick", "triple", "wavy", "double-wavy",
+  "striped", and "frame".
 
 - border_right:
 
@@ -104,7 +111,8 @@ rtf_colheader(
   color by column or by line of a footnote or source, use character
   vector with length of vector equal to number of columns or lines e.g.
   c("white","red","blue"). All possible input can be found in
-  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html).
+  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html), or
+  `""` for no color.
 
 - border_color_right:
 
@@ -112,7 +120,8 @@ rtf_colheader(
   border color by column or by line of a footnote or source, use
   character vector with length of vector equal to number of columns or
   lines e.g. c("white","red","blue"). All possible input can be found in
-  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html).
+  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html), or
+  `""` for no color.
 
 - border_color_top:
 
@@ -120,7 +129,8 @@ rtf_colheader(
   color by column or by line of a footnote or source, use character
   vector with length of vector equal to number of columns or lines e.g.
   c("white","red","blue"). All possible input can be found in
-  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html).
+  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html), or
+  `""` for no color.
 
 - border_color_bottom:
 
@@ -128,7 +138,8 @@ rtf_colheader(
   border color by column or by line of a footnote or source, use
   character vector with length of vector equal to number of columns or
   lines e.g. c("white","red","blue"). All possible input can be found in
-  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html).
+  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html), or
+  `""` for no color.
 
 - border_width:
 
@@ -186,7 +197,8 @@ rtf_colheader(
   column or by line of text, use character vector with length of vector
   equal to number of columns or lines e.g. c("white","red","blue"). All
   possible input can be found in
-  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html).
+  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html), or
+  `""` for no color.
 
 - text_background_color:
 
@@ -194,7 +206,8 @@ rtf_colheader(
   color by column or by line of text, use character vector with length
   of vector equal to number of columns or lines e.g.
   c("white","red","blue"). All possible input can be found in
-  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html).
+  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html), or
+  `""` for no color.
 
 - text_justification:
 

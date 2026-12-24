@@ -43,7 +43,7 @@
 <li>
 <code><a href="../reference/rtf_encode.html">rtf_encode()</a></code> stops if the input is not a table. Before, it returned <code>NULL</code> (pharmaverse/rtflite#258).</li>
 <li>
-<code>rtf_footnote("")</code> does not add an empty row to the table (pharmaverse/rtflite#272).</li>
+<code>rtf_footnote("")</code> and <code>rtf_source("")</code> do not add an empty row to the table, or an empty paragraph (pharmaverse/rtflite#272).</li>
 <li>Missing values in a <code>page_by</code> or <code>subline_by</code> column are an error. Before, the rows were displayed in the group above them (pharmaverse/rtflite#267).</li>
 <li>
 <code><a href="../reference/rtf_encode.html">rtf_encode()</a></code> stops if <code>nrow</code> of <code><a href="../reference/rtf_page.html">rtf_page()</a></code> is too small for one row of the table between the title, column header, footnote, and source. The message has the number of lines that are required (pharmaverse/rtflite#266).</li>
@@ -120,7 +120,18 @@
 </ul></div>
 <div class="section level3">
 <h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
-<ul><li>
+<ul><li>More options have the same names as in rtflite (pharmaverse/rtflite#305):
+<ul><li>Borders can be <code>"thick"</code>, <code>"triple"</code>, <code>"wavy"</code>, <code>"double-wavy"</code>, <code>"striped"</code>, <code>"embossed"</code>, <code>"engraved"</code>, and <code>"frame"</code>. LibreOffice 24.2 only displays <code>"embossed"</code> and <code>"engraved"</code> of them.</li>
+<li>
+<code>fig_align</code> of <code><a href="../reference/rtf_figure.html">rtf_figure()</a></code> defines the alignment of the figures.</li>
+<li>
+<code>text_hyphenation</code> is available in <code><a href="../reference/rtf_body.html">rtf_body()</a></code>, <code><a href="../reference/rtf_footnote.html">rtf_footnote()</a></code>, <code><a href="../reference/rtf_source.html">rtf_source()</a></code>, <code><a href="../reference/rtf_page_header.html">rtf_page_header()</a></code>, and <code><a href="../reference/rtf_page_footer.html">rtf_page_footer()</a></code>.</li>
+<li>
+<code>text_indent_reference</code> is available in <code><a href="../reference/rtf_page_header.html">rtf_page_header()</a></code> and <code><a href="../reference/rtf_page_footer.html">rtf_page_footer()</a></code>.</li>
+<li>Colors can be <code>""</code> for no color, for example <code>text_color = c("red", "")</code> for two columns.</li>
+<li>The output with default values does not change.</li>
+</ul></li>
+<li>
 <code><a href="../reference/rtf_body.html">rtf_body()</a></code> accepts a table without rows. The document has one page with the column header, title, footnote, and source. In a list of tables, a table without rows and column header is not displayed. The next table has its title, unless it has another one, and if it is the first table, also its footnote, source, page header, and page footer.</li>
 <li>Add <code><a href="../reference/write_pdf.html">write_pdf()</a></code>, which converts encoded RTF to a PDF file with LibreOffice, as <code><a href="../reference/write_docx.html">write_docx()</a></code> and <code><a href="../reference/write_html.html">write_html()</a></code> do for their formats (pharmaverse/rtflite#280).</li>
 <li>Write <code>\\_</code> or <code>\\^</code> (for example, <code>"SITE\\_0011"</code>) to print a literal underscore or caret when <code>text_convert = TRUE</code>, while other conversions in the same text still apply (<a href="https://github.com/Merck/r2rtf/issues/299" class="external-link">#299</a>).</li>
@@ -161,7 +172,7 @@
 <li>Text of a file without a declared encoding, for example from <code><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv()</a></code>, is displayed correctly in every locale: as UTF-8 if it is valid, and in the encoding of the session or as Windows-1252 otherwise. Before, <code>&lt;c3&gt;&lt;a9&gt;</code> was displayed instead of <code>é</code> in the C locale, and column headers with such text were an error or lost (pharmaverse/rtflite#289).</li>
 <li>Colors and the font SimSun of a <code><a href="../reference/rtf_rich_text.html">rtf_rich_text()</a></code> theme are displayed if no component has a color or font argument. Before, the document had no color table (pharmaverse/rtflite#291).</li>
 <li>
-<code>\totalpage</code> and <code>\pagenumber_hardcoding</code> are only replaced if they are page numbers. Before, displayed text such as <code>\\totalpage</code> and <code>\totalpages</code> lost its name. A number directly after a control word, as in <code>\tab\totalpage</code>, is displayed. Before, it was a part of the control word (pharmaverse/rtflite#292).</li>
+<code>\totalpage</code> and <code>\pagenumber_hardcoding</code> are only replaced if they are page numbers. Before, displayed text such as <code>\\totalpage</code> and <code>\totalpages</code> lost its name. A number directly after a control word, as in <code>\tab\totalpage</code> and <code>\tab-\totalpage</code>, is displayed. Before, it was a part of the control word (pharmaverse/rtflite#292).</li>
 <li>
 <code><a href="../reference/rtf_body.html">rtf_body()</a></code> has a clear error if <code>page_by</code> and <code>subline_by</code> contain all columns of the table (pharmaverse/rtflite#308).</li>
 <li>
@@ -199,6 +210,8 @@
 <code><a href="../reference/utf8Tortf.html">utf8Tortf()</a></code> returns the correct value for U+8000 and for characters after U+FFFF, such as emoji (pharmaverse/rtflite#261).</li>
 <li>Fix the font family of Cambria in the font table (pharmaverse/rtflite#279).</li>
 <li>The output does not depend on the order in which <code><a href="../reference/rtf_page.html">rtf_page()</a></code>, <code><a href="../reference/rtf_title.html">rtf_title()</a></code>, <code><a href="../reference/rtf_body.html">rtf_body()</a></code>, <code><a href="../reference/rtf_footnote.html">rtf_footnote()</a></code>, and the other functions are called. Before, colors were lost and text had another indentation if <code><a href="../reference/rtf_page.html">rtf_page()</a></code> was called last (pharmaverse/rtflite#264).</li>
+<li>
+<code>border_color_first</code> of <code><a href="../reference/rtf_page.html">rtf_page()</a></code> does not remove the color of the first row of <code><a href="../reference/rtf_body.html">rtf_body()</a></code> if there is a column header.</li>
 <li>
 <code>border_color_first</code> and <code>border_color_last</code> of <code><a href="../reference/rtf_page.html">rtf_page()</a></code> do not write the invalid code <code>\brdrcfNA</code>, and do not remove border colors of <code><a href="../reference/rtf_body.html">rtf_body()</a></code> (pharmaverse/rtflite#264).</li>
 <li>

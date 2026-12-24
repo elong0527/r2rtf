@@ -70,7 +70,8 @@
 <span>  text_space_before <span class="op">=</span> <span class="fl">15</span>,</span>
 <span>  text_space_after <span class="op">=</span> <span class="fl">15</span>,</span>
 <span>  text_convert <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  as_table <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>  as_table <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  text_hyphenation <span class="op">=</span> <span class="op">!</span><span class="va">as_table</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -91,7 +92,9 @@
 character vector with length of vector equal to number of columns or lines
 e.g. c("single","single","single"). All possible input can be found in
 <code>r2rtf:::border_type()$name</code>. The names "dotted", "dashed", "small-dash",
-"dash-dotted", and "dash-dot-dotted" of the Python package rtflite are also accepted.</p></dd>
+"dash-dotted", and "dash-dot-dotted" of the Python package rtflite are also accepted.
+LibreOffice 24.2, which <code><a href="write_docx.html">write_docx()</a></code>, <code><a href="write_html.html">write_html()</a></code>, and <code><a href="write_pdf.html">write_pdf()</a></code> use, does not
+display "thick", "triple", "wavy", "double-wavy", "striped", and "frame".</p></dd>
 
 
 <dt id="arg-border-right">border_right<a class="anchor" aria-label="anchor" href="#arg-border-right"></a></dt>
@@ -120,28 +123,28 @@ All possible input can be found in <code>r2rtf:::border_type()$name</code>.</p><
 <dd><p>Left border color type. Default is NULL for black. To vary left
 border color by column or by line of a footnote or source, use character vector with length of vector
 equal to number of columns or lines e.g. c("white","red","blue").
-All possible input can be found in <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">grDevices::colors()</a></code>.</p></dd>
+All possible input can be found in <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">grDevices::colors()</a></code>, or <code>""</code> for no color.</p></dd>
 
 
 <dt id="arg-border-color-right">border_color_right<a class="anchor" aria-label="anchor" href="#arg-border-color-right"></a></dt>
 <dd><p>Right border color type. Default is NULL for black. To vary right
 border color by column or by line of a footnote or source, use character vector with length of vector
 equal to number of columns or lines e.g. c("white","red","blue").
-All possible input can be found in <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">grDevices::colors()</a></code>.</p></dd>
+All possible input can be found in <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">grDevices::colors()</a></code>, or <code>""</code> for no color.</p></dd>
 
 
 <dt id="arg-border-color-top">border_color_top<a class="anchor" aria-label="anchor" href="#arg-border-color-top"></a></dt>
 <dd><p>Top border color type. Default is NULL for black. To vary top
 border color by column or by line of a footnote or source, use character vector with length of vector
 equal to number of columns or lines e.g. c("white","red","blue").
-All possible input can be found in <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">grDevices::colors()</a></code>.</p></dd>
+All possible input can be found in <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">grDevices::colors()</a></code>, or <code>""</code> for no color.</p></dd>
 
 
 <dt id="arg-border-color-bottom">border_color_bottom<a class="anchor" aria-label="anchor" href="#arg-border-color-bottom"></a></dt>
 <dd><p>Bottom border color type. Default is NULL for black. To vary bottom
 border color by column or by line of a footnote or source, use character vector with length of vector
 equal to number of columns or lines e.g. c("white","red","blue").
-All possible input can be found in <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">grDevices::colors()</a></code>.</p></dd>
+All possible input can be found in <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">grDevices::colors()</a></code>, or <code>""</code> for no color.</p></dd>
 
 
 <dt id="arg-border-width">border_width<a class="anchor" aria-label="anchor" href="#arg-border-width"></a></dt>
@@ -197,14 +200,14 @@ e.g. c(9,20,40).</p></dd>
 <dd><p>Text color type. Default is NULL for black. To vary text color by column or by line of text,
 use character vector with length of vector equal to number of columns or lines
 e.g. c("white","red","blue"). All possible input can be found
-in <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">grDevices::colors()</a></code>.</p></dd>
+in <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">grDevices::colors()</a></code>, or <code>""</code> for no color.</p></dd>
 
 
 <dt id="arg-text-background-color">text_background_color<a class="anchor" aria-label="anchor" href="#arg-text-background-color"></a></dt>
 <dd><p>Text background color type. Default is NULL for white. To vary
 text color by column or by line of text, use character vector with length of vector
 equal to number of columns or lines e.g. c("white","red","blue").
-All possible input can be found in <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">grDevices::colors()</a></code>.</p></dd>
+All possible input can be found in <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">grDevices::colors()</a></code>, or <code>""</code> for no color.</p></dd>
 
 
 <dt id="arg-text-justification">text_justification<a class="anchor" aria-label="anchor" href="#arg-text-justification"></a></dt>
@@ -259,6 +262,11 @@ for a literal underscore or caret.</p></dd>
 <dt id="arg-as-table">as_table<a class="anchor" aria-label="anchor" href="#arg-as-table"></a></dt>
 <dd><p>A logical value to display it as a table.</p></dd>
 
+
+<dt id="arg-text-hyphenation">text_hyphenation<a class="anchor" aria-label="anchor" href="#arg-text-hyphenation"></a></dt>
+<dd><p>A logical value to control whether display text linked with hyphenation. For a footnote or
+source, the default is FALSE in a table, and TRUE in a paragraph.</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
@@ -308,7 +316,7 @@ If <code>as_table = FALSE</code>, the lines are one paragraph. If they have diff
 <span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"text_new_page")</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] FALSE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"text_hyphenation")</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] FALSE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"text_convert")</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"use_i18n")</span>
@@ -336,6 +344,8 @@ If <code>as_table = FALSE</code>, the lines are one paragraph. If they have diff
 <span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"cell_vertical_justification")</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "top"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"as_table")</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"default_hyphenation")</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"col_rel_width")</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1</span>

@@ -20,7 +20,9 @@ rtf_page_footer(
   text_space = 1,
   text_space_before = 15,
   text_space_after = 15,
-  text_convert = TRUE
+  text_convert = TRUE,
+  text_indent_reference = "page_margin",
+  text_hyphenation = NULL
 )
 ```
 
@@ -65,7 +67,8 @@ rtf_page_footer(
   column or by line of text, use character vector with length of vector
   equal to number of columns or lines e.g. c("white","red","blue"). All
   possible input can be found in
-  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html).
+  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html), or
+  `""` for no color.
 
 - text_background_color:
 
@@ -73,7 +76,8 @@ rtf_page_footer(
   color by column or by line of text, use character vector with length
   of vector equal to number of columns or lines e.g.
   c("white","red","blue"). All possible input can be found in
-  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html).
+  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html), or
+  `""` for no color.
 
 - text_justification:
 
@@ -121,6 +125,17 @@ rtf_page_footer(
   backslash before the name of a command or control word, as in
   `"C:\\\\in"`, and `"\\_"` or `"\\^"` (for example, `"SITE\\_0011"`)
   for a literal underscore or caret.
+
+- text_indent_reference:
+
+  The reference start point of text indent. Accept `table` or
+  `page_margin`
+
+- text_hyphenation:
+
+  A logical value to control whether display text linked with
+  hyphenation. Default is NULL for the setting of the program that
+  displays the document.
 
 ## Value
 

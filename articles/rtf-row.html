@@ -72,14 +72,19 @@ table in details. All output tables are saved in the
 <div class="section level2">
 <h2 id="border-type">Border Type<a class="anchor" aria-label="anchor" href="#border-type"></a>
 </h2>
-<p><code>.rtf_row</code> supports 8 different types of border as listed
+<p><code>.rtf_row</code> supports 16 different types of border as listed
 below.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">r2rtf</span><span class="fu">:::</span><span class="fu">border_type</span><span class="op">(</span><span class="op">)</span><span class="op">$</span><span class="va">name</span></span></code></pre></div>
-<pre><code><span><span class="co">## [1] ""           "single"     "double"     "dot"        "dash"      </span></span>
-<span><span class="co">## [6] "small dash" "dot dash"   "dot dot"</span></span></code></pre>
+<pre><code><span><span class="co">##  [1] ""            "single"      "double"      "dot"         "dash"       </span></span>
+<span><span class="co">##  [6] "small dash"  "dot dash"    "dot dot"     "thick"       "triple"     </span></span>
+<span><span class="co">## [11] "wavy"        "double-wavy" "striped"     "embossed"    "engraved"   </span></span>
+<span><span class="co">## [16] "frame"</span></span></code></pre>
 <p>The border type can be used to define the top, left, right and bottom
-border types.</p>
+border types. LibreOffice, which created the PDF below, does not display
+the types <code>"thick"</code>, <code>"triple"</code>,
+<code>"wavy"</code>, <code>"double-wavy"</code>, <code>"striped"</code>,
+and <code>"frame"</code>.</p>
 <p>This example define different top border line.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">.n</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="fu">r2rtf</span><span class="fu">:::</span><span class="fu">border_type</span><span class="op">(</span><span class="op">)</span><span class="op">$</span><span class="va">name</span><span class="op">)</span></span>

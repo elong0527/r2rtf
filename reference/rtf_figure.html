@@ -40,7 +40,13 @@
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">rtf_figure</span><span class="op">(</span><span class="va">tbl</span>, fig_width <span class="op">=</span> <span class="fl">5</span>, fig_height <span class="op">=</span> <span class="fl">5</span>, fig_format <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">rtf_figure</span><span class="op">(</span></span>
+<span>  <span class="va">tbl</span>,</span>
+<span>  fig_width <span class="op">=</span> <span class="fl">5</span>,</span>
+<span>  fig_height <span class="op">=</span> <span class="fl">5</span>,</span>
+<span>  fig_format <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  fig_align <span class="op">=</span> <span class="st">"center"</span></span>
+<span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -61,6 +67,10 @@
 
 <dt id="arg-fig-format">fig_format<a class="anchor" aria-label="anchor" href="#arg-fig-format"></a></dt>
 <dd><p>the figure format defined in <code>r2rtf:::fig_format()</code></p></dd>
+
+
+<dt id="arg-fig-align">fig_align<a class="anchor" aria-label="anchor" href="#arg-fig-align"></a></dt>
+<dd><p>the alignment of all figures, <code>"left"</code>, <code>"center"</code>, or <code>"right"</code></p></dd>
 
 </dl></div>
     <div class="section level2">

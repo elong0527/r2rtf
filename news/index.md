@@ -14,8 +14,8 @@
 - [`rtf_encode()`](https://merck.github.io/r2rtf/reference/rtf_encode.md)
   stops if the input is not a table. Before, it returned `NULL`
   (pharmaverse/rtflite#258).
-- `rtf_footnote("")` does not add an empty row to the table
-  (pharmaverse/rtflite#272).
+- `rtf_footnote("")` and `rtf_source("")` do not add an empty row to the
+  table, or an empty paragraph (pharmaverse/rtflite#272).
 - Missing values in a `page_by` or `subline_by` column are an error.
   Before, the rows were displayed in the group above them
   (pharmaverse/rtflite#267).
@@ -226,6 +226,28 @@
 
 ### New features
 
+- More options have the same names as in rtflite
+  (pharmaverse/rtflite#305):
+  - Borders can be `"thick"`, `"triple"`, `"wavy"`, `"double-wavy"`,
+    `"striped"`, `"embossed"`, `"engraved"`, and `"frame"`. LibreOffice
+    24.2 only displays `"embossed"` and `"engraved"` of them.
+  - `fig_align` of
+    [`rtf_figure()`](https://merck.github.io/r2rtf/reference/rtf_figure.md)
+    defines the alignment of the figures.
+  - `text_hyphenation` is available in
+    [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md),
+    [`rtf_footnote()`](https://merck.github.io/r2rtf/reference/rtf_footnote.md),
+    [`rtf_source()`](https://merck.github.io/r2rtf/reference/rtf_source.md),
+    [`rtf_page_header()`](https://merck.github.io/r2rtf/reference/rtf_page_header.md),
+    and
+    [`rtf_page_footer()`](https://merck.github.io/r2rtf/reference/rtf_page_footer.md).
+  - `text_indent_reference` is available in
+    [`rtf_page_header()`](https://merck.github.io/r2rtf/reference/rtf_page_header.md)
+    and
+    [`rtf_page_footer()`](https://merck.github.io/r2rtf/reference/rtf_page_footer.md).
+  - Colors can be `""` for no color, for example
+    `text_color = c("red", "")` for two columns.
+  - The output with default values does not change.
 - [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md)
   accepts a table without rows. The document has one page with the
   column header, title, footnote, and source. In a list of tables, a
@@ -328,8 +350,8 @@
 - `\totalpage` and `\pagenumber_hardcoding` are only replaced if they
   are page numbers. Before, displayed text such as `\\totalpage` and
   `\totalpages` lost its name. A number directly after a control word,
-  as in `\tab\totalpage`, is displayed. Before, it was a part of the
-  control word (pharmaverse/rtflite#292).
+  as in `\tab\totalpage` and `\tab-\totalpage`, is displayed. Before, it
+  was a part of the control word (pharmaverse/rtflite#292).
 - [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md)
   has a clear error if `page_by` and `subline_by` contain all columns of
   the table (pharmaverse/rtflite#308).
@@ -419,6 +441,11 @@
   had another indentation if
   [`rtf_page()`](https://merck.github.io/r2rtf/reference/rtf_page.md)
   was called last (pharmaverse/rtflite#264).
+- `border_color_first` of
+  [`rtf_page()`](https://merck.github.io/r2rtf/reference/rtf_page.md)
+  does not remove the color of the first row of
+  [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md) if
+  there is a column header.
 - `border_color_first` and `border_color_last` of
   [`rtf_page()`](https://merck.github.io/r2rtf/reference/rtf_page.md) do
   not write the invalid code `\brdrcfNA`, and do not remove border

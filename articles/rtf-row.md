@@ -6,18 +6,22 @@ assembled in `vignettes/r2rtf_examples.docx` document.
 
 ## Border Type
 
-`.rtf_row` supports 8 different types of border as listed below.
+`.rtf_row` supports 16 different types of border as listed below.
 
 ``` r
 
 r2rtf:::border_type()$name
 ```
 
-    ## [1] ""           "single"     "double"     "dot"        "dash"      
-    ## [6] "small dash" "dot dash"   "dot dot"
+    ##  [1] ""            "single"      "double"      "dot"         "dash"       
+    ##  [6] "small dash"  "dot dash"    "dot dot"     "thick"       "triple"     
+    ## [11] "wavy"        "double-wavy" "striped"     "embossed"    "engraved"   
+    ## [16] "frame"
 
 The border type can be used to define the top, left, right and bottom
-border types.
+border types. LibreOffice, which created the PDF below, does not display
+the types `"thick"`, `"triple"`, `"wavy"`, `"double-wavy"`, `"striped"`,
+and `"frame"`.
 
 This example define different top border line.
 

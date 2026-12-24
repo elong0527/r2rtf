@@ -46,7 +46,8 @@ rtf_body(
   pageby_row = "column",
   subline_by = NULL,
   last_row = TRUE,
-  rows_per_page = NULL
+  rows_per_page = NULL,
+  text_hyphenation = FALSE
 )
 ```
 
@@ -77,7 +78,14 @@ rtf_body(
   to number of columns or lines e.g. c("single","single","single"). All
   possible input can be found in `r2rtf:::border_type()$name`. The names
   "dotted", "dashed", "small-dash", "dash-dotted", and "dash-dot-dotted"
-  of the Python package rtflite are also accepted.
+  of the Python package rtflite are also accepted. LibreOffice 24.2,
+  which
+  [`write_docx()`](https://merck.github.io/r2rtf/reference/write_docx.md),
+  [`write_html()`](https://merck.github.io/r2rtf/reference/write_html.md),
+  and
+  [`write_pdf()`](https://merck.github.io/r2rtf/reference/write_pdf.md)
+  use, does not display "thick", "triple", "wavy", "double-wavy",
+  "striped", and "frame".
 
 - border_right:
 
@@ -118,7 +126,8 @@ rtf_body(
   color by column or by line of a footnote or source, use character
   vector with length of vector equal to number of columns or lines e.g.
   c("white","red","blue"). All possible input can be found in
-  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html).
+  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html), or
+  `""` for no color.
 
 - border_color_right:
 
@@ -126,7 +135,8 @@ rtf_body(
   border color by column or by line of a footnote or source, use
   character vector with length of vector equal to number of columns or
   lines e.g. c("white","red","blue"). All possible input can be found in
-  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html).
+  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html), or
+  `""` for no color.
 
 - border_color_top:
 
@@ -134,7 +144,8 @@ rtf_body(
   color by column or by line of a footnote or source, use character
   vector with length of vector equal to number of columns or lines e.g.
   c("white","red","blue"). All possible input can be found in
-  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html).
+  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html), or
+  `""` for no color.
 
 - border_color_bottom:
 
@@ -142,19 +153,22 @@ rtf_body(
   border color by column or by line of a footnote or source, use
   character vector with length of vector equal to number of columns or
   lines e.g. c("white","red","blue"). All possible input can be found in
-  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html).
+  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html), or
+  `""` for no color.
 
 - border_color_first:
 
   First top border color type of the whole table. Default is NULL for
   black. All possible input can be found in
-  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html).
+  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html), or
+  `""` for no color.
 
 - border_color_last:
 
   Last bottom border color type of the whole table. Default is NULL for
   black. All possible input can be found in
-  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html).
+  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html), or
+  `""` for no color.
 
 - border_width:
 
@@ -212,7 +226,8 @@ rtf_body(
   column or by line of text, use character vector with length of vector
   equal to number of columns or lines e.g. c("white","red","blue"). All
   possible input can be found in
-  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html).
+  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html), or
+  `""` for no color.
 
 - text_background_color:
 
@@ -220,7 +235,8 @@ rtf_body(
   color by column or by line of text, use character vector with length
   of vector equal to number of columns or lines e.g.
   c("white","red","blue"). All possible input can be found in
-  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html).
+  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html), or
+  `""` for no color.
 
 - text_justification:
 
@@ -322,6 +338,13 @@ rtf_body(
   If the value is not NULL, `nrow` does not split pages, and there is a
   warning for pages with more lines than `nrow`. It is not supported in
   a list of tables.
+
+- text_hyphenation:
+
+  A logical value to control whether display text linked with
+  hyphenation. Default is FALSE. To vary it by column, use a logical
+  vector with one value for each column. The text of `subline_by` always
+  has hyphenation.
 
 ## Value
 
@@ -462,7 +485,7 @@ r2rtf_tbl1 %>%
 #> [1] FALSE
 #> 
 #> $text_hyphenation
-#> [1] TRUE
+#> [1] FALSE
 #> 
 #> $text_convert
 #>      [,1] [,2] [,3] [,4] [,5] [,6] [,7] [,8]

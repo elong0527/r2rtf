@@ -293,7 +293,7 @@ In example of `intro-ae4.rtf`, if we want to remove the top border of
 `""` in `border_top` argument as shown below.
 
 All possible border type inputs can be found in `r2rtf:::border_type()`.
-There are 26 different border types and we only display the first six
+There are 16 different border types and we only display the first six
 here.
 
 ``` r

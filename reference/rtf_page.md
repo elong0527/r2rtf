@@ -70,13 +70,15 @@ rtf_page(
 
   First top border color type of the whole table. Default is NULL for
   black. All possible input can be found in
-  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html).
+  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html), or
+  `""` for no color.
 
 - border_color_last:
 
   Last bottom border color type of the whole table. Default is NULL for
   black. All possible input can be found in
-  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html).
+  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html), or
+  `""` for no color.
 
 - col_width:
 

@@ -73,7 +73,8 @@ rtf_title(
   column or by line of text, use character vector with length of vector
   equal to number of columns or lines e.g. c("white","red","blue"). All
   possible input can be found in
-  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html).
+  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html), or
+  `""` for no color.
 
 - text_background_color:
 
@@ -81,7 +82,8 @@ rtf_title(
   color by column or by line of text, use character vector with length
   of vector equal to number of columns or lines e.g.
   c("white","red","blue"). All possible input can be found in
-  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html).
+  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html), or
+  `""` for no color.
 
 - text_justification:
 
