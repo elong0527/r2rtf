@@ -158,7 +158,7 @@
 </tr><tr><td>
 <code>text_space</code> of a table</td>
 <td>one value</td>
-<td>also one value for each column</td>
+<td>also one value for each column, row, or cell</td>
 <td>All cells of a row have the same height</td>
 </tr><tr><td>Spaces, indentations, <code>border_width</code>, and <code>nrow</code> with a fraction, such as 100.5</td>
 <td>accepted, and rounded in the RTF code</td>
@@ -227,7 +227,7 @@
 </td>
 <td>always an exponent, such as <code>1.23456789012346e+18</code>
 </td>
-<td>Text of the language</td>
+<td>rtflite writes 15 digits of these numbers</td>
 </tr><tr><td>Durations</td>
 <td>a number without its unit, such as <code>1.5</code>
 </td>
@@ -249,9 +249,9 @@
 <td>written for each table of a page</td>
 <td>once for each page</td>
 <td>Each table of r2rtf has its own page attributes</td>
-</tr><tr><td>List of tables: title, footnote, and source</td>
-<td>each table can have its own title. The title is on all pages, the footnote and source are on the last page, and other locations are an error</td>
-<td>one title, footnote, and source for the document, in all locations</td>
+</tr><tr><td>List of tables: title, subline, footnote, and source</td>
+<td>each table can have its own title and subline. The title is on all pages, the footnote and source are on the last page, and other locations are an error</td>
+<td>one title, subline, footnote, and source for the document, in all locations</td>
 <td>The components belong to the table in r2rtf, and to the document in rtflite</td>
 </tr><tr><td>Footnote and source of a figure with <code>as_table = TRUE</code>
 </td>

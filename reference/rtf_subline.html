@@ -155,8 +155,9 @@ at the decimal point.</p></dd>
 
 
 <dt id="arg-text-convert">text_convert<a class="anchor" aria-label="anchor" href="#arg-text-convert"></a></dt>
-<dd><p>A logical value to convert LaTeX commands, such as <code>"\\alpha"</code>, and the
-shortcuts <code>^</code>, <code>_</code>, <code>&gt;=</code>, and <code>&lt;=</code>. Only complete names of commands are
+<dd><p>A logical value to convert LaTeX commands, such as <code>"\\alpha"</code> and
+<code>"\\bar{x}"</code>, and the shortcuts <code>^</code>, <code>_</code>, <code>&gt;=</code>, and <code>&lt;=</code>. If it is <code>FALSE</code>,
+a line break is displayed as a space. Only complete names of commands are
 converted, so write <code>"{\\dagger}a"</code> for a symbol before a letter. Units can
 follow the micro sign, as in <code>"\\mug/mL"</code>. RTF control words for characters and
 paragraphs, such as <code>"\\line"</code>, are always used. Other backslashes and braces

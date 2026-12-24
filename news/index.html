@@ -208,6 +208,10 @@
 <li>Colors and the font SimSun of a <code><a href="../reference/rtf_rich_text.html">rtf_rich_text()</a></code> theme are displayed if no component has a color or font argument. Before, the document had no color table (pharmaverse/rtflite#291).</li>
 <li>
 <code>\totalpage</code> and <code>\pagenumber_hardcoding</code> are only replaced if they are page numbers. Before, displayed text such as <code>\\totalpage</code> and <code>\totalpages</code> lost its name. A number directly after a control word, as in <code>\tab\totalpage</code> and <code>\tab-\totalpage</code>, is displayed. Before, it was a part of the control word (pharmaverse/rtflite#292).</li>
+<li>A number or hyphen directly after a control word without a parameter is displayed, as in <code>LS mean\line-0.53</code>, <code>18\endash64</code>, and <code>10\super9/L</code>. Before, programs displayed only <code>.53</code>, because they read <code>-0</code> as a part of the control word. <code>\super0</code> and <code>\sub0</code> do not change, because some programs switch the format off (pharmaverse/rtflite#398).</li>
+<li>A format in one value of a footnote or source in the table, such as <code>^</code> in <code>"kg/m^2"</code>, or <code>\b</code>, ends with this value. Before, all lines below it had this format, and were small and raised. A format that is switched off in a later value continues, as in <code>c("\\i a", "b\\i0  c")</code> (pharmaverse/rtflite#396).</li>
+<li>A line break between two words is displayed as a space if <code>text_convert</code> is <code>FALSE</code>. Before, the words were joined (pharmaverse/rtflite#397).</li>
+<li>LaTeX accents, such as <code>\bar{x}</code> and <code>\hat{\beta}</code>, are displayed on their argument, if it is one character or command. Before, they were displayed on the character before it (pharmaverse/rtflite#400).</li>
 <li>
 <code><a href="../reference/rtf_body.html">rtf_body()</a></code> has a clear error if <code>page_by</code> and <code>subline_by</code> contain all columns of the table (pharmaverse/rtflite#308).</li>
 <li>

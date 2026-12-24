@@ -282,8 +282,9 @@ rtf_body(
 
 - text_convert:
 
-  A logical value to convert LaTeX commands, such as `"\\alpha"`, and
-  the shortcuts `^`, `_`, `>=`, and `<=`. Only complete names of
+  A logical value to convert LaTeX commands, such as `"\\alpha"` and
+  `"\\bar{x}"`, and the shortcuts `^`, `_`, `>=`, and `<=`. If it is
+  `FALSE`, a line break is displayed as a space. Only complete names of
   commands are converted, so write `"{\\dagger}a"` for a symbol before a
   letter. Units can follow the micro sign, as in `"\\mug/mL"`. RTF
   control words for characters and paragraphs, such as `"\\line"`, are

@@ -501,7 +501,9 @@ to display data source inside the table body.</p>
 </h2>
 <p>In the <code>r2rtf</code> package, <code>'^'</code> is a character to
 be converted to rtf code <code>'\\super'</code> to generate superscript;
-<code>'_'</code> is for subscript.</p>
+<code>'_'</code> is for subscript. They apply to the rest of the text,
+also after a line break. Use braces to end them, as in
+<code>'kg/m{^2} (n)'</code>.</p>
 <p>Similarly, <code>'&lt;='</code> is a <code>r2rtf</code> package
 specified character to be converted to LaTeX command
 <code>'\\leq'</code> to generate special character
