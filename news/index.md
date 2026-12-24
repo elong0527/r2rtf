@@ -1,6 +1,29 @@
 # Changelog
 
-## r2rtf (development version)
+## r2rtf 1.4.0
+
+This version writes the same RTF as the Python package
+[rtflite](https://github.com/pharmaverse/rtflite) for the same table.
+Please read the first two sections before you update r2rtf in a project
+with existing tables:
+
+- Arguments that were ignored, repeated, or misunderstood before are an
+  error now, and the message has the name of the argument.
+- Page breaks can move. A page has at most `nrow` lines of
+  [`rtf_page()`](https://merck.github.io/r2rtf/reference/rtf_page.md),
+  unless one row is higher than a page, or `rows_per_page` of
+  [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md)
+  defines the pages. The width of text is also measured more exactly.
+- Backslashes and braces in text are displayed, unless they are part of
+  a command or shortcut, such as `\alpha` or `{^a}`. Only complete names
+  of LaTeX commands are converted. Characters that are not ASCII are
+  displayed correctly in all fonts.
+- A document has one page header and one page footer. Use
+  [`assemble_rtf()`](https://merck.github.io/r2rtf/reference/assemble_rtf.md)
+  for tables with different ones.
+
+The differences between both packages that remain are listed in
+[KNOWN_DIFFERENCES.md](https://github.com/Merck/r2rtf/blob/master/KNOWN_DIFFERENCES.md).
 
 ### Breaking changes
 
@@ -14,17 +37,17 @@
 - [`rtf_encode()`](https://merck.github.io/r2rtf/reference/rtf_encode.md)
   stops if the input is not a table. Before, it returned `NULL`
   (pharmaverse/rtflite#258).
-- `rtf_footnote("")` and `rtf_source("")` do not add an empty row to the
-  table, or an empty paragraph (pharmaverse/rtflite#272).
-- Missing values in a `page_by` or `subline_by` column are an error.
-  Before, the rows were displayed in the group above them
-  (pharmaverse/rtflite#267).
+- Missing values in a `page_by` or `subline_by` column are an error that
+  names the argument. Before, rows with a missing value at the end of
+  `page_by` were displayed in the group above them, and the messages of
+  the other cases were not clear (pharmaverse/rtflite#267).
 - [`rtf_encode()`](https://merck.github.io/r2rtf/reference/rtf_encode.md)
   stops if `nrow` of
   [`rtf_page()`](https://merck.github.io/r2rtf/reference/rtf_page.md) is
   too small for one row of the table between the title, column header,
   footnote, and source. The message has the number of lines that are
-  required (pharmaverse/rtflite#266).
+  required. Before, the message was not clear, or the page had more
+  lines than `nrow` (pharmaverse/rtflite#266).
 - An argument with a wrong number of values is an error that names the
   argument. Before, the values were repeated or dropped, so the format
   of a column could change from row to row (pharmaverse/rtflite#298).
@@ -33,6 +56,8 @@
     one row, or the dimension of the table.
   - `cell_height` and `cell_justification` have one value, or one value
     for each row.
+  - `col_rel_width` has positive values: one value, or one value for
+    each column (pharmaverse/rtflite#271).
   - An argument for a title, subline, footnote, source, page header, or
     page footer has one value, or one value for each line of text.
   - `border_first`, `border_last`, `border_color_first`, and
@@ -56,11 +81,13 @@
   for example `border_width = NULL`, `cell_height = NULL`,
   `text_font = NULL`, or `text_convert = NA`. The message has the name
   of the argument. Before, the RTF was not valid, the text had another
-  font, or the message was about the code of r2rtf.
-- An infinite number, such as `text_indent_left = Inf`,
-  `col_width = Inf`, or `nrow = Inf`, is an error that names the
-  argument. Before, it could be written in the RTF code, for example as
-  `\cellxInf` (pharmaverse/rtflite#346).
+  font or was `NA`, or the message was about the code of r2rtf.
+- An infinite number, such as `text_indent_left = Inf` or
+  `col_width = Inf`, is an error that names the argument. Before, it
+  could be written in the RTF code, for example as `\cellxInf`.
+  `nrow = Inf` is also an error. Before, it displayed the table in one
+  page. Use a large number, such as `nrow = 1e6`
+  (pharmaverse/rtflite#346).
 - A `border_width` that is rounded to 0, such as 0.4, is an error.
   Before, the RTF was not valid.
 - A missing value in the text of a title, subtitle, subline, footnote,
@@ -69,10 +96,14 @@
 - [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md)
   stops if a column of the table is a list, a data frame, or a matrix
   with several columns. The message has the name of the column. Before,
-  R code such as `c("a", "b")` was displayed for a list, and the values
-  of a data frame were in the wrong rows. Convert the column to text
-  first, for example with `vapply(tbl$x, toString, "")` for a list
-  (pharmaverse/rtflite#347).
+  a list with one value in each row was displayed, but other values were
+  displayed as R code, such as `c("a", "b")`, or stopped with an error
+  of R. Convert the column to text first, for example with
+  `vapply(tbl$x, toString, "")` for a list (pharmaverse/rtflite#347).
+- [`rtf_read_figure()`](https://merck.github.io/r2rtf/reference/rtf_read_figure.md)
+  stops if the extension of a file is not `.png`, `.jpg`, `.jpeg`, or
+  `.emf`. Before, the picture in the RTF was not valid
+  (pharmaverse/rtflite#259).
 - [`assemble_rtf()`](https://merck.github.io/r2rtf/reference/assemble_rtf.md)
   and
   [`assemble_docx()`](https://merck.github.io/r2rtf/reference/assemble_docx.md)
@@ -83,7 +114,9 @@
 - [`assemble_rtf()`](https://merck.github.io/r2rtf/reference/assemble_rtf.md)
   stops if the end of an input file is missing, for example because the
   program that wrote it was stopped, or if a brace has no pair. The
-  message has the name of the file (pharmaverse/rtflite#386).
+  message has the name of the file. Before, it wrote the output file
+  without a message, and this file could be not valid
+  (pharmaverse/rtflite#386).
 - [`rtf_encode()`](https://merck.github.io/r2rtf/reference/rtf_encode.md)
   stops if the tables of a list have different page headers or different
   page footers, also if only the format is different, because a document
@@ -93,9 +126,8 @@
   (pharmaverse/rtflite#349).
 - [`write_rtf()`](https://merck.github.io/r2rtf/reference/write_rtf.md),
   [`write_docx()`](https://merck.github.io/r2rtf/reference/write_docx.md),
-  [`write_html()`](https://merck.github.io/r2rtf/reference/write_html.md),
   and
-  [`write_pdf()`](https://merck.github.io/r2rtf/reference/write_pdf.md)
+  [`write_html()`](https://merck.github.io/r2rtf/reference/write_html.md)
   stop if the text does not start with `{\rtf`, for example because
   [`rtf_encode()`](https://merck.github.io/r2rtf/reference/rtf_encode.md)
   is missing. Before, they wrote the values of the table as text
@@ -110,6 +142,8 @@
 
 ### Changes in output
 
+- `rtf_footnote("")` and `rtf_source("")` do not add an empty row to the
+  table, or an empty paragraph (pharmaverse/rtflite#272).
 - A column header from
   [`rtf_colheader()`](https://merck.github.io/r2rtf/reference/rtf_colheader.md)
   without `col_rel_width` has the column widths of
@@ -135,9 +169,10 @@
   each argument except `text_convert` (pharmaverse/rtflite#299).
 - Each line of a title, subline, footnote, or source is a paragraph if
   the lines have different values of an indentation or space, or of
-  `text_hyphenation`. Before, only `text_justification` could be
-  different, and the first value of the others was used
-  (pharmaverse/rtflite#299).
+  `text_hyphenation`. Before, the first indentation was used for all
+  lines, and the text was repeated for each value of a space or of
+  `text_hyphenation`. For a title or subline, the table was repeated as
+  well (pharmaverse/rtflite#272, pharmaverse/rtflite#299).
 - `text_space_before`, `text_space_after`, `border_width`, and
   `cell_vertical_justification` with one value for each column are used
   for the columns. Before, the values were used in the wrong cells if
@@ -168,13 +203,13 @@
     (pharmaverse/rtflite#288).
   - Chinese, Japanese, and Korean text without spaces can have more than
     one line (pharmaverse/rtflite#288).
-  - The width of text with line breaks in Courier New is the width of
-    its widest line. Before, it was the sum of all lines
-    (pharmaverse/rtflite#290). `\line` is a line break for all fonts. A
-    tab has no width in all fonts.
-  - Each line of a text with line breaks is counted with its own width.
-    Before, all of its lines had the average character width of the
-    longest line, and the indentation of the first line.
+  - Each line of a text with line breaks is counted with its own width,
+    and `\line` is a line break for all fonts. Before, all lines had the
+    average character width of the longest line and the indentation of
+    the first line, and in Courier New the widths of all lines were
+    added (pharmaverse/rtflite#290).
+  - A tab character (`"\t"`) has no width. Before, it had the width of
+    one character in Courier New.
   - The control words of
     [`rtf_rich_text()`](https://merck.github.io/r2rtf/reference/rtf_rich_text.md)
     have no width, and its text is measured with its own font, font
@@ -185,10 +220,10 @@
     if `text_convert` is `TRUE`. Before, their name was measured
     (pharmaverse/rtflite#291).
 - In `pageby_row = "first_row"` with several `page_by` variables, each
-  record is displayed once and has the columns of the table. Before, the
-  first record of a section had an additional cell with the value of the
-  other `page_by` variable, and was displayed for each variable
-  (pharmaverse/rtflite#295).
+  record is displayed once in a page and has the columns of the table.
+  Before, the first record of a section had an additional cell with the
+  value of the other `page_by` variable, and was displayed for each
+  variable (pharmaverse/rtflite#295).
 - A `page_by` group with the label `"-----"` does not use a line of the
   page (pharmaverse/rtflite#295).
 - In a list of tables, a table without title and subline has those of
@@ -203,11 +238,6 @@
   displayed above the first record of the table if
   `pageby_row = "first_row"` and there is no column header.
 - Empty lines of titles and of other text are lines of the page.
-- [`rtf_encode()`](https://merck.github.io/r2rtf/reference/rtf_encode.md)
-  stops if a table with one row does not fit in one page with its title
-  in the first page and its footnote or source in the last page. Before,
-  the page had more lines than `nrow` of
-  [`rtf_page()`](https://merck.github.io/r2rtf/reference/rtf_page.md).
 - Each letter of `text_format` is written once, in the order of its
   first occurrence. For example, `"bb"` writes `\b`, and not `\b\b`
   (pharmaverse/rtflite#351).
@@ -263,8 +293,11 @@
 - [`rtf_rich_text()`](https://merck.github.io/r2rtf/reference/rtf_rich_text.md)
   only replaces the tags, and the component that displays the text
   converts LaTeX commands and shortcuts, if `text_convert` is `TRUE`.
-  Before, text was converted twice, so the underscore of
-  `{.emph SITE\_01}` was a subscript (pharmaverse/rtflite#291).
+  Before,
+  [`rtf_rich_text()`](https://merck.github.io/r2rtf/reference/rtf_rich_text.md)
+  converted the text itself, also with `text_convert = FALSE`, and
+  `{.emph SITE\_01}` was displayed as `SITE\sub 01`
+  (pharmaverse/rtflite#291).
 - [`rtf_rich_text()`](https://merck.github.io/r2rtf/reference/rtf_rich_text.md)
   writes attributes in the same order as rtflite: font, font size,
   formats, text color, and background color. A style without attributes
@@ -273,16 +306,15 @@
   not for each page. `\pagenumber_hardcoding` is a field in them.
   Before, LibreOffice displayed the number of the first page on all
   pages, also in the files of
-  [`write_pdf()`](https://merck.github.io/r2rtf/reference/write_pdf.md)
-  and
-  [`write_docx()`](https://merck.github.io/r2rtf/reference/write_docx.md).
-  In a document from
-  [`assemble_rtf()`](https://merck.github.io/r2rtf/reference/assemble_rtf.md),
-  the page numbers start again in a file with this field, so
-  `\pagenumber` in the files after it is not the page of the document.
-  With `verbose = TRUE`, `page` and `margin` of
-  [`rtf_encode()`](https://merck.github.io/r2rtf/reference/rtf_encode.md)
-  have one value for each page (pharmaverse/rtflite#349).
+  [`write_docx()`](https://merck.github.io/r2rtf/reference/write_docx.md)
+  (pharmaverse/rtflite#349).
+  - In
+    [`assemble_rtf()`](https://merck.github.io/r2rtf/reference/assemble_rtf.md),
+    the page numbers start again at 1 in a file with this field, and
+    `\pagenumber` in the next files continues from there.
+  - With `verbose = TRUE`, `page` and `margin` of
+    [`rtf_encode()`](https://merck.github.io/r2rtf/reference/rtf_encode.md)
+    have one value for each page.
 - [`assemble_rtf()`](https://merck.github.io/r2rtf/reference/assemble_rtf.md)
   writes each file as a section with its own page size, orientation,
   margins, page header, and page footer. Before, all pages had the
@@ -387,20 +419,22 @@
   is added to the default tags `.emph` and `.strong`. Before, it
   replaced them (pharmaverse/rtflite#313).
 - [`rtf_read_figure()`](https://merck.github.io/r2rtf/reference/rtf_read_figure.md)
-  accepts files with the extension `.jpg` and extensions in upper case.
-  Other formats are an error (pharmaverse/rtflite#259).
+  accepts files with the extension `.jpg` and extensions in upper case
+  (pharmaverse/rtflite#259).
 - Find LibreOffice with the name `soffice` or any version number. The
   option `r2rtf.libreoffice` sets its path (pharmaverse/rtflite#260).
 - [`write_rtf()`](https://merck.github.io/r2rtf/reference/write_rtf.md)
   creates the directory of the file (pharmaverse/rtflite#260).
 - [`assemble_rtf()`](https://merck.github.io/r2rtf/reference/assemble_rtf.md)
   displays characters that are not ASCII in files of earlier versions,
-  for example `café`, if the file is in UTF-8. LibreOffice displays
-  other characters in the single file (pharmaverse/rtflite#386).
+  for example `café`. Before, LibreOffice displayed `cafÃ©` in some
+  fonts, such as Arial (pharmaverse/rtflite#386).
 - [`assemble_rtf()`](https://merck.github.io/r2rtf/reference/assemble_rtf.md)
   combines files of rtflite, also if they have different color tables or
   landscape pages. If an input file is not an RTF document of r2rtf or
-  rtflite, the message has its name (pharmaverse/rtflite#339).
+  rtflite, the message has its name (pharmaverse/rtflite#339). Before,
+  files of rtflite could have the colors of the first file, and all
+  pages had the same orientation.
 
 ### Deprecated
 
@@ -421,10 +455,9 @@
 - Text of a file without a declared encoding, for example from
   [`read.csv()`](https://rdrr.io/r/utils/read.table.html), is displayed
   correctly in every locale: as UTF-8 if it is valid, and in the
-  encoding of the session or as Windows-1252 otherwise. Before,
-  `<c3><a9>` was displayed instead of `é` in the C locale, and column
-  headers with such text were an error or lost
-  (pharmaverse/rtflite#289).
+  encoding of the session or as Windows-1252 otherwise. Before, `Ã©` was
+  displayed instead of `é`, and column headers with such text were an
+  error or lost (pharmaverse/rtflite#289).
 - Colors and the font SimSun of a
   [`rtf_rich_text()`](https://merck.github.io/r2rtf/reference/rtf_rich_text.md)
   theme are displayed if no component has a color or font argument.
@@ -485,8 +518,10 @@
 - Tables can be created again on R versions before 4.4.0. r2rtf 1.2.0 to
   1.3.1 used the operator `%||%` without defining it, which stopped with
   `could not find function "%||%"` (pharmaverse/rtflite#257).
-- Error messages for invalid arguments show the name of the argument and
-  the value (pharmaverse/rtflite#272).
+- Error messages for invalid arguments show the name of the argument,
+  and the value if possible, for example “`text_font_size` must be a
+  positive number; got 0” (pharmaverse/rtflite#272,
+  pharmaverse/rtflite#346).
 - `text_space`, `text_indent_first`, `text_indent_left`,
   `text_indent_right`, and `use_color` are checked when a function is
   called. Before, some invalid values were an error of
@@ -498,8 +533,6 @@
   [`rtf_figure()`](https://merck.github.io/r2rtf/reference/rtf_figure.md),
   names the function that is missing (pharmaverse/rtflite#296,
   pharmaverse/rtflite#303).
-- Titles are not repeated if `text_space_before` or `text_space_after`
-  has several values (pharmaverse/rtflite#272).
 - Values in twips, such as `text_space_before = 100.5`, are rounded.
   Before, `.5` was displayed in the document (pharmaverse/rtflite#272).
 - The font SimSun (`text_font = 11`) is defined in the font table if it
@@ -507,6 +540,7 @@
 - [`rtf_title()`](https://merck.github.io/r2rtf/reference/rtf_title.md)
   without a title returns the table (pharmaverse/rtflite#272).
 - The text of
+  [`rtf_title()`](https://merck.github.io/r2rtf/reference/rtf_title.md),
   [`rtf_subline()`](https://merck.github.io/r2rtf/reference/rtf_subline.md),
   [`rtf_footnote()`](https://merck.github.io/r2rtf/reference/rtf_footnote.md),
   [`rtf_source()`](https://merck.github.io/r2rtf/reference/rtf_source.md),
@@ -514,15 +548,10 @@
   and
   [`rtf_page_footer()`](https://merck.github.io/r2rtf/reference/rtf_page_footer.md)
   can be [`character()`](https://rdrr.io/r/base/character.html), which
-  displays nothing, as in
-  [`rtf_title()`](https://merck.github.io/r2rtf/reference/rtf_title.md).
-  Before, it was an error (pharmaverse/rtflite#346).
+  displays nothing. Before, it was an error (pharmaverse/rtflite#346).
 - Numbers in the RTF code do not have an exponent. Before,
   `text_indent_left = 100000` wrote `\li1e+05`, which is not valid
   (pharmaverse/rtflite#346).
-- The error message for a number that is 0 or negative names the
-  argument and shows the value, for example “`text_font_size` must be a
-  positive number; got 0” (pharmaverse/rtflite#346).
 - LaTeX commands that start with the name of another command, such as
   `\langle` and `\lneqq`, are converted to their own symbol, and RTF
   control words such as `\caps` are not changed
@@ -579,33 +608,31 @@
 - [`write_rtf()`](https://merck.github.io/r2rtf/reference/write_rtf.md),
   [`write_docx()`](https://merck.github.io/r2rtf/reference/write_docx.md),
   [`write_html()`](https://merck.github.io/r2rtf/reference/write_html.md),
-  [`write_pdf()`](https://merck.github.io/r2rtf/reference/write_pdf.md),
   and
   [`rtf_read_figure()`](https://merck.github.io/r2rtf/reference/rtf_read_figure.md)
   have clear error messages for a wrong `file`, for example a directory,
   a missing value, or a figure that does not exist. A figure file that
   is empty is also an error. Before, the document had no picture.
 - [`write_html()`](https://merck.github.io/r2rtf/reference/write_html.md)
-  writes figures into the HTML file. Before, the HTML file referred to
-  pictures that did not exist (pharmaverse/rtflite#301).
+  writes figures into the HTML file. Before, each picture was another
+  file next to it, and a figure without a title was missing
+  (pharmaverse/rtflite#301).
 - [`write_html()`](https://merck.github.io/r2rtf/reference/write_html.md)
-  writes all lines of a title, subline, footnote, or source if they have
-  different values of an argument, such as
-  `text_justification = c("l", "c")`, and the text after a `\par`.
-  Before, only the first line was in the HTML file, and `C:\params` was
-  displayed as `C:\cellams`.
+  writes all lines of a title if they have different values of
+  `text_justification`, and the text after a `\par` in a title, subline,
+  footnote, or source that is not displayed as a table. Before, only the
+  first line was in the HTML file.
 - [`write_html()`](https://merck.github.io/r2rtf/reference/write_html.md)
   does not write an empty file in R 3.5 (pharmaverse/rtflite#301).
 - [`write_rtf()`](https://merck.github.io/r2rtf/reference/write_rtf.md)
   writes a valid document for the result of `rtf_encode(verbose = TRUE)`
   (pharmaverse/rtflite#386).
-- [`write_docx()`](https://merck.github.io/r2rtf/reference/write_docx.md),
-  [`write_html()`](https://merck.github.io/r2rtf/reference/write_html.md),
+- [`write_docx()`](https://merck.github.io/r2rtf/reference/write_docx.md)
   and
-  [`write_pdf()`](https://merck.github.io/r2rtf/reference/write_pdf.md)
+  [`write_html()`](https://merck.github.io/r2rtf/reference/write_html.md)
   can run at the same time in the processes of
-  [`parallel::mclapply()`](https://rdrr.io/r/parallel/mclapply.html)
-  (pharmaverse/rtflite#386).
+  [`parallel::mclapply()`](https://rdrr.io/r/parallel/mclapply.html).
+  Before, some files were missing (pharmaverse/rtflite#386).
 - [`write_docx()`](https://merck.github.io/r2rtf/reference/write_docx.md)
   and
   [`write_html()`](https://merck.github.io/r2rtf/reference/write_html.md)
@@ -619,9 +646,8 @@
 - [`assemble_docx()`](https://merck.github.io/r2rtf/reference/assemble_docx.md)
   uses the page size of each input file. Before, all pages were A4. Each
   file starts on the next page instead of the next odd page, and there
-  is no empty page after the last file (pharmaverse/rtflite#340).
-- `col_rel_width` with a wrong number of values, or with values that are
-  not positive, is an error (pharmaverse/rtflite#271).
+  is no empty page after the last file. The direction of the pages is
+  still the value of `landscape` (pharmaverse/rtflite#340).
 - `|` in the name of a column does not split the cell of the default
   column header (pharmaverse/rtflite#271).
 
