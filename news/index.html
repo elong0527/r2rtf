@@ -159,6 +159,8 @@
 <li>Find LibreOffice with the name <code>soffice</code> or any version number. The option <code>r2rtf.libreoffice</code> sets its path (pharmaverse/rtflite#260).</li>
 <li>
 <code><a href="../reference/write_rtf.html">write_rtf()</a></code> creates the directory of the file (pharmaverse/rtflite#260).</li>
+<li>
+<code><a href="../reference/assemble_rtf.html">assemble_rtf()</a></code> combines files of rtflite, also if they have different color tables or landscape pages. If an input file is not an RTF document of r2rtf or rtflite, the message has its name (pharmaverse/rtflite#339).</li>
 </ul></div>
 <div class="section level3">
 <h3 id="deprecated-development-version">Deprecated<a class="anchor" aria-label="anchor" href="#deprecated-development-version"></a></h3>
@@ -235,6 +237,8 @@
 <code><a href="../reference/write_docx.html">write_docx()</a></code> and <code><a href="../reference/write_html.html">write_html()</a></code> only write the output file. Before, <code>write_html(x, "a.htm")</code> deleted the file <code>a.html</code> in the same directory (pharmaverse/rtflite#301).</li>
 <li>
 <code><a href="../reference/assemble_docx.html">assemble_docx()</a></code> creates the directory of the output file, as <code><a href="../reference/assemble_rtf.html">assemble_rtf()</a></code> does. It works if the path of an input file has the character <code>&amp;</code> or <code>&lt;</code>. Before, it stopped with an error (pharmaverse/rtflite#302).</li>
+<li>
+<code><a href="../reference/assemble_docx.html">assemble_docx()</a></code> uses the page size of each input file. Before, all pages were A4. Each file starts on the next page instead of the next odd page, and there is no empty page after the last file (pharmaverse/rtflite#340).</li>
 <li>
 <code>col_rel_width</code> with a wrong number of values, or with values that are not positive, is an error (pharmaverse/rtflite#271).</li>
 <li>

@@ -326,6 +326,10 @@
   option `r2rtf.libreoffice` sets its path (pharmaverse/rtflite#260).
 - [`write_rtf()`](https://merck.github.io/r2rtf/reference/write_rtf.md)
   creates the directory of the file (pharmaverse/rtflite#260).
+- [`assemble_rtf()`](https://merck.github.io/r2rtf/reference/assemble_rtf.md)
+  combines files of rtflite, also if they have different color tables or
+  landscape pages. If an input file is not an RTF document of r2rtf or
+  rtflite, the message has its name (pharmaverse/rtflite#339).
 
 ### Deprecated
 
@@ -496,6 +500,10 @@
   [`assemble_rtf()`](https://merck.github.io/r2rtf/reference/assemble_rtf.md)
   does. It works if the path of an input file has the character `&` or
   `<`. Before, it stopped with an error (pharmaverse/rtflite#302).
+- [`assemble_docx()`](https://merck.github.io/r2rtf/reference/assemble_docx.md)
+  uses the page size of each input file. Before, all pages were A4. Each
+  file starts on the next page instead of the next odd page, and there
+  is no empty page after the last file (pharmaverse/rtflite#340).
 - `col_rel_width` with a wrong number of values, or with values that are
   not positive, is an error (pharmaverse/rtflite#271).
 - `|` in the name of a column does not split the cell of the default
