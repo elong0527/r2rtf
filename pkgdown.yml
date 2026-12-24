@@ -1,0 +1,19 @@
+pandoc: 3.8.3
+pkgdown: 2.2.1
+pkgdown_sha: ~
+articles:
+  design-pattern: design-pattern.html
+  example-ae-summary: example-ae-summary.html
+  example-basechar: example-basechar.html
+  example-efficacy: example-efficacy.html
+  example-figure: example-figure.html
+  example-sublineby-pageby-groupby: example-sublineby-pageby-groupby.html
+  r2rtf-cran: r2rtf-cran.html
+  r2rtf: r2rtf.html
+  rtf-convert-format: rtf-convert-format.html
+  rtf-row: rtf-row.html
+  rtf-text: rtf-text.html
+last_built: 2026-12-24T01:54Z
+urls:
+  reference: https://merck.github.io/r2rtf/reference
+  article: https://merck.github.io/r2rtf/articles
