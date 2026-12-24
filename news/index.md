@@ -52,6 +52,11 @@
   for each row in
   [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md)
   (pharmaverse/rtflite#296).
+- `NULL` and missing values are an error if an argument needs a value,
+  for example `border_width = NULL`, `text_font = NULL`, or
+  `text_convert = NA`. The message has the name of the argument. Before,
+  the RTF was not valid, the text had another font, or the message was
+  about the code of r2rtf.
 - [`assemble_rtf()`](https://merck.github.io/r2rtf/reference/assemble_rtf.md)
   and
   [`assemble_docx()`](https://merck.github.io/r2rtf/reference/assemble_docx.md)
@@ -448,6 +453,11 @@
   does not remove the color of the first row of
   [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md) if
   there is a column header.
+- `group_by`, `page_by`, and `subline_by` of
+  [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md)
+  can be [`character()`](https://rdrr.io/r/base/character.html), which
+  is the same as `NULL`. Before, it was an error, except for `group_by`
+  with `page_by`.
 - `border_first` and `border_last` of
   [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md)
   can be `NULL`, which is the same as `border_top` and `border_bottom`.

@@ -64,6 +64,8 @@
 <li>
 <code>cell_nrow</code> must be a positive whole number: one value, or one value for each row in <code><a href="../reference/rtf_body.html">rtf_body()</a></code> (pharmaverse/rtflite#296).</li>
 <li>
+<code>NULL</code> and missing values are an error if an argument needs a value, for example <code>border_width = NULL</code>, <code>text_font = NULL</code>, or <code>text_convert = NA</code>. The message has the name of the argument. Before, the RTF was not valid, the text had another font, or the message was about the code of r2rtf.</li>
+<li>
 <code><a href="../reference/assemble_rtf.html">assemble_rtf()</a></code> and <code><a href="../reference/assemble_docx.html">assemble_docx()</a></code> stop if an input file does not exist, and do not write a file. The message has the names of the missing files. Before, they gave a warning, and the output did not have the missing tables. A directory is not an input file (pharmaverse/rtflite#302).</li>
 <li>
 <code><a href="../reference/write_rtf.html">write_rtf()</a></code>, <code><a href="../reference/write_docx.html">write_docx()</a></code>, <code><a href="../reference/write_html.html">write_html()</a></code>, and <code><a href="../reference/write_pdf.html">write_pdf()</a></code> stop if the text does not start with <code>{\rtf</code>, for example because <code><a href="../reference/rtf_encode.html">rtf_encode()</a></code> is missing. Before, they wrote the values of the table as text (pharmaverse/rtflite#304).</li>
@@ -212,6 +214,8 @@
 <li>The output does not depend on the order in which <code><a href="../reference/rtf_page.html">rtf_page()</a></code>, <code><a href="../reference/rtf_title.html">rtf_title()</a></code>, <code><a href="../reference/rtf_body.html">rtf_body()</a></code>, <code><a href="../reference/rtf_footnote.html">rtf_footnote()</a></code>, and the other functions are called. Before, colors were lost and text had another indentation if <code><a href="../reference/rtf_page.html">rtf_page()</a></code> was called last (pharmaverse/rtflite#264).</li>
 <li>
 <code>border_color_first</code> of <code><a href="../reference/rtf_page.html">rtf_page()</a></code> does not remove the color of the first row of <code><a href="../reference/rtf_body.html">rtf_body()</a></code> if there is a column header.</li>
+<li>
+<code>group_by</code>, <code>page_by</code>, and <code>subline_by</code> of <code><a href="../reference/rtf_body.html">rtf_body()</a></code> can be <code><a href="https://rdrr.io/r/base/character.html" class="external-link">character()</a></code>, which is the same as <code>NULL</code>. Before, it was an error, except for <code>group_by</code> with <code>page_by</code>.</li>
 <li>
 <code>border_first</code> and <code>border_last</code> of <code><a href="../reference/rtf_body.html">rtf_body()</a></code> can be <code>NULL</code>, which is the same as <code>border_top</code> and <code>border_bottom</code>. Before, it could stop with “incorrect number of subscripts on matrix”.</li>
 <li>
