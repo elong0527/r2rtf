@@ -52,7 +52,9 @@ rtf_page(
   Number of rows in each page, including title, column header, footnote
   and source. Use `rows_per_page` in
   [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md) to
-  define the number of table body rows in each page.
+  define the number of table body rows in each page. Then `nrow` does
+  not define page breaks, and a warning is given if a page has more
+  lines than `nrow`.
 
 - border_first:
 

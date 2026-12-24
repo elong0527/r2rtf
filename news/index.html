@@ -44,10 +44,14 @@
 <code><a href="../reference/rtf_encode.html">rtf_encode()</a></code> stops if the input is not a table. Before, it returned <code>NULL</code> (pharmaverse/rtflite#258).</li>
 <li>
 <code>rtf_footnote("")</code> does not add an empty row to the table (pharmaverse/rtflite#272).</li>
+<li>Missing values in a <code>page_by</code> or <code>subline_by</code> column are an error. Before, the rows were displayed in the group above them (pharmaverse/rtflite#267).</li>
+<li>
+<code><a href="../reference/rtf_encode.html">rtf_encode()</a></code> stops if <code>nrow</code> of <code><a href="../reference/rtf_page.html">rtf_page()</a></code> is too small for one row of the table between the title, column header, footnote, and source. The message has the number of lines that are required (pharmaverse/rtflite#266).</li>
 </ul></div>
 <div class="section level3">
 <h3 id="changes-in-output-development-version">Changes in output<a class="anchor" aria-label="anchor" href="#changes-in-output-development-version"></a></h3>
-<ul><li>Backslashes and braces in text are displayed, unless they are part of a LaTeX command, a shortcut such as <code>{^a}</code>, or a known RTF control word. Before, a value such as <code>BMI }25</code> removed the rest of the table, and the text after a backslash was hidden. Use <code>\\\\</code> in an R string for a backslash before a name that is a command (pharmaverse/rtflite#262).</li>
+<ul><li>A page never has more lines than <code>nrow</code> of <code><a href="../reference/rtf_page.html">rtf_page()</a></code>, unless one row is higher than a page, or <code>rows_per_page</code> of <code><a href="../reference/rtf_body.html">rtf_body()</a></code> defines the pages. This changes page breaks of tables with rows of more than one line, with <code>subline_by</code>, or with a title, footnote, or source in the first page only. Page breaks of other tables only change if a page had more lines than <code>nrow</code> (pharmaverse/rtflite#266).</li>
+<li>Backslashes and braces in text are displayed, unless they are part of a LaTeX command, a shortcut such as <code>{^a}</code>, or a known RTF control word. Before, a value such as <code>BMI }25</code> removed the rest of the table, and the text after a backslash was hidden. Use <code>\\\\</code> in an R string for a backslash before a name that is a command (pharmaverse/rtflite#262).</li>
 <li>Characters that are not ASCII, such as <code>°</code>, <code>é</code>, and <code>≥</code>, are displayed correctly in all text without <code>rtf_page(use_i18n = TRUE)</code>, which now only adds the font SimSun (pharmaverse/rtflite#261).</li>
 <li>
 <code>&gt;=</code> and <code>&lt;=</code> do not add a space after the symbol (pharmaverse/rtflite#263).</li>
@@ -87,7 +91,17 @@
 </ul></div>
 <div class="section level3">
 <h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
-<ul><li>LaTeX commands, such as <code>\alpha</code>, are converted to the correct character in R 3.5 and 3.6. Before, another character was displayed, or <code><a href="../reference/rtf_encode.html">rtf_encode()</a></code> stopped with an error (pharmaverse/rtflite#257).</li>
+<ul><li>Line breaks in cells, titles, footnotes, and sources are used to define page breaks (pharmaverse/rtflite#266).</li>
+<li>
+<code>border_last</code> of <code><a href="../reference/rtf_page.html">rtf_page()</a></code> is displayed below the last row of the table if the footnote or source is only in the first page (pharmaverse/rtflite#266).</li>
+<li>
+<code>page_by</code>, <code>subline_by</code>, and <code>group_by</code> do not mix up groups if their values have a hyphen, such as <code>"A-B"</code> and <code>"C"</code>, and <code>"A"</code> and <code>"B-C"</code> (pharmaverse/rtflite#267).</li>
+<li>
+<code>pageby_row = "first_row"</code> can be used with <code>group_by</code> (pharmaverse/rtflite#267).</li>
+<li>The value <code>"-----"</code> removes the row of its variable if there is more than one <code>page_by</code> variable (pharmaverse/rtflite#267).</li>
+<li>The first record of a group with the label <code>"-----"</code> is displayed if <code>pageby_row = "first_row"</code>. Before, it was removed from the table (pharmaverse/rtflite#267).</li>
+<li>All <code>page_by</code> rows are repeated in the next page if there are three or more <code>page_by</code> variables (pharmaverse/rtflite#267).</li>
+<li>LaTeX commands, such as <code>\alpha</code>, are converted to the correct character in R 3.5 and 3.6. Before, another character was displayed, or <code><a href="../reference/rtf_encode.html">rtf_encode()</a></code> stopped with an error (pharmaverse/rtflite#257).</li>
 <li>
 <code>page_by</code> section rows are now always on the same page as their first data row. Making room for footnotes and data source on the last page no longer separates them, moves rows from earlier pages, or stops with the error “The page contain now table” (<a href="https://github.com/Merck/r2rtf/issues/298" class="external-link">#298</a>).</li>
 <li>The <code>page_by</code> header repeated in the next page is now from the correct section when <code>subline_by</code> is used and sublines have the same <code>page_by</code> values. Previously, the header of another section could be displayed.</li>

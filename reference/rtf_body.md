@@ -277,7 +277,9 @@ rtf_body(
   page. Default is `TRUE`. If the value is `FALSE`, the `pageby` header
   is displayed in the first page of the `pageby` group. The special
   `pageby` value `"-----"` is to avoid displaying a `pageby` header for
-  this group.
+  this group. It can be used in each variable of `page_by`. If
+  `pageby_row = "first_row"`, the first record of the group stays in the
+  table body.
 
 - pageby_row:
 
