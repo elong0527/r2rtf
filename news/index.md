@@ -79,9 +79,11 @@ The differences between both packages that remain are listed in
   (pharmaverse/rtflite#296).
 - `NULL` and missing values are an error if an argument needs a value,
   for example `border_width = NULL`, `cell_height = NULL`,
-  `text_font = NULL`, or `text_convert = NA`. The message has the name
-  of the argument. Before, the RTF was not valid, the text had another
-  font or was `NA`, or the message was about the code of r2rtf.
+  `text_font = NULL`, `text_convert = NA`, or `page_title = NULL` of
+  [`rtf_encode()`](https://merck.github.io/r2rtf/reference/rtf_encode.md).
+  The message has the name of the argument. Before, the RTF was not
+  valid, the text had another font or was `NA`, or the message was about
+  the code of r2rtf (pharmaverse/rtflite#407).
 - An infinite number, such as `text_indent_left = Inf` or
   `col_width = Inf`, is an error that names the argument. Before, it
   could be written in the RTF code, for example as `\cellxInf`.
@@ -117,6 +119,19 @@ The differences between both packages that remain are listed in
   message has the name of the file. Before, it wrote the output file
   without a message, and this file could be not valid
   (pharmaverse/rtflite#386).
+- [`assemble_rtf()`](https://merck.github.io/r2rtf/reference/assemble_rtf.md)
+  stops if the fonts of the input files have different numbers, for
+  example if only some files were saved in LibreOffice, or if the saved
+  files have different fonts. Before, text could have another font, or
+  rows were missing (pharmaverse/rtflite#412, pharmaverse/rtflite#420).
+- [`rtf_encode()`](https://merck.github.io/r2rtf/reference/rtf_encode.md)
+  stops if the table was changed after
+  [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md)
+  and is not valid any more, for example if the rows of a group are not
+  together, or if the columns have another order. Before, the old values
+  could be displayed. Change the table before
+  [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md)
+  (pharmaverse/rtflite#401).
 - [`rtf_encode()`](https://merck.github.io/r2rtf/reference/rtf_encode.md)
   stops if the tables of a list have different page headers or different
   page footers, also if only the format is different, because a document
@@ -124,6 +139,10 @@ The differences between both packages that remain are listed in
   [`assemble_rtf()`](https://merck.github.io/r2rtf/reference/assemble_rtf.md)
   for them. Before, LibreOffice displayed the first one on all pages
   (pharmaverse/rtflite#349).
+- The internal function `rtf_convert_format()` stops if different input
+  files have the same output file, for example `a/ae.rtf` and
+  `b/ae.rtf`, and does not write a file. Before, only the output of the
+  last file was kept (pharmaverse/rtflite#413).
 - [`write_rtf()`](https://merck.github.io/r2rtf/reference/write_rtf.md),
   [`write_docx()`](https://merck.github.io/r2rtf/reference/write_docx.md),
   and
@@ -258,6 +277,11 @@ The differences between both packages that remain are listed in
   more than one line, with `subline_by`, or with a title, footnote, or
   source in the first page only. Page breaks of other tables only change
   if a page had more lines than `nrow` (pharmaverse/rtflite#266).
+- `text_space` of titles, sublines, footnotes, and sources is counted
+  for page breaks. Before, pages with 1.5 or double line space had more
+  lines than `nrow`. `nrow` of
+  [`rtf_page()`](https://merck.github.io/r2rtf/reference/rtf_page.md)
+  can be too small now for these lines (pharmaverse/rtflite#421).
 - Backslashes and braces in text are displayed, unless they are part of
   a LaTeX command, a shortcut such as `{^a}`, or a known RTF control
   word. Before, a value such as `BMI }25` removed the rest of the table,
@@ -331,12 +355,6 @@ The differences between both packages that remain are listed in
   - A file without a page header or page footer has an empty one of 1
     point after a file that has one. Only a page that is completely full
     can still continue on another page (pharmaverse/rtflite#411).
-  - Each file starts on a new page, also if it was opened and saved in
-    LibreOffice. The fonts of all files must have the same numbers, for
-    example if all files have the same font and were saved in
-    LibreOffice. Fonts with a second name, such as Helvetica in these
-    files, are in the output too (pharmaverse/rtflite#412,
-    pharmaverse/rtflite#420).
 - The width of text in Courier New, Georgia, and Symbol (`text_font` 9,
   7, and 10) is close to the real width. Before, Courier New was
   measured 13% too narrow. This changes page breaks of tables with these
@@ -425,12 +443,10 @@ The differences between both packages that remain are listed in
   [`rtf_colheader()`](https://merck.github.io/r2rtf/reference/rtf_colheader.md)
   have an effect. Before, they were ignored. The default value of
   `text_hyphenation` is now `FALSE`, so the output with default values
-  does not change (pharmaverse/rtflite#268).
-- `text_space` of titles, sublines, footnotes, sources, and `subline_by`
-  labels is counted for page breaks. Before, pages with 1.5 or double
-  line space had more lines than `nrow`. It is an error if `nrow` of
-  [`rtf_page()`](https://merck.github.io/r2rtf/reference/rtf_page.md) is
-  too small for these lines (pharmaverse/rtflite#421).
+  does not change. `text_space` of
+  [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md) is
+  also used for the labels of `subline_by` (pharmaverse/rtflite#268,
+  pharmaverse/rtflite#421).
 - [`rtf_rich_text()`](https://merck.github.io/r2rtf/reference/rtf_rich_text.md)
   accepts a character vector, text without tags, and nested tags
   (pharmaverse/rtflite#270).
@@ -501,9 +517,10 @@ The differences between both packages that remain are listed in
 - A line break between two words is displayed as a space if
   `text_convert` is `FALSE`. Before, the words were joined
   (pharmaverse/rtflite#397).
-- LaTeX accents, such as `\bar{x}` and `\hat{\beta}`, are displayed on
-  their argument, if it is one character or command. Before, they were
-  displayed on the character before it (pharmaverse/rtflite#400).
+- LaTeX accents with braces, such as `\bar{x}` and `\hat{\beta}`, are
+  displayed on the text in the braces, if it is one character or
+  command. Before, they were displayed on the character before it
+  (pharmaverse/rtflite#400).
 - [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md)
   has a clear error if `page_by` and `subline_by` contain all columns of
   the table (pharmaverse/rtflite#308).
@@ -527,12 +544,8 @@ The differences between both packages that remain are listed in
   for example with `tbl$n[1] <- "11 (*)"`, are displayed in a table with
   `page_by`, and in the lines of `subline_by`. Before, the old value was
   displayed without a message. In all tables, the width of the new value
-  is used for page breaks. It is an error if the changed table is not
-  valid for
-  [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md),
-  for example if the rows of a group are not together, or if the columns
-  have another order. The message is clear if rows or columns are added
-  or removed after
+  is used for page breaks. The message is clear if rows or columns are
+  added or removed after
   [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md)
   (pharmaverse/rtflite#401).
 - `page_by`, `subline_by`, and `group_by` do not mix up groups if their
@@ -572,10 +585,6 @@ The differences between both packages that remain are listed in
   and the value if possible, for example “`text_font_size` must be a
   positive number; got 0” (pharmaverse/rtflite#272,
   pharmaverse/rtflite#346).
-- `NULL` for `doc_type`, `page_title`, `page_footnote`, `page_source`,
-  and `verbose` of
-  [`rtf_encode()`](https://merck.github.io/r2rtf/reference/rtf_encode.md)
-  is an error that names the argument (pharmaverse/rtflite#407).
 - `text_space`, `text_indent_first`, `text_indent_left`,
   `text_indent_right`, and `use_color` are checked when a function is
   called. Before, some invalid values were an error of
@@ -677,10 +686,9 @@ The differences between both packages that remain are listed in
   footnote, or source that is not displayed as a table. Before, only the
   first line was in the HTML file.
 - [`write_html()`](https://merck.github.io/r2rtf/reference/write_html.md)
-  writes the page numbers of the RTF file for `\pagenumber`,
-  `\pagefield`, and `\pagenumber_hardcoding` in a page header or page
-  footer. Before, LibreOffice displayed wrong numbers, for example
-  `Page 0 of 2` on the first page (pharmaverse/rtflite#414).
+  writes the number of the first page for `\pagenumber` in a page header
+  or page footer, because an HTML file displays them only once. Before,
+  the number was 0, for example `Page 0 of 2` (pharmaverse/rtflite#414).
 - [`write_html()`](https://merck.github.io/r2rtf/reference/write_html.md)
   does not write an empty file in R 3.5 (pharmaverse/rtflite#301).
 - [`write_rtf()`](https://merck.github.io/r2rtf/reference/write_rtf.md)
@@ -697,10 +705,6 @@ The differences between both packages that remain are listed in
   [`write_html()`](https://merck.github.io/r2rtf/reference/write_html.md)
   only write the output file. Before, `write_html(x, "a.htm")` deleted
   the file `a.html` in the same directory (pharmaverse/rtflite#301).
-- The internal function `rtf_convert_format()` stops if different input
-  files have the same output file, for example `a/ae.rtf` and
-  `b/ae.rtf`, and does not write a file. Before, only the output of the
-  last file was kept (pharmaverse/rtflite#413).
 - [`assemble_docx()`](https://merck.github.io/r2rtf/reference/assemble_docx.md)
   creates the directory of the output file, as
   [`assemble_rtf()`](https://merck.github.io/r2rtf/reference/assemble_rtf.md)
