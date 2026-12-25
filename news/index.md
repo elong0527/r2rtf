@@ -114,6 +114,9 @@ The differences between both packages that remain are listed in
   warning, and the output did not have the missing tables. A directory
   is not an input file (pharmaverse/rtflite#302).
 - [`assemble_rtf()`](https://merck.github.io/r2rtf/reference/assemble_rtf.md)
+  stops if `output` does not have the extension `.rtf`. Before, a name
+  without an extension was accepted.
+- [`assemble_rtf()`](https://merck.github.io/r2rtf/reference/assemble_rtf.md)
   stops if the end of an input file is missing, for example because the
   program that wrote it was stopped, or if a brace has no pair. The
   message has the name of the file. Before, it wrote the output file
@@ -223,7 +226,8 @@ The differences between both packages that remain are listed in
   - The width of characters that are not in Latin-1 does not depend on
     the R version and the locale. Before, R 4.5 counted Greek text with
     half of its width, and Chinese text with a quarter
-    (pharmaverse/rtflite#288).
+    (pharmaverse/rtflite#288). In a Chinese, Japanese, or Korean locale,
+    a line with symbols such as `≥` had fewer characters.
   - Chinese, Japanese, and Korean text without spaces can have more than
     one line (pharmaverse/rtflite#288).
   - Each line of a text with line breaks is counted with its own width,

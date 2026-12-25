@@ -155,8 +155,12 @@ follow the micro sign, as in <code>"\\mug/mL"</code>. RTF control words for char
 paragraphs, such as <code>"\\line"</code>, are always used. Other backslashes and braces
 are displayed as they are, for example in the path <code>"C:\\data"</code>. Write
 <code>"\\\\"</code> in a string for a backslash before the name of a command or control
-word, as in <code>"C:\\\\in"</code>, and <code>"\\_"</code> or <code>"\\^"</code> (for example, <code>"SITE\\_0011"</code>)
-for a literal underscore or caret.</p></dd>
+word, as in <code>"C:\\\\in"</code>, or before a tilde or hyphen, because <code>"\\~"</code> and <code>"\\-"</code>
+are the RTF code of a space without line break and of an optional hyphen.
+If <code>text_convert</code> is <code>TRUE</code>, write <code>"\\_"</code> or <code>"\\^"</code> (for example, <code>"SITE\\_0011"</code>)
+for a literal underscore or caret. If it is <code>FALSE</code>, write them without a
+backslash, because <code>"\\_"</code> is the RTF code of a hyphen without line break then.
+The path <code>C:\_macros</code> is <code>"C:\\\\_macros"</code> in this case.</p></dd>
 
 
 <dt id="arg-text-indent-reference">text_indent_reference<a class="anchor" aria-label="anchor" href="#arg-text-indent-reference"></a></dt>
