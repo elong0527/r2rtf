@@ -36,7 +36,10 @@ The differences between both packages that remain are listed in
   pharmaverse/rtflite#278).
 - [`rtf_encode()`](https://merck.github.io/r2rtf/reference/rtf_encode.md)
   stops if the input is not a table. Before, it returned `NULL`
-  (pharmaverse/rtflite#258).
+  (pharmaverse/rtflite#258). If the input is `NULL`, there is a warning,
+  and the document is empty.
+  [`assemble_rtf()`](https://merck.github.io/r2rtf/reference/assemble_rtf.md)
+  does not accept this file.
 - Missing values in a `page_by` or `subline_by` column are an error that
   names the argument. Before, rows with a missing value at the end of
   `page_by` were displayed in the group above them, and the messages of
@@ -628,8 +631,9 @@ The differences between both packages that remain are listed in
 - [`utf8Tortf()`](https://merck.github.io/r2rtf/reference/utf8Tortf.md)
   returns the correct value for U+8000 and for characters after U+FFFF,
   such as emoji (pharmaverse/rtflite#261).
-- Fix the font family of Cambria in the font table
-  (pharmaverse/rtflite#279).
+- Fix the font family of Cambria in the font table, which is `\froman`
+  and not `\ffroman`. The font table is in every RTF file, so update
+  tests that compare whole files (pharmaverse/rtflite#279).
 - The output does not depend on the order in which
   [`rtf_page()`](https://merck.github.io/r2rtf/reference/rtf_page.md),
   [`rtf_title()`](https://merck.github.io/r2rtf/reference/rtf_title.md),

@@ -186,6 +186,12 @@
 <code>RTFPageFooter()</code> and <code>RTFSubline()</code> display nothing</td>
 <td>
 <code>None</code> is a value that is not set in rtflite</td>
+</tr><tr><td>No table</td>
+<td>
+<code>rtf_encode(NULL)</code> gives an empty document, with a warning. <code>NULL</code> in a list, or as a figure, is an error</td>
+<td>
+<code>RTFDocument()</code> without <code>df</code> and <code>rtf_figure</code> is an error</td>
+<td>Behavior of earlier versions, which tests of other packages need</td>
 </tr><tr><td>Two columns of the data with the same name</td>
 <td>displayed</td>
 <td>an error</td>

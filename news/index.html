@@ -47,7 +47,7 @@
 <li>
 <code>border_first</code>, <code>border_last</code>, <code>border_color_first</code>, and <code>border_color_last</code> are checked, and <code>cell_justification</code> only accepts <code>"l"</code>, <code>"c"</code>, and <code>"r"</code> (pharmaverse/rtflite#258, pharmaverse/rtflite#278).</li>
 <li>
-<code><a href="../reference/rtf_encode.html">rtf_encode()</a></code> stops if the input is not a table. Before, it returned <code>NULL</code> (pharmaverse/rtflite#258).</li>
+<code><a href="../reference/rtf_encode.html">rtf_encode()</a></code> stops if the input is not a table. Before, it returned <code>NULL</code> (pharmaverse/rtflite#258). If the input is <code>NULL</code>, there is a warning, and the document is empty. <code><a href="../reference/assemble_rtf.html">assemble_rtf()</a></code> does not accept this file.</li>
 <li>Missing values in a <code>page_by</code> or <code>subline_by</code> column are an error that names the argument. Before, rows with a missing value at the end of <code>page_by</code> were displayed in the group above them, and the messages of the other cases were not clear (pharmaverse/rtflite#267).</li>
 <li>
 <code><a href="../reference/rtf_encode.html">rtf_encode()</a></code> stops if <code>nrow</code> of <code><a href="../reference/rtf_page.html">rtf_page()</a></code> is too small for one row of the table between the title, column header, footnote, and source. The message has the number of lines that are required. Before, the message was not clear, or the page had more lines than <code>nrow</code> (pharmaverse/rtflite#266).</li>
@@ -264,7 +264,7 @@
 <li>Text with characters such as Chinese ones does not stop with “conversion failure” in recent R versions (pharmaverse/rtflite#261).</li>
 <li>
 <code><a href="../reference/utf8Tortf.html">utf8Tortf()</a></code> returns the correct value for U+8000 and for characters after U+FFFF, such as emoji (pharmaverse/rtflite#261).</li>
-<li>Fix the font family of Cambria in the font table (pharmaverse/rtflite#279).</li>
+<li>Fix the font family of Cambria in the font table, which is <code>\froman</code> and not <code>\ffroman</code>. The font table is in every RTF file, so update tests that compare whole files (pharmaverse/rtflite#279).</li>
 <li>The output does not depend on the order in which <code><a href="../reference/rtf_page.html">rtf_page()</a></code>, <code><a href="../reference/rtf_title.html">rtf_title()</a></code>, <code><a href="../reference/rtf_body.html">rtf_body()</a></code>, <code><a href="../reference/rtf_footnote.html">rtf_footnote()</a></code>, and the other functions are called. Before, colors were lost and text had another indentation if <code><a href="../reference/rtf_page.html">rtf_page()</a></code> was called last (pharmaverse/rtflite#264).</li>
 <li>
 <code>border_color_first</code> of <code><a href="../reference/rtf_page.html">rtf_page()</a></code> does not remove the color of the first row of <code><a href="../reference/rtf_body.html">rtf_body()</a></code> if there is a column header.</li>

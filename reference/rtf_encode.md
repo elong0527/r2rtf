@@ -24,7 +24,8 @@ rtf_encode(
   other, or a list of binary string for figure. In a list of data
   frames, a table without title and subline has those of the table
   before it. The title and subline are displayed in each page, and above
-  each table with a different title or subline.
+  each table with a different title or subline. `NULL` as a table gives
+  an empty document, with a warning.
 
 - doc_type:
 
