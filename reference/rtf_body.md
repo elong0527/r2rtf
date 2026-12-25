@@ -622,6 +622,9 @@ r2rtf_tbl1 %>%
 #> $rtf_body_value$name
 #> [1] "Trt"   "N1"    "Mean1" "N2"    "Mean2" "N3"    "Mean3" "CI"   
 #> 
+#> $rtf_body_value$row
+#> [1] "1" "2"
+#> 
 #> $rtf_body_value$rows_per_page
 #> NULL
 #> 

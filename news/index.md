@@ -334,7 +334,9 @@ The differences between both packages that remain are listed in
   - Each file starts on a new page, also if it was opened and saved in
     LibreOffice. The fonts of all files must have the same numbers, for
     example if all files have the same font and were saved in
-    LibreOffice (pharmaverse/rtflite#412).
+    LibreOffice. Fonts with a second name, such as Helvetica in these
+    files, are in the output too (pharmaverse/rtflite#412,
+    pharmaverse/rtflite#420).
 - The width of text in Courier New, Georgia, and Symbol (`text_font` 9,
   7, and 10) is close to the real width. Before, Courier New was
   measured 13% too narrow. This changes page breaks of tables with these
@@ -424,6 +426,11 @@ The differences between both packages that remain are listed in
   have an effect. Before, they were ignored. The default value of
   `text_hyphenation` is now `FALSE`, so the output with default values
   does not change (pharmaverse/rtflite#268).
+- `text_space` of titles, sublines, footnotes, sources, and `subline_by`
+  labels is counted for page breaks. Before, pages with 1.5 or double
+  line space had more lines than `nrow`. It is an error if `nrow` of
+  [`rtf_page()`](https://merck.github.io/r2rtf/reference/rtf_page.md) is
+  too small for these lines (pharmaverse/rtflite#421).
 - [`rtf_rich_text()`](https://merck.github.io/r2rtf/reference/rtf_rich_text.md)
   accepts a character vector, text without tags, and nested tags
   (pharmaverse/rtflite#270).

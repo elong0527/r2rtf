@@ -148,7 +148,7 @@
 <li>
 <code><a href="../reference/assemble_rtf.html">assemble_rtf()</a></code> writes each file as a section with its own page size, orientation, margins, page header, and page footer. Before, all pages had the orientation of the last file and the page header of the first file (pharmaverse/rtflite#265). A section that starts with a table has empty lines of 1 point before it, because LibreOffice needs them to display the sections.
 <ul><li>A file without a page header or page footer has an empty one of 1 point after a file that has one. Only a page that is completely full can still continue on another page (pharmaverse/rtflite#411).</li>
-<li>Each file starts on a new page, also if it was opened and saved in LibreOffice. The fonts of all files must have the same numbers, for example if all files have the same font and were saved in LibreOffice (pharmaverse/rtflite#412).</li>
+<li>Each file starts on a new page, also if it was opened and saved in LibreOffice. The fonts of all files must have the same numbers, for example if all files have the same font and were saved in LibreOffice. Fonts with a second name, such as Helvetica in these files, are in the output too (pharmaverse/rtflite#412, pharmaverse/rtflite#420).</li>
 </ul></li>
 <li>The width of text in Courier New, Georgia, and Symbol (<code>text_font</code> 9, 7, and 10) is close to the real width. Before, Courier New was measured 13% too narrow. This changes page breaks of tables with these fonts (pharmaverse/rtflite#269).</li>
 </ul></div>
@@ -184,6 +184,8 @@
 <li>Convert <code>\times</code> and <code>\div</code> (pharmaverse/rtflite#263).</li>
 <li>
 <code>text_space</code> of <code><a href="../reference/rtf_body.html">rtf_body()</a></code> and <code><a href="../reference/rtf_colheader.html">rtf_colheader()</a></code>, and <code>text_hyphenation</code> of <code><a href="../reference/rtf_colheader.html">rtf_colheader()</a></code> have an effect. Before, they were ignored. The default value of <code>text_hyphenation</code> is now <code>FALSE</code>, so the output with default values does not change (pharmaverse/rtflite#268).</li>
+<li>
+<code>text_space</code> of titles, sublines, footnotes, sources, and <code>subline_by</code> labels is counted for page breaks. Before, pages with 1.5 or double line space had more lines than <code>nrow</code>. It is an error if <code>nrow</code> of <code><a href="../reference/rtf_page.html">rtf_page()</a></code> is too small for these lines (pharmaverse/rtflite#421).</li>
 <li>
 <code><a href="../reference/rtf_rich_text.html">rtf_rich_text()</a></code> accepts a character vector, text without tags, and nested tags (pharmaverse/rtflite#270).</li>
 <li>
