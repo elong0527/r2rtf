@@ -486,9 +486,9 @@ r2rtf:::convert(c("x{^2}", "<=", "\\alpha"))
 #> [1] "x{\\super 2}"  "\\uc1\\u8804*" "\\uc1\\u945*"
 ```
 
-RTF control words for characters and paragraphs, such as `\line`, can be
-used in text. All other backslashes and braces are displayed as they
-are:
+RTF control words for characters, paragraphs, and table rows, such as
+`\line`, can be used in text. All other backslashes and braces are
+displayed as they are:
 
 ``` r
 

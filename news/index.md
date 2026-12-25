@@ -60,7 +60,11 @@ The differences between both packages that remain are listed in
   - `cell_height` and `cell_justification` have one value, or one value
     for each row.
   - `col_rel_width` has positive values: one value, or one value for
-    each column (pharmaverse/rtflite#271).
+    each column (pharmaverse/rtflite#271). In
+    [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md),
+    it can be 0 for a column in `subline_by` or `page_by`. The rows with
+    the values of this `page_by` column are not displayed. Before, they
+    were written with the RTF code `\cellxNaN`.
   - An argument for a title, subline, footnote, source, page header, or
     page footer has one value, or one value for each line of text.
   - `border_first`, `border_last`, `border_color_first`, and
@@ -426,6 +430,9 @@ The differences between both packages that remain are listed in
   was an error or had no effect (pharmaverse/rtflite#297).
 - The `page_by` label `"-----"` can be used in groups that are not next
   to each other.
+- The widths of `subline_by` and `page_by` columns can be left out of
+  `col_rel_width` in
+  [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md).
 - [`rtf_subline()`](https://merck.github.io/r2rtf/reference/rtf_subline.md),
   [`rtf_footnote()`](https://merck.github.io/r2rtf/reference/rtf_footnote.md),
   and
@@ -492,6 +499,9 @@ The differences between both packages that remain are listed in
 
 ### Bug fixes
 
+- A column can have the name `subline` or `nrow`. Before, if one of
+  several `page_by` columns had this name, the text `NA` was at the top
+  of a page, in the place of the first label.
 - `cell_nrow` of
   [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md)
   can be used with `page_by` and `subline_by` (pharmaverse/rtflite#297).
@@ -522,8 +532,11 @@ The differences between both packages that remain are listed in
   switched off in a later value continues, as in `c("\\i a", "b\\i0 c")`
   (pharmaverse/rtflite#396).
 - A line break between two words is displayed as a space if
-  `text_convert` is `FALSE`. Before, the words were joined
-  (pharmaverse/rtflite#397).
+  `text_convert` is `FALSE`. Before, the words were joined. A carriage
+  return (`"\r"`) without a line feed joined two words as well, as in
+  `"Headache\rNausea"`, and is a line break now. Other carriage returns
+  do not change, for example at the end of a text, next to a space, or
+  directly after a control word (pharmaverse/rtflite#397).
 - LaTeX accents with braces, such as `\bar{x}` and `\hat{\beta}`, are
   displayed on the text in the braces, if it is one character or
   command. Before, they were displayed on the character before it
@@ -555,6 +568,25 @@ The differences between both packages that remain are listed in
   added or removed after
   [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md)
   (pharmaverse/rtflite#401).
+- A table that is converted to a tibble or grouped with
+  [`dplyr::group_by()`](https://dplyr.tidyverse.org/reference/group_by.html)
+  after
+  [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md)
+  has the output of the data frame. Before, the cells displayed R code,
+  such as `c("Placebo", "Drug")`, unless the table had `page_by`.
+- [`dplyr::group_by()`](https://dplyr.tidyverse.org/reference/group_by.html)
+  between two functions, such as
+  [`rtf_title()`](https://merck.github.io/r2rtf/reference/rtf_title.md)
+  and
+  [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md),
+  does not remove the title and other components that were already
+  added. Before, they were missing without a message, or
+  [`rtf_encode()`](https://merck.github.io/r2rtf/reference/rtf_encode.md)
+  stopped. Other functions of dplyr on the grouped table, such as
+  [`mutate()`](https://dplyr.tidyverse.org/reference/mutate.html) and
+  [`ungroup()`](https://dplyr.tidyverse.org/reference/group_by.html),
+  still remove them, so change the data before the first function of
+  r2rtf.
 - `page_by`, `subline_by`, and `group_by` do not mix up groups if their
   values have a hyphen, such as `"A-B"` and `"C"`, and `"A"` and `"B-C"`
   (pharmaverse/rtflite#267).

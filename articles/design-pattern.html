@@ -433,7 +433,7 @@ code by the function <code>convert()</code>. For example:</p>
 <div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">r2rtf</span><span class="fu">:::</span><span class="fu">convert</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"x{^2}"</span>, <span class="st">"&lt;="</span>, <span class="st">"\\alpha"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "x{\\super 2}"  "\\uc1\\u8804*" "\\uc1\\u945*"</span></span></code></pre></div>
-<p>RTF control words for characters and paragraphs, such as
+<p>RTF control words for characters, paragraphs, and table rows, such as
 <code>\line</code>, can be used in text. All other backslashes and
 braces are displayed as they are:</p>
 <div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
