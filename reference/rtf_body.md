@@ -64,7 +64,8 @@ rtf_body(
   Column relative width in a vector e.g. c(2,1,1) refers to 2:1:1. A
   single value is used for all columns. The width of columns in
   `subline_by` and `page_by` can be left out. If the width of a
-  `page_by` column is 0, the rows with its values are not displayed.
+  `page_by` column is 0, the row above each group with its value is not
+  displayed (if `pageby_row = "column"`), and the groups do not change.
   Default is NULL for equal column width.
 
 - as_colheader:

@@ -56,7 +56,7 @@
 <li>
 <code>cell_height</code> and <code>cell_justification</code> have one value, or one value for each row.</li>
 <li>
-<code>col_rel_width</code> has positive values: one value, or one value for each column (pharmaverse/rtflite#271). In <code><a href="../reference/rtf_body.html">rtf_body()</a></code>, it can be 0 for a column in <code>subline_by</code> or <code>page_by</code>. The rows with the values of this <code>page_by</code> column are not displayed. Before, they were written with the RTF code <code>\cellxNaN</code>.</li>
+<code>col_rel_width</code> has positive values: one value, or one value for each column (pharmaverse/rtflite#271). In <code><a href="../reference/rtf_body.html">rtf_body()</a></code>, it can be 0 for a column in <code>subline_by</code> or <code>page_by</code>. The rows above the groups of this <code>page_by</code> column are not displayed. Before, they were written with the RTF code <code>\cellxNaN</code>.</li>
 <li>An argument for a title, subline, footnote, source, page header, or page footer has one value, or one value for each line of text.</li>
 <li>
 <code>border_first</code>, <code>border_last</code>, <code>border_color_first</code>, and <code>border_color_last</code> of <code><a href="../reference/rtf_page.html">rtf_page()</a></code> have one value.</li>
@@ -135,7 +135,7 @@
 <li>A page never has more lines than <code>nrow</code> of <code><a href="../reference/rtf_page.html">rtf_page()</a></code>, unless one row is higher than a page, or <code>rows_per_page</code> of <code><a href="../reference/rtf_body.html">rtf_body()</a></code> defines the pages. This changes page breaks of tables with rows of more than one line, with <code>subline_by</code>, or with a title, footnote, or source in the first page only. Page breaks of other tables only change if a page had more lines than <code>nrow</code> (pharmaverse/rtflite#266).</li>
 <li>
 <code>text_space</code> of titles, sublines, footnotes, and sources is counted for page breaks. Before, pages with 1.5 or double line space had more lines than <code>nrow</code>. <code>nrow</code> of <code><a href="../reference/rtf_page.html">rtf_page()</a></code> can be too small now for these lines (pharmaverse/rtflite#421).</li>
-<li>Backslashes and braces in text are displayed, unless they are part of a LaTeX command, a shortcut such as <code>{^a}</code>, or a known RTF control word. Before, a value such as <code>BMI }25</code> removed the rest of the table, and the text after a backslash was hidden. Use <code>\\\\</code> in an R string for a backslash before a name that is a command (pharmaverse/rtflite#262).</li>
+<li>Backslashes and braces in text are displayed, unless they are part of a LaTeX command, a shortcut such as <code>{^a}</code>, or a known RTF control word. These include the words of a table row, such as <code>\cell</code> and <code>\row</code>. Before, a value such as <code>BMI }25</code> removed the rest of the table, and the text after a backslash was hidden. Use <code>\\\\</code> in an R string for a backslash before a name that is a command (pharmaverse/rtflite#262).</li>
 <li>Characters that are not ASCII, such as <code>°</code>, <code>é</code>, and <code>≥</code>, are displayed correctly in all text without <code>rtf_page(use_i18n = TRUE)</code>, which now only adds the font SimSun (pharmaverse/rtflite#261).</li>
 <li>
 <code>&gt;=</code> and <code>&lt;=</code> do not add a space after the symbol (pharmaverse/rtflite#263).</li>
@@ -216,7 +216,7 @@
 </ul></div>
 <div class="section level3">
 <h3 id="bug-fixes-1-4-0">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-1-4-0"></a></h3>
-<ul><li>A column can have the name <code>subline</code> or <code>nrow</code>. Before, if one of several <code>page_by</code> columns had this name, the text <code>NA</code> was at the top of a page, in the place of the first label.</li>
+<ul><li>A <code>page_by</code> column can have the name <code>subline</code>, <code>page</code>, <code>pageby</code>, <code>nrow</code>, <code>total</code>, or <code>index</code>. Before, if there were several <code>page_by</code> columns, the text <code>NA</code> was at the top of a page, in the place of the first label.</li>
 <li>
 <code>cell_nrow</code> of <code><a href="../reference/rtf_body.html">rtf_body()</a></code> can be used with <code>page_by</code> and <code>subline_by</code> (pharmaverse/rtflite#297).</li>
 <li>Text of a file without a declared encoding, for example from <code><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv()</a></code>, is displayed correctly in every locale: as UTF-8 if it is valid, and in the encoding of the session or as Windows-1252 otherwise. Before, <code>Ã©</code> was displayed instead of <code>é</code>, and column headers with such text were an error or lost (pharmaverse/rtflite#289).</li>
