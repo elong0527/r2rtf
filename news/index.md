@@ -188,6 +188,10 @@ The differences between both packages that remain are listed in
     too wide (pharmaverse/rtflite#384). The symbols U+00A4, U+00AF,
     U+00B1, U+00B5, U+00B7, and U+00F7, for example in `mean ± SD`, have
     the width of the fonts in Word.
+  - `cell_height` is the space between the text of neighboring cells,
+    and not the height of a row. Values larger than 0.15, the default,
+    leave less space for the text. Before, a table could have more pages
+    than planned (pharmaverse/rtflite#409).
   - A word that does not fit in its cell, such as a subject identifier
     in a narrow column, is counted with the lines that fill the width of
     the cell. Before, it was one line, so a page could have too many
@@ -235,8 +239,10 @@ The differences between both packages that remain are listed in
   also accepts a list with one table.
 - `border_first` of
   [`rtf_page()`](https://merck.github.io/r2rtf/reference/rtf_page.md) is
-  displayed above the first record of the table if
-  `pageby_row = "first_row"` and there is no column header.
+  displayed above the first row of the table if there is no column
+  header, also if this row is a label of `page_by`. Before, it was
+  displayed below the first label. With `pageby_row = "first_row"`, it
+  was not displayed (pharmaverse/rtflite#410).
 - Empty lines of titles and of other text are lines of the page.
 - Each letter of `text_format` is written once, in the order of its
   first occurrence. For example, `"bb"` writes `\b`, and not `\b\b`
@@ -327,8 +333,8 @@ The differences between both packages that remain are listed in
     can still continue on another page (pharmaverse/rtflite#411).
   - Each file starts on a new page, also if it was opened and saved in
     LibreOffice. The fonts of all files must have the same numbers, for
-    example if all files were saved in LibreOffice
-    (pharmaverse/rtflite#412).
+    example if all files have the same font and were saved in
+    LibreOffice (pharmaverse/rtflite#412).
 - The width of text in Courier New, Georgia, and Symbol (`text_font` 9,
   7, and 10) is close to the real width. Before, Courier New was
   measured 13% too narrow. This changes page breaks of tables with these
@@ -509,6 +515,19 @@ The differences between both packages that remain are listed in
   [`rtf_page()`](https://merck.github.io/r2rtf/reference/rtf_page.md) is
   displayed below the last row of the table if the footnote or source is
   only in the first page (pharmaverse/rtflite#266).
+- Values that are changed after
+  [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md),
+  for example with `tbl$n[1] <- "11 (*)"`, are displayed in a table with
+  `page_by`, and in the lines of `subline_by`. Before, the old value was
+  displayed without a message. In all tables, the width of the new value
+  is used for page breaks. It is an error if the changed table is not
+  valid for
+  [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md),
+  for example if the rows of a group are not together, or if the columns
+  have another order. The message is clear if rows or columns are added
+  or removed after
+  [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md)
+  (pharmaverse/rtflite#401).
 - `page_by`, `subline_by`, and `group_by` do not mix up groups if their
   values have a hyphen, such as `"A-B"` and `"C"`, and `"A"` and `"B-C"`
   (pharmaverse/rtflite#267).
@@ -546,6 +565,10 @@ The differences between both packages that remain are listed in
   and the value if possible, for example “`text_font_size` must be a
   positive number; got 0” (pharmaverse/rtflite#272,
   pharmaverse/rtflite#346).
+- `NULL` for `doc_type`, `page_title`, `page_footnote`, `page_source`,
+  and `verbose` of
+  [`rtf_encode()`](https://merck.github.io/r2rtf/reference/rtf_encode.md)
+  is an error that names the argument (pharmaverse/rtflite#407).
 - `text_space`, `text_indent_first`, `text_indent_left`,
   `text_indent_right`, and `use_color` are checked when a function is
   called. Before, some invalid values were an error of

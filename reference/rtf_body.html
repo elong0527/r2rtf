@@ -196,7 +196,10 @@ All possible input can be found in <code><a href="https://rdrr.io/r/grDevices/co
 
 
 <dt id="arg-cell-height">cell_height<a class="anchor" aria-label="anchor" href="#arg-cell-height"></a></dt>
-<dd><p>Cell height in inches. Default is 0.15 for 0.15 inch.</p></dd>
+<dd><p>Space between the text of neighboring cells in inches, with one half on each side
+of a cell. Default is 0.15 for 0.15 inch. It is not the height of the row, which
+is defined by its text. Use <code>text_space_before</code> and <code>text_space_after</code> for higher rows,
+and <code>cell_nrow</code>, because page breaks do not count this space.</p></dd>
 
 
 <dt id="arg-cell-justification">cell_justification<a class="anchor" aria-label="anchor" href="#arg-cell-justification"></a></dt>
@@ -345,7 +348,8 @@ for all remaining pages. A page also ends at the end of a section if <code>new_p
 is used. Section rows of <code>page_by</code> are not counted, including the first row of each section if
 <code>pageby_row = "first_row"</code>. Default is NULL to define pages by <code>nrow</code> in <code><a href="rtf_page.html">rtf_page()</a></code>. If the value is
 not NULL, <code>nrow</code> does not split pages, and there is a warning for pages with more lines than <code>nrow</code>.
-It is not supported in a list of tables.</p></dd>
+In a list of tables, it can only be used if one table is displayed. Tables without rows and column
+header are not displayed.</p></dd>
 
 
 <dt id="arg-text-hyphenation">text_hyphenation<a class="anchor" aria-label="anchor" href="#arg-text-hyphenation"></a></dt>
@@ -361,6 +365,8 @@ has hyphenation.</p></dd>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>A table without rows has one page with the column header, title, footnote, and source.</p>
+<p>Values that are changed after <code>rtf_body()</code>, for example with <code>tbl$n[1] &lt;- "11 (*)"</code>, are displayed.
+Add or remove rows and columns before <code>rtf_body()</code>.</p>
 <p>All arguments for text and borders of cells have one value, one value for each column of <code>tbl</code>,
 or one value for each cell. The values for each cell are a matrix with the dimension of <code>tbl</code>,
 or a vector in the order of the rows. The columns in <code>page_by</code>, <code>subline_by</code>, and <code>group_by</code> also
@@ -576,6 +582,40 @@ and <code>text_space</code> has one value. Any other number of values is an erro
 <span class="r-out co"><span class="r-pr">#&gt;</span> NULL</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $rtf_pageby$id</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> NULL</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $rtf_body_value</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $rtf_body_value$value</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $rtf_body_value$value[[1]]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Study Drug" "Placebo"   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $rtf_body_value$value[[2]]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "61" "70"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $rtf_body_value$value[[3]]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "16.6 (4.41)" "18.4 (6.34)"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $rtf_body_value$value[[4]]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "61" "70"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $rtf_body_value$value[[5]]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "-6.6 (5.95)" "-9.0 (7.04)"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $rtf_body_value$value[[6]]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "61" "70"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $rtf_body_value$value[[7]]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "-7.0 (9.16)" "-8.7 (8.54)"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $rtf_body_value$value[[8]]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "-7.0 (-8.58, -5.38)"  "-8.7 (-10.17, -7.18)"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $rtf_body_value$name</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Trt"   "N1"    "Mean1" "N2"    "Mean2" "N3"    "Mean3" "CI"   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $rtf_body_value$rows_per_page</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> NULL</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>

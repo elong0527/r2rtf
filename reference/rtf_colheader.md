@@ -148,7 +148,11 @@ rtf_colheader(
 
 - cell_height:
 
-  Cell height in inches. Default is 0.15 for 0.15 inch.
+  Space between the text of neighboring cells in inches, with one half
+  on each side of a cell. Default is 0.15 for 0.15 inch. It is not the
+  height of the row, which is defined by its text. Use
+  `text_space_before` and `text_space_after` for higher rows, and
+  `cell_nrow`, because page breaks do not count this space.
 
 - cell_justification:
 

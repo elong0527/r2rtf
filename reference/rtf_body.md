@@ -185,7 +185,11 @@ rtf_body(
 
 - cell_height:
 
-  Cell height in inches. Default is 0.15 for 0.15 inch.
+  Space between the text of neighboring cells in inches, with one half
+  on each side of a cell. Default is 0.15 for 0.15 inch. It is not the
+  height of the row, which is defined by its text. Use
+  `text_space_before` and `text_space_after` for higher rows, and
+  `cell_nrow`, because page breaks do not count this space.
 
 - cell_justification:
 
@@ -346,8 +350,9 @@ rtf_body(
   NULL to define pages by `nrow` in
   [`rtf_page()`](https://merck.github.io/r2rtf/reference/rtf_page.md).
   If the value is not NULL, `nrow` does not split pages, and there is a
-  warning for pages with more lines than `nrow`. It is not supported in
-  a list of tables.
+  warning for pages with more lines than `nrow`. In a list of tables, it
+  can only be used if one table is displayed. Tables without rows and
+  column header are not displayed.
 
 - text_hyphenation:
 
@@ -364,6 +369,10 @@ the same data frame `tbl` with additional attributes for table body
 
 A table without rows has one page with the column header, title,
 footnote, and source.
+
+Values that are changed after `rtf_body()`, for example with
+`tbl$n[1] <- "11 (*)"`, are displayed. Add or remove rows and columns
+before `rtf_body()`.
 
 All arguments for text and borders of cells have one value, one value
 for each column of `tbl`, or one value for each cell. The values for
@@ -580,6 +589,40 @@ r2rtf_tbl1 %>%
 #> NULL
 #> 
 #> $rtf_pageby$id
+#> NULL
+#> 
+#> 
+#> $rtf_body_value
+#> $rtf_body_value$value
+#> $rtf_body_value$value[[1]]
+#> [1] "Study Drug" "Placebo"   
+#> 
+#> $rtf_body_value$value[[2]]
+#> [1] "61" "70"
+#> 
+#> $rtf_body_value$value[[3]]
+#> [1] "16.6 (4.41)" "18.4 (6.34)"
+#> 
+#> $rtf_body_value$value[[4]]
+#> [1] "61" "70"
+#> 
+#> $rtf_body_value$value[[5]]
+#> [1] "-6.6 (5.95)" "-9.0 (7.04)"
+#> 
+#> $rtf_body_value$value[[6]]
+#> [1] "61" "70"
+#> 
+#> $rtf_body_value$value[[7]]
+#> [1] "-7.0 (9.16)" "-8.7 (8.54)"
+#> 
+#> $rtf_body_value$value[[8]]
+#> [1] "-7.0 (-8.58, -5.38)"  "-8.7 (-10.17, -7.18)"
+#> 
+#> 
+#> $rtf_body_value$name
+#> [1] "Trt"   "N1"    "Mean1" "N2"    "Mean2" "N3"    "Mean3" "CI"   
+#> 
+#> $rtf_body_value$rows_per_page
 #> NULL
 #> 
 #> 
