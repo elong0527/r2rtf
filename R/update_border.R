@@ -129,7 +129,7 @@ update_border_last <- function(tbl, one_page = FALSE) {
   footnote <- attr(tbl, "rtf_footnote")
   source <- attr(tbl, "rtf_source")
 
-  # A footnote or source in the first page is not below the last row of the table
+  # A footnote or source on the first page is not below the last row of the table
   is_last <- function(x, location) {
     !is.null(x) && isTRUE(attr(x, "as_table")) && (one_page || !identical(location, "first"))
   }
@@ -223,7 +223,7 @@ update_border_no_row <- function(tbl, page) {
       return(NULL)
     }
     if (length(x) > 1) x <- x[!names(tbl) %in% hidden]
-    # A header with other columns has the border of the first column
+    # A header with a different number of columns has the border of the first column
     if (length(x) != ncol(colheader[[n]])) x <- x[1]
     matrix(x, nrow = 1, ncol = ncol(colheader[[n]]))
   }

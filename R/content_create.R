@@ -370,7 +370,7 @@ as_rtf_footnote <- function(tbl, attr_name = "rtf_footnote") {
     return(NULL)
   }
 
-  # The footnote of a figure is always a paragraph, also if `as_table` was TRUE
+  # The footnote of a figure is always a paragraph, even when `as_table = TRUE`
   if (isTRUE(attr(text, "default_hyphenation"))) {
     attr(text, "text_hyphenation") <- !attr(text, "as_table")
   }

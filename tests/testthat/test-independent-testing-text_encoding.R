@@ -6,7 +6,7 @@ is_balanced <- function(x) {
 
 is_ascii <- function(x) !grepl("[^\\x01-\\x7F]", x, perl = TRUE, useBytes = TRUE)
 
-test_that("characters that are not ASCII are escaped", {
+test_that("non-ASCII characters are escaped", {
   text <- c("25\u00b0C", "caf\u00e9", "\u00b1", "\u2265", "\uff1e", "\U0001f600", "\U0001d6fc")
   expected <- c(
     "25\\uc1\\u176*C", "caf\\uc1\\u233*", "\\uc1\\u177*", "\\uc1\\u8805*", "\\uc1\\u-226*",
@@ -16,13 +16,13 @@ test_that("characters that are not ASCII are escaped", {
   expect_equal(encode_text(text, FALSE), expected)
 })
 
-test_that("utf8Tortf() writes signed 16-bit values", {
-  expect_equal(utf8Tortf("\u7fff"), "\\uc1\\u32767*")
-  expect_equal(utf8Tortf("\u8000"), "\\uc1\\u-32768*")
-  expect_equal(utf8Tortf("\uffff"), "\\uc1\\u-1*")
-  expect_equal(utf8Tortf("\U00010000"), "\\uc1\\u-10240*\\uc1\\u-9216*")
-  expect_equal(utf8Tortf("\U0001f600"), "\\uc1\\u-10179*\\uc1\\u-8704*")
-  expect_equal(utf8Tortf("abc"), "abc")
+test_that("utf8_to_rtf() writes signed 16-bit values", {
+  expect_equal(utf8_to_rtf("\u7fff"), "\\uc1\\u32767*")
+  expect_equal(utf8_to_rtf("\u8000"), "\\uc1\\u-32768*")
+  expect_equal(utf8_to_rtf("\uffff"), "\\uc1\\u-1*")
+  expect_equal(utf8_to_rtf("\U00010000"), "\\uc1\\u-10240*\\uc1\\u-9216*")
+  expect_equal(utf8_to_rtf("\U0001f600"), "\\uc1\\u-10179*\\uc1\\u-8704*")
+  expect_equal(utf8_to_rtf("abc"), "abc")
 })
 
 test_that("backslashes and braces that are not markup are escaped", {
@@ -42,7 +42,7 @@ test_that("backslashes and braces that are not markup are escaped", {
   expect_equal(encode_text(names(text), FALSE), unname(text))
 })
 
-test_that("characters that are not ASCII do not change the meaning of braces", {
+test_that("non-ASCII characters do not change the meaning of braces", {
   text <- c("{25\u00b0C}", "{1, \u00e9}", "25\u00b0{a}", "\u4e2d{1, 2}", "\u00e9{\\b a}")
   expected <- c(
     "\\{25\\uc1\\u176*C\\}", "\\{1, \\uc1\\u233*\\}", "25\\uc1\\u176*\\{a\\}",
@@ -498,7 +498,7 @@ test_that("text without a declared encoding is UTF-8 or Windows-1252 in every lo
     expect_equal(as_utf8(factor(text, levels = text[1:3])), factor(expected, levels = expected[1:3]))
     expect_equal(as_utf8(data.frame(a = text, b = 1:4)), data.frame(a = expected, b = 1:4))
     expect_equal(encode_text(text), encode_text(expected))
-    expect_equal(utf8Tortf(text[2]), utf8Tortf(expected[2]))
+    expect_equal(utf8_to_rtf(text[2]), utf8_to_rtf(expected[2]))
     expect_equal(rtf_rich_text(paste0("{.emph ", text[2], "}")), paste0("{\\i ", expected[2], "}"))
 
     expect_equal(lapply(text[1:2], encode), document)

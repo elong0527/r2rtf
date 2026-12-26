@@ -111,7 +111,7 @@ test_that("a section that starts with a table has the small paragraphs that Libr
   empty <- file("empty.rtf", function(x) rtf_title(x, ""))
   empty_2 <- file("empty_2.rtf", function(x) rtf_subline(rtf_title(x, ""), ""))
 
-  # Two paragraphs, which can be an empty title. The first file does not need them
+  # Two paragraphs (an empty title suffices). The first file does not need them
   x <- sections(assemble(table, title, table, header, subline, empty, empty_2, table))
   expect_equal(n_line(x), c(0, 0, 2, 2, 0, 1, 0, 2))
   for (i in c(3, 4, 6, 8)) {
@@ -142,7 +142,7 @@ saved_file <- function(...) {
   file
 }
 
-test_that("each file starts on a new page, also if a word processor saved it", {
+test_that("each file starts on a new page, even when saved by a word processor", {
   type <- c("none", "col", "even", "odd", "page")
   file <- vapply(type, function(x) {
     x <- paste0("\\sbk", x)
@@ -262,7 +262,9 @@ test_that("files with different fonts and colors are combined", {
 
 test_that("landscape of assemble_rtf() is deprecated", {
   file <- create("plain.rtf", "T1")
-  expect_warning(assemble_rtf(file, tempfile(fileext = ".rtf"), landscape = TRUE), "deprecated")
+  for (landscape in c(TRUE, FALSE)) {
+    expect_warning(assemble_rtf(file, tempfile(fileext = ".rtf"), landscape = landscape), "deprecated")
+  }
   expect_silent(assemble_rtf(file, tempfile(fileext = ".rtf")))
 })
 
@@ -338,7 +340,7 @@ test_that("the extension of the output file is checked", {
   expect_true(file.exists(output))
 })
 
-test_that("assemble_docx() creates the directory, and uses the page direction of each file", {
+test_that("assemble_docx() creates the directory, and uses the page orientation of each file", {
   skip_if_not_installed("officer")
   skip_if_not_installed("systemfonts")
 
@@ -384,7 +386,7 @@ test_that("each file is one section of assemble_docx() with its own page size", 
   # The last section is landscape
   expect_equal(section(c(portrait, landscape), c(FALSE, TRUE)), unname(letter))
   expect_equal(section(landscape, TRUE), unname(letter["landscape"]))
-  # `landscape` is the direction, also if the file has the other direction
+  # `landscape` sets the orientation, even when the input file has the opposite orientation
   expect_equal(section(c(landscape, file_a4), c(FALSE, TRUE)), unname(c(letter["portrait"], a4["landscape"])))
 })
 
@@ -486,17 +488,17 @@ test_that("a file with an incomplete group is an error", {
   }
 
   cut <- change(sub("\\\\cell.*", "", x))
-  expect_error(assemble(file, cut), paste0("not complete.*", basename(cut)))
-  expect_error(assemble(change(sub("{\\fonttbl", "{\\fonttbl{", x, fixed = TRUE))), "not complete")
+  expect_error(assemble(file, cut), paste0("unclosed group.*", basename(cut)))
+  expect_error(assemble(change(sub("{\\fonttbl", "{\\fonttbl{", x, fixed = TRUE))), "unclosed group")
   # There are only braces of the displayed text
-  expect_error(assemble(change("\\{\\fonttbl")), "not complete")
-  expect_error(assemble(change(c(x, "{x}"))), "braces after the end")
-  expect_error(assemble(change(sub("T1", "T1}", x, fixed = TRUE))), "braces after the end")
+  expect_error(assemble(change("\\{\\fonttbl")), "unclosed group")
+  expect_error(assemble(change(c(x, "{x}"))), "extra braces after the end")
+  expect_error(assemble(change(sub("T1", "T1}", x, fixed = TRUE))), "extra braces after the end")
   # Text after the document is not displayed. Earlier versions wrote it for verbose = TRUE
   expect_equal(assemble(change(c(x, "1", "39")), file), assemble(file, file))
 })
 
-test_that("a file of an earlier version can have characters that are not ASCII", {
+test_that("a file of an earlier version can have non-ASCII characters", {
   x <- paste(readLines(create("plain.rtf", "T1")), collapse = "\n")
   file <- tempfile(fileext = ".rtf")
   # Replace the title by bytes, and return the title in the result

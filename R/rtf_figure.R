@@ -17,8 +17,6 @@
 
 #' Add Figure Attributes
 #'
-#' @inheritParams rtf_body
-#'
 #' @section Specification:
 #' \if{latex}{
 #'  \itemize{
@@ -31,10 +29,12 @@
 #' \if{html}{The contents of this section are shown in PDF user manual only.}
 #'
 #' @param tbl The figures from `rtf_read_figure()`.
-#' @param fig_width the width of figures in inch, one value or one value for each figure
-#' @param fig_height the height of figures in inch, one value or one value for each figure
-#' @param fig_format the figure format defined in `r2rtf:::fig_format()`
-#' @param fig_align the alignment of all figures, `"left"`, `"center"`, or `"right"`
+#' @param fig_width Width of the figures in inches. Use one value for all figures, or one value per
+#'   figure.
+#' @param fig_height Height of the figures in inches. Use one value for all figures, or one value per
+#'   figure.
+#' @param fig_format Figure format, as listed in `r2rtf:::fig_format()`.
+#' @param fig_align Alignment of all figures: `"center"` (default), `"left"`, or `"right"`.
 #'
 #' @return the same data frame \code{tbl} with additional attributes for figure body
 #'
@@ -87,7 +87,7 @@ rtf_figure <- function(tbl,
   attr(tbl, "fig_height") <- foo(fig_height)
 
   if (is.null(attr(tbl, "fig_format"))) {
-    if (is.null(fig_format)) stop("fig_format is required")
+    if (is.null(fig_format)) stop("`fig_format` is required", call. = FALSE)
     fig_format <- check_fig_format(fig_format)
     attr(tbl, "fig_format") <- foo(fig_format)
   } else {

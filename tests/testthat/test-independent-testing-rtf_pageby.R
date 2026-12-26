@@ -96,7 +96,7 @@ row_text <- function(tbl) {
   cell <- regmatches(row, gregexpr("(?<=\\\\f0 )[^}]*(?=\\}\\\\cell)", row, perl = TRUE))
   vapply(cell[lengths(cell) > 0], paste, character(1), collapse = " ")
 }
-# Table rows in each page
+# Table rows on each page
 page_row <- function(tbl) {
   page <- strsplit(paste(rtf_encode(tbl)$body, collapse = "\n"), "\\page{", fixed = TRUE)[[1]]
   lengths(regmatches(page, gregexpr("\\intbl\\row", page, fixed = TRUE)))
@@ -191,7 +191,7 @@ test_that("the first page by row has the border of the page if there is no colum
     s = rep(c("S1", "S2"), each = 4), g = rep(c("A", "B"), each = 4), h = rep(c("C", "D"), each = 4), id = 1:8,
     stringsAsFactors = FALSE
   )
-  # Text and top border of the first cell of the first rows in each page
+  # Text and top border of the first cell of the first rows on each page
   top <- function(tbl, ..., n = 3) {
     if (is.data.frame(tbl)) tbl <- rtf_body(tbl, ..., as_colheader = FALSE)
     body <- paste(unlist(rtf_encode(tbl)), collapse = "\n")

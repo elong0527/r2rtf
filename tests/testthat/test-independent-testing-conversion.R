@@ -7,8 +7,13 @@ test_that("cell size inch to twip conversion", {
 })
 
 test_that("UTF-8 to RTF encode conversion", {
-  expect_error(utf8Tortf(8))
-  expect_equal(utf8Tortf("\u8001\u4eba\u005a"), "\\uc1\\u-32767*\\uc1\\u20154*Z")
+  expect_error(utf8_to_rtf(8))
+  expect_equal(utf8_to_rtf("\u8001\u4eba\u005a"), "\\uc1\\u-32767*\\uc1\\u20154*Z")
+})
+
+test_that("utf8Tortf() is a deprecated alias", {
+  expect_warning(x <- utf8Tortf("\u00e9"), "utf8_to_rtf")
+  expect_equal(x, utf8_to_rtf("\u00e9"))
 })
 
 test_that("numbers in RTF code are integers without an exponent", {

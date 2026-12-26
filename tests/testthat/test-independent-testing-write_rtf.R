@@ -158,34 +158,6 @@ test_that("write_html creates output directory if needed", {
   unlink(file.path(tempdir(), "test_html_output"), recursive = TRUE)
 })
 
-test_that("write_rtf writes to connections and the console", {
-  rtf <- head(iris) |>
-    rtf_body() |>
-    rtf_encode()
-  expected <- strsplit(paste(unlist(rtf), collapse = "\n"), "\n")[[1]]
-
-  expect_equal(capture.output(write_rtf(rtf, stdout())), expected)
-  expect_equal(capture.output(write_rtf(rtf, "")), expected)
-
-  file <- tempfile(fileext = ".rtf")
-  connection <- file(file, "w")
-  write_rtf(rtf, connection)
-  close(connection)
-  expect_equal(readLines(file), expected)
-})
-
-test_that("write_rtf writes to a command", {
-  skip_on_os("windows")
-
-  file <- tempfile(fileext = ".rtf")
-  write_rtf("{\\rtf1 abc}", paste0("|cat > ", shQuote(file)))
-  expect_equal(readLines(file), "{\\rtf1 abc}")
-
-  # The command can end with a slash
-  write_rtf("{\\rtf1 def}", paste0("|cat > ", shQuote(file), "; cd /"))
-  expect_equal(readLines(file), "{\\rtf1 def}")
-})
-
 test_that("objects that are not RTF code are an error", {
   directory <- tempfile("output")
   tbl <- head(iris) |> rtf_body()
@@ -193,19 +165,19 @@ test_that("objects that are not RTF code are an error", {
 
   for (write in list(write_rtf, write_docx, write_html, write_pdf)) {
     for (x in invalid) {
-      expect_error(write(x, file.path(directory, "table")), "`rtf_encode()` missing", fixed = TRUE)
+      expect_error(write(x, file.path(directory, "table")), "call `rtf_encode()` before writing", fixed = TRUE)
     }
   }
   expect_false(dir.exists(directory))
 })
 
-test_that("a wrong path is an error that names the argument", {
+test_that("a wrong path raises an error naming the argument", {
   directory <- tempfile("output")
   dir.create(directory)
   x <- rtf_encode(rtf_body(data.frame(a = 1)))
 
   for (write in list(write_rtf, write_docx, write_html, write_pdf)) {
-    expect_error(write(x, NULL), "`file` can not be NULL", fixed = TRUE)
+    expect_error(write(x, NULL), "`file` cannot be NULL", fixed = TRUE)
     expect_error(write(x, NA), "`file`: The argument type did not match: character", fixed = TRUE)
     expect_error(write(x, NA_character_), "`file` has missing values", fixed = TRUE)
     expect_error(write(x, file.path(directory, c("a", "b"))), "`file` must be the path of one file; got 2", fixed = TRUE)

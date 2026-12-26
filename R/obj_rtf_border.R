@@ -120,7 +120,7 @@ obj_rtf_border <- function(tbl,
   check_size(cell_justification, tbl, unit = row)
   check_size(cell_vertical_justification, tbl)
 
-  # The borders of the other rows are black, which does not need a color
+  # Other rows default to black borders, so no explicit color code is needed
   if (!is.null(border_color_first)) border_color_top <- border_color_top %||% ""
   if (!is.null(border_color_last)) border_color_bottom <- border_color_bottom %||% ""
 

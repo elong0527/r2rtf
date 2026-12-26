@@ -213,7 +213,7 @@ test_that("Test page breaks use the height of rows", {
   expect_equal(layout(row = 7, word = 12, nrow = 8, footnote = c("a", "b")), c("S1111", "S1", "S13"))
   expect_equal(layout(row = 7, word = 12, nrow = 8, footnote = c("a", "b", "c")), c("S1111", "S11", "S3"))
 
-  # A page_by row stays with a data row that is higher than a page
+  # A page_by row stays with a data row that is taller than a page
   expect_equal(layout(row = 5, word = 24, nrow = 5), c("S11", "S11", "S6", "S11"))
 })
 
@@ -247,8 +247,8 @@ test_that("Test error message if a page has no data row", {
   expect_error(as_rtf_pageby(x), "The page contains no table. Try to increase nrow in rtf_page", fixed = TRUE)
 })
 
-test_that("Test outer page_by header is repeated in the next page if pageby_row = 'first_row'", {
-  # Row id of all rows displayed in each page
+test_that("Test outer page_by header is repeated on the next page if pageby_row = 'first_row'", {
+  # Row id of all rows displayed on each page
   page_id <- function(tbl) {
     body <- rtf_encode(tbl, verbose = TRUE)$body
     expect_false(any(grepl("(^|\n)NA(\n|$)", body)))
@@ -286,7 +286,7 @@ test_that("Test repeated page_by header is from the correct section if subline_b
     id = sprintf("r%02d", 1:24)
   )
 
-  # First page_by header and first data row in each page
+  # First page_by header and first data row on each page
   first <- function(body, pattern) unname(vapply(regmatches(body, regexpr(pattern, body)), identity, character(1)))
   check_header <- function(tbl, ...) {
     body <- rtf_encode(rtf_body(rtf_page(tbl, nrow = 6), subline_by = "site", ...), verbose = TRUE)$body

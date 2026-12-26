@@ -39,8 +39,7 @@ jobs:
           covr::to_cobertura(cov)
         shell: Rscript {0}
 
-      # Codecov only accepts a report of the default branch with a token. A fork does not
-      # have the token, so the report is not uploaded there
+      # Skip upload on forks without CODECOV_TOKEN; Codecov requires a token for default-branch uploads.
       - uses: codecov/codecov-action@v4
         if: github.event_name == 'pull_request' || env.HAS_CODECOV_TOKEN == 'true'
         with:

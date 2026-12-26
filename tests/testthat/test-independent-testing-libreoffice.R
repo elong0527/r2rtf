@@ -143,7 +143,7 @@ test_that("only the output file is written", {
   expect_match(readLines(file.path(directory, "table.htm"), n = 1), "<!DOCTYPE html>", fixed = TRUE)
   expect_equal(readChar(file.path(directory, "table"), 5, useBytes = TRUE), "%PDF-")
 
-  # The path is returned as given, also if the file exists
+  # The path is returned as given, even when the file exists
   old <- setwd(directory)
   on.exit(setwd(old), add = TRUE)
   expect_equal(write_pdf(x, "table"), "table")
@@ -191,7 +191,7 @@ test_that("each paragraph of a text is part of the HTML file", {
   expect_match(html, "title1title2C:\\params\\title3", fixed = TRUE)
 })
 
-test_that("page numbers in an HTML file are those of the RTF file", {
+test_that("page numbers in an HTML file match the RTF file", {
   skip_on_cran()
   skip_on_os("windows")
   skip_if(inherits(try(find_libreoffice(), silent = TRUE), "try-error"), "LibreOffice is not installed")
@@ -246,7 +246,7 @@ test_that("fields for page numbers are replaced", {
   expect_equal(replace_page_fields(text), text)
   expect_equal(replace_page_fields(c(text, "\\\\\\chpgn")), c(text, "\\\\{1}"))
 
-  # A file of another program can have bytes that are not valid, or UTF-8
+  # A file of another program can have invalid bytes, or UTF-8
   byte <- lapply(list(0xE9, c(0xC3, 0xA9)), function(x) c(as.raw(x), charToRaw(" \\chpgn")))
   text <- vapply(byte, rawToChar, character(1))
   expect_silent(x <- replace_page_fields(text))

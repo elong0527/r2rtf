@@ -7,19 +7,19 @@
 assemble_docx(input, output, landscape = FALSE)
 }
 \arguments{
-\item{input}{Character vector of file path. All files must exist.}
+\item{input}{Character vector of file path.}
 
 \item{output}{Character string to the output file path, with the extension \code{.docx}.}
 
-\item{landscape}{Logical vector to determine page direction, with one value or one value for
-each file. If a file has the other direction, the width and height of its page are swapped.}
+\item{landscape}{Logical vector specifying page orientation (one value, or one per file). When a
+file's orientation differs from \code{landscape}, its page width and height are swapped.}
 }
 \value{
 The path of the output file, invisibly.
 }
 \description{
 The function assemble multiple RTF table, listing, and figures into
-one document as Microsoft Word (i.e., \code{docx}). Each file is a section with its own page size.
+one Microsoft Word (\code{.docx}) document. Each file is a section with its own page size.
 }
 \section{Specification}{
 

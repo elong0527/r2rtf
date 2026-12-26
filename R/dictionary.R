@@ -241,7 +241,7 @@ spacing <- function() {
 
 #' Names of rtflite for border types and vertical justification
 #'
-#' The Python package rtflite uses other names for the same options. The values
+#' The Python package rtflite uses different names for these options. The values
 #' are the names in `border_type()` and `vertical_justification()`.
 #'
 #' @noRd

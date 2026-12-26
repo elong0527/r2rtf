@@ -410,7 +410,7 @@ test_that("the border of the page is below the last line of a footnote", {
   expect_equal(border(border_bottom = "dash"), "\\brdrs")
   expect_equal(border(text_format = c("b", "", "")), c("", "", "\\brdrs"))
   expect_equal(border(border_bottom = c("dash", "single", "dash")), c("\\brdrdash", "\\brdrs", "\\brdrs"))
-  # These lines are rows, also if the borders are the same with the border of the page
+  # These lines remain separate rows even when their borders match the page border
   expect_equal(border(border_bottom = c("single", "single", "double")), rep("\\brdrs", 3))
 })
 

@@ -21,21 +21,24 @@
 #' Add title, subtitle, and other attributes to the object
 #'
 #' @param tbl A data frame.
-#' @param title Title in a character vector. Each value is a separate line. A missing value is an error.
-#' @param subtitle Subtitle in a character vector. Each value is a separate line after the title. There is no
-#'                 title if both vectors have no values.
-#' @param text_hyphenation A logical value to control whether display text linked with hyphenation.
+#' @param title Character vector of title lines. Missing (`NA`) values raise an error.
+#' @param subtitle Character vector of subtitle lines, displayed below the title. Missing (`NA`) values
+#'   raise an error. If both `title` and `subtitle` are empty, no title is added and any existing title
+#'   is left unchanged.
+#' @param text_hyphenation Logical indicating whether to enable hyphenation. Default is `TRUE`.
 #' @inheritParams rtf_footnote
 #'
 #' @details
-#' All arguments for text have one value, or one value for each line of text. Any other number of
-#' values is an error. The lines are one paragraph. If they have different values of
-#' `text_justification`, `text_hyphenation`, an indentation, or a space, each line is a paragraph.
+#' Arguments for text take a single value or one value per line. Passing any other length raises an
+#' error.
+#'
+#' Lines share one paragraph unless they differ in `text_justification`, `text_hyphenation`,
+#' indentation, or spacing, in which case each line becomes its own paragraph.
 #'
 #' @section Specification:
 #' \if{latex}{
 #'  \itemize{
-#'    \item Input checks using \code{check_args()}, \code{match_arg()} and \code{check_number()}. The required argument is \code{tbl}, i.e. A data frame must define by \code{tbl}.
+#'    \item Input checks using \code{check_args()}, \code{match_arg()} and \code{check_number()}. The required argument \code{tbl} must be a data frame.
 #'    \item Set default page attributes and register use_color attribute.
 #'    \item Define title attributes of \code{tbl} based on the input.
 #'    \item Return \code{tbl}.
@@ -132,16 +135,11 @@ rtf_title <- function(tbl,
 #' Add subline attributes to the object
 #'
 #' @param tbl A data frame.
-#' @param text A character vector of subline. Each value is a separate line. A missing value is an error.
-#'             There is no subline if the vector has no values.
-#'             A subline of an earlier call is not removed.
-#' @param text_hyphenation A logical value to control whether display text linked with hyphenation.
+#' @param text Character vector of subline lines. Missing (`NA`) values raise an error. An empty vector
+#'   (`character(0)`) adds no subline and leaves any existing subline unchanged.
+#' @param text_hyphenation Logical indicating whether to enable hyphenation. Default is `TRUE`.
 #' @inheritParams rtf_footnote
-#'
-#' @details
-#' All arguments for text have one value, or one value for each line of text. Any other number of
-#' values is an error. The lines are one paragraph. If they have different values of
-#' `text_justification`, `text_hyphenation`, an indentation, or a space, each line is a paragraph.
+#' @inherit rtf_title details
 #'
 #' @section Specification:
 #' \if{latex}{

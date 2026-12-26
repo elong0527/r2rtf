@@ -162,7 +162,7 @@ rtf_encode_list <- function(tbl) {
 #' @param tbl A data frame.
 #' @param used_line The lines that the tables before it use on their last page. If the value
 #' is `NULL`, the table starts a new page.
-#' @param same_title Are the title and subline the same as those of the table before it?
+#' @param same_title Logical indicating whether the title and subline match the preceding table.
 #'
 #' @return A list with the RTF code of the header (`start`) and of each page (`pages`), whether the first page is the last
 #' page of the table before it (`shared`), and `used_line` for the next table.
@@ -170,8 +170,8 @@ rtf_encode_list <- function(tbl) {
 #' @noRd
 encode_list_item <- function(tbl, used_line, same_title) {
   line <- attr(rtf_nrow(tbl), "rtf_nrow_meta")
-  # The same title is not repeated in a page. The result can be 0 or less if this title has more
-  # lines, because the pages have other margins
+  # The same title is not repeated on a page. The result can be 0 or less if this title has more
+  # lines, because the pages have different margins
   if (!is.null(used_line) && same_title) used_line <- used_line - line$title - line$subline
 
   attr(tbl, "rtf_used_line") <- used_line

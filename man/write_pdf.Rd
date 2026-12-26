@@ -7,8 +7,8 @@
 write_pdf(rtf, file)
 }
 \arguments{
-\item{rtf}{The RTF code from \code{rtf_encode()}, or the lines of an RTF file. Other text
-is an error.}
+\item{rtf}{The RTF code from \code{rtf_encode()}, or the lines of an RTF file. Non-RTF input
+raises an error.}
 
 \item{file}{A character string naming a file to save pdf file.}
 }
@@ -24,9 +24,10 @@ using LibreOffice.
 This function requires LibreOffice to be installed on the system.
 The function uses the internal \code{rtf_convert_format()} function
 to perform the conversion from RTF to PDF format.
-If LibreOffice is not found, set its path with \code{options(r2rtf.libreoffice = )}.
+If LibreOffice is not found, set its path with
+\code{options(r2rtf.libreoffice = "/path/to/soffice")}.
 
-Currently only Unix/Linux/macOS systems are supported.
+Supported on Unix, Linux, and macOS only.
 }
 \section{Specification}{
 

@@ -7,8 +7,8 @@
 write_html(rtf, file)
 }
 \arguments{
-\item{rtf}{The RTF code from \code{rtf_encode()}, or the lines of an RTF file. Other text
-is an error.}
+\item{rtf}{The RTF code from \code{rtf_encode()}, or the lines of an RTF file. Non-RTF input
+raises an error.}
 
 \item{file}{A character string naming a file to save html file.}
 }
@@ -18,19 +18,21 @@ The path of the file, invisibly.
 \description{
 The write_html function writes an RTF encoding string to an .html file
 by first writing to a temporary RTF file and then converting it to HTML
-using LibreOffice. Figures are inside the HTML file. A PNG figure keeps the exact
-picture. LibreOffice compresses a JPEG figure again, which can reduce its quality.
-The page numbers are those of the page breaks in the RTF code, so a page that is too long
-for the paper is one page. The page header and page footer are displayed once, with the
-number of the first page.
+using LibreOffice.
+
+Figures are embedded directly in the HTML file. PNG images are preserved losslessly, whereas
+LibreOffice recompresses JPEG images and can reduce image quality. Page numbers follow the
+explicit page breaks in the RTF code (overflowing content still counts as one page). Page
+headers and footers appear once, with the number of the first page.
 }
 \details{
 This function requires LibreOffice to be installed on the system.
 The function uses the internal \code{rtf_convert_format()} function
 to perform the conversion from RTF to HTML format.
-If LibreOffice is not found, set its path with \code{options(r2rtf.libreoffice = )}.
+If LibreOffice is not found, set its path with
+\code{options(r2rtf.libreoffice = "/path/to/soffice")}.
 
-Currently only Unix/Linux/macOS systems are supported.
+Supported on Unix, Linux, and macOS only.
 }
 \section{Specification}{
 

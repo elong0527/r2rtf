@@ -18,118 +18,96 @@
 #' @title Add Footnote Attributes to Table
 #'
 #' @param tbl A data frame.
-#' @param footnote A vector of character for footnote text. Each value is a separate line. A missing value is
-#'                 an error. There is no footnote if the vector has no values.
-#'                 A footnote of an earlier call is not removed.
-#' @param border_left Left border type. To vary left border by column or by line of a footnote or source, use
-#'                    character vector with length of vector equal to number of columns or lines
-#'                    e.g. c("single","single","single"). All possible input can be found in
-#'                    `r2rtf:::border_type()$name`. The names "dotted", "dashed", "small-dash",
-#'                    "dash-dotted", and "dash-dot-dotted" of the Python package rtflite are also accepted.
-#'                    LibreOffice 24.2, which `write_docx()`, `write_html()`, and `write_pdf()` use, does not
-#'                    display "thick", "triple", "wavy", "double-wavy", "striped", and "frame".
-#' @param border_right Right border type. To vary right border by column or by line of a footnote or source, use
-#'                     character vector with length of vector equal to number of columns or lines
-#'                     e.g. c("single","single","single"). All possible input can be found in
-#'                     `r2rtf:::border_type()$name`.
-#' @param border_top Top border type. To vary top border by column or by line of a footnote or source, use
-#'                   character vector with length of vector equal to number of columns or lines
-#'                   e.g. c("single","single","single"). If it is the first row in a table for this
-#'                   page, the top border is set to "double" otherwise the border is set to "single".
-#'                   All possible input can be found in `r2rtf:::border_type()$name`.
-#' @param border_bottom Bottom border type.
-#'                      To vary bottom border by column or by line of a footnote or source, use character vector with length of vector
-#'                      equal to number of columns or lines e.g. c("single","single","single").
-#'                      All possible input can be found in `r2rtf:::border_type()$name`.
-#' @param border_color_left Left border color type. Default is NULL for black. To vary left
-#'                          border color by column or by line of a footnote or source, use character vector with length of vector
-#'                          equal to number of columns or lines e.g. c("white","red","blue").
-#'                          All possible input can be found in `grDevices::colors()`, or `""` for no color.
-#' @param border_color_right Right border color type. Default is NULL for black. To vary right
-#'                           border color by column or by line of a footnote or source, use character vector with length of vector
-#'                           equal to number of columns or lines e.g. c("white","red","blue").
-#'                           All possible input can be found in `grDevices::colors()`, or `""` for no color.
-#' @param border_color_top Top border color type. Default is NULL for black. To vary top
-#'                         border color by column or by line of a footnote or source, use character vector with length of vector
-#'                         equal to number of columns or lines e.g. c("white","red","blue").
-#'                         All possible input can be found in `grDevices::colors()`, or `""` for no color.
-#' @param border_color_bottom Bottom border color type. Default is NULL for black. To vary bottom
-#'                            border color by column or by line of a footnote or source, use character vector with length of vector
-#'                            equal to number of columns or lines e.g. c("white","red","blue").
-#'                            All possible input can be found in `grDevices::colors()`, or `""` for no color.
-#' @param border_width Border width in twips. Default is 15 for 0.0104 inch.
-#' @param cell_justification Justification type for cell.
-#'                           All possible input are "l", "c", and "r".
-#' @param cell_vertical_justification Vertical justification type for cell.
-#'                           All possible input can be found in `r2rtf:::vertical_justification()$type`.
-#'                                    The name "center" is the same as "middle".
-#' @param cell_height Space between the text of neighboring cells in inches, with one half on each side
-#'                    of a cell. Default is 0.15 for 0.15 inch. It is not the height of the row, which
-#'                    is defined by its text. Use `text_space_before` and `text_space_after` for higher rows,
-#'                    and `cell_nrow`, because page breaks do not count this space.
-#' @param cell_nrow The number of lines of each row, or of the footnote or source, that is used to define
-#'   page breaks. Default is NULL for the number of lines calculated from the width of the text.
-#'   The lines of `page_by` labels are always calculated.
-#' @param text_justification Justification type for text. The default value is in the usage above.
-#'                           To vary text justification by column or by line of text, use character vector with
-#'                           length of vector equal to number of columns or lines e.g. c("c","l","r").
-#'                           All possible input can be found in `r2rtf:::justification()$type`.
-#'                           The type "d" is the same as "j" (justified). It does not align numbers
-#'                           at the decimal point.
-#' @param text_font Text font type. Default is 1 for Times New Roman. To vary text font type
-#'                  by column or by line of text, use numeric vector with length of vector equal to number of
-#'                  columns or lines e.g. c(1,2,3).All possible input can be found
-#'                  in `r2rtf:::font_type()$type`.
-#'                  The width of text, which is used for page breaks, is measured with Times New
-#'                  Roman for Calibri, Symbol, and SimSun, and with Arial for Helvetica, Georgia,
-#'                  and Cambria.
-#' @param text_font_size Text font size.  To vary text font size by column or by line of text, use
-#'                       numeric vector with length of vector equal to number of columns or lines
-#'                       e.g. c(9,20,40).
-#' @param text_format Text format type. Default is NULL for normal. Combination of format type
-#'                    are permitted as input for e.g. "ub" for bold and underlined text. To vary
-#'                    text format by column or by line of text, use character vector with length of vector equal to
-#'                    number of columns or lines e.g. c("i","u","ib"). All possible input
-#'                    can be found in `r2rtf:::font_format()$type`. A letter that is repeated has no effect.
-#' @param text_color Text color type. Default is NULL for black. To vary text color by column or by line of text,
-#'                   use character vector with length of vector equal to number of columns or lines
-#'                   e.g. c("white","red","blue"). All possible input can be found
-#'                   in `grDevices::colors()`, or `""` for no color.
-#' @param text_background_color Text background color type. Default is NULL for white. To vary
-#'                              text color by column or by line of text, use character vector with length of vector
-#'                              equal to number of columns or lines e.g. c("white","red","blue").
-#'                              All possible input can be found in `grDevices::colors()`, or `""` for no color.
+#' @param footnote Character vector of footnote lines. Missing (`NA`) values raise an error. An empty
+#'   vector (`character(0)`) adds no footnote and leaves any existing footnote unchanged.
+#' @param border_left Left border type. To vary it by column, or by line of a footnote or
+#'   source, use a character vector with one value per column or line, for example
+#'   `c("single", "single", "single")`. Valid values are listed in `r2rtf:::border_type()$name`.
+#'   The rtflite names `"dotted"`, `"dashed"`, `"small-dash"`, `"dash-dotted"`, and
+#'   `"dash-dot-dotted"` are also accepted. LibreOffice does not render `"thick"`, `"triple"`,
+#'   `"wavy"`, `"double-wavy"`, `"striped"`, or `"frame"` borders (affecting `write_docx()`,
+#'   `write_html()`, and `write_pdf()`).
+#' @param border_right Right border type. To vary it by column, or by line of a footnote or
+#'   source, use a character vector with one value per column or line, for example
+#'   `c("single", "single", "single")`. Valid values are listed in `r2rtf:::border_type()$name`.
+#' @param border_top Top border type. To vary it by column, or by line of a footnote or
+#'   source, use a character vector with one value per column or line, for example
+#'   `c("single", "single", "single")`. Valid values are listed in `r2rtf:::border_type()$name`.
+#'   If it is the first row in a table for this page, the top border is set to `"double"`.
+#'   Otherwise, the border is set to `"single"`.
+#' @param border_bottom Bottom border type. To vary it by column, or by line of a footnote or
+#'   source, use a character vector with one value per column or line, for example
+#'   `c("single", "single", "single")`. Valid values are listed in `r2rtf:::border_type()$name`.
+#' @param border_color_left Left border color. Defaults to `NULL` for black. To vary it by column,
+#'   or by line of a footnote or source, use a character vector with one value per column or line,
+#'   for example `c("white", "red", "blue")`. Valid values are listed in `grDevices::colors()`. Use
+#'   `""` for no color.
+#' @param border_color_right Right border color. Defaults to `NULL` for black. To vary it by column,
+#'   or by line of a footnote or source, use a character vector with one value per column or line,
+#'   for example `c("white", "red", "blue")`. Valid values are listed in `grDevices::colors()`. Use
+#'   `""` for no color.
+#' @param border_color_top Top border color. Defaults to `NULL` for black. To vary it by column,
+#'   or by line of a footnote or source, use a character vector with one value per column or line,
+#'   for example `c("white", "red", "blue")`. Valid values are listed in `grDevices::colors()`. Use
+#'   `""` for no color.
+#' @param border_color_bottom Bottom border color. Defaults to `NULL` for black. To vary it by column,
+#'   or by line of a footnote or source, use a character vector with one value per column or line,
+#'   for example `c("white", "red", "blue")`. Valid values are listed in `grDevices::colors()`. Use
+#'   `""` for no color.
+#' @param border_width Border width in twips. Default is 15 (0.0104 inches).
+#' @param cell_justification Justification type for cell. Valid values are `"l"`, `"c"`, and `"r"`.
+#' @param cell_vertical_justification Vertical justification type for cell. Valid values are listed in
+#'   `r2rtf:::vertical_justification()$type`. `"center"` is the same as `"middle"`.
+#' @param cell_height Horizontal cell padding in inches (half on each side). Default is 0.15. Row height
+#'   is determined by text content. To make rows taller, adjust `text_space_before` and
+#'   `text_space_after`, and set `cell_nrow` if needed for pagination.
+#' @param cell_nrow Number of lines per row (or for the footnote or source) used for page-break
+#'   calculations. Defaults to `NULL` to estimate line counts from text width. Line counts of
+#'   `page_by` labels are always estimated.
+#' @param text_justification Justification type for text. To vary it by column or by line of text, use a
+#'   character vector with one value per column or line, for example `c("c", "l", "r")`. Valid values
+#'   are listed in `r2rtf:::justification()$type`. `"d"` behaves the same as `"j"` (justified) and
+#'   does not align numbers on the decimal point.
+#' @param text_font Text font type. Default is 1 for Times New Roman. To vary it by column or by line of
+#'   text, use a numeric vector with one value per column or line, for example `c(1, 2, 3)`. Valid
+#'   values are listed in `r2rtf:::font_type()$type`. For page-break calculations, r2rtf approximates
+#'   text width using Times New Roman metrics for Calibri, Symbol, and SimSun, and Arial metrics for
+#'   Helvetica, Georgia, and Cambria.
+#' @param text_font_size Text font size. To vary it by column or by line of text, use a numeric vector
+#'   with one value per column or line, for example `c(9, 20, 40)`.
+#' @param text_format Text format type. Defaults to `NULL` for normal text. Combine letters to combine
+#'   formats, for example `"ub"` for bold and underlined text. To vary it by column or by line of
+#'   text, use a character vector with one value per column or line, for example `c("i", "u", "ib")`.
+#'   Valid letters are listed in `r2rtf:::font_format()$type`. Repeating a letter has no effect.
+#' @param text_color Text color. Defaults to `NULL` for black. To vary it by column or by line of text,
+#'   use a character vector with one value per column or line, for example `c("white", "red", "blue")`.
+#'   Valid values are listed in `grDevices::colors()`. Use `""` for no color.
+#' @param text_background_color Text background color. Defaults to `NULL` for white. To vary it by column
+#'   or by line of text, use a character vector with one value per column or line, for example
+#'   `c("white", "red", "blue")`. Valid values are listed in `grDevices::colors()`. Use `""` for no
+#'   color.
 #' @param text_indent_first A value of text indent in first line. The unit is twip.
 #' @param text_indent_left  A value of text left indent. The unit is twip.
 #' @param text_indent_right A value of text right indent. The unit is twip.
 #' @param text_indent_reference The reference start point of text indent. Accept `table` or `page_margin`
-#' @param text_space Line space. All possible input are 1 (single, the default), 1.5, and 2 (double).
+#' @param text_space Line spacing. Valid values are 1 (single, the default), 1.5, and 2 (double).
 #' @param text_space_before Line space before a paragraph in twips.
 #' @param text_space_after Line space after a paragraph in twips.
 #' @param as_table A logical value to display it as a table.
-#' @param text_hyphenation A logical value to control whether display text linked with hyphenation. For a footnote or
-#'                         source, the default is FALSE in a table, and TRUE in a paragraph.
-#' @param text_convert A logical value to convert LaTeX commands, such as `"\\alpha"` and
-#'                     `"\\bar{x}"`, and the shortcuts `^`, `_`, `>=`, and `<=`. If it is `FALSE`,
-#'                     a line break is displayed as a space. Only complete names of commands are
-#'                     converted, so write `"{\\dagger}a"` for a symbol before a letter. Units can
-#'                     follow the micro sign, as in `"\\mug/mL"`. RTF control words for characters,
-#'                     paragraphs, and table rows, such as `"\\line"`, are always used. Other backslashes
-#'                     and braces are displayed as they are, for example in the path `"C:\\data"`. Write
-#'                     `"\\\\"` in a string for a backslash before the name of a command or control
-#'                     word, as in `"C:\\\\in"`, or before a tilde or hyphen, because `"\\~"` and `"\\-"`
-#'                     are the RTF code of a space without line break and of an optional hyphen.
-#'                     If `text_convert` is `TRUE`, write `"\\_"` or `"\\^"` (for example, `"SITE\\_0011"`)
-#'                     for a literal underscore or caret. If it is `FALSE`, write them without a
-#'                     backslash, because `"\\_"` is the RTF code of a hyphen without line break then.
-#'                     The path `C:\_macros` is `"C:\\\\_macros"` in this case.
+#' @param text_hyphenation Logical indicating whether to enable hyphenation. Defaults to `FALSE` when
+#'   `as_table = TRUE` and `TRUE` otherwise.
+#' @param text_convert Logical indicating whether to convert LaTeX commands (such as `"\\alpha"`) and the
+#'   shortcuts `^`, `_`, `>=`, and `<=`. See the "Text conversion" section of [rtf_body()] for details
+#'   and escaping rules.
 #'
 #' @details
-#' All arguments for text and borders have one value, or one value for each line of the footnote.
-#' Any other number of values is an error. The lines are displayed in one table cell. If the
-#' lines have an indentation, or different values of an argument, each line is a row of the table.
-#' If `as_table = FALSE`, the lines are one paragraph. If they have different values of
-#' `text_justification`, an indentation, or a space, each line is a paragraph.
+#' Arguments for text and borders take a single value or one value per line. Passing any other length
+#' raises an error.
+#'
+#' When `as_table = TRUE`, lines share one table cell unless they specify an indentation or differ in any
+#' argument, in which case each line becomes a separate row. When `as_table = FALSE`, lines form one
+#' paragraph unless they differ in `text_justification`, `text_hyphenation`, indentation, or spacing, in
+#' which case each line becomes its own paragraph.
 #'
 #' @section Specification:
 #' \if{latex}{

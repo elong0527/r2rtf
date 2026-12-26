@@ -23,7 +23,7 @@ test_that("case when as_colheader equals to NULL", {
       tbl = testdat,
       as_colheader = NULL
     ),
-    "`as_colheader` can not be NULL"
+    "`as_colheader` cannot be NULL"
   )
 })
 
@@ -414,7 +414,7 @@ test_that("Case for using subline_by and page_by with pageby_row = 'first_row'",
   )
 })
 
-# Rows in each page: "S" is a page_by (section) row and "d" is a data row
+# Rows per page: "S" is a page_by (section) row and "d" is a data row
 rows_layout <- function(tbl) {
   info <- rtf_encode(tbl, verbose = TRUE)$info
   pageby <- if (is.null(info$pageby)) rep(FALSE, nrow(info)) else info$pageby
@@ -427,7 +427,7 @@ rows_data <- data.frame(
   x = 1:11
 )
 
-test_that("rows_per_page defines number of rows in each page", {
+test_that("rows_per_page defines the number of rows per page", {
   layout <- function(...) rows_layout(rtf_body(rows_data["x"], ...))
 
   expect_equal(layout(rows_per_page = c(5, 6)), c("ddddd", "dddddd"))
@@ -449,7 +449,7 @@ test_that("rows_per_page defines number of rows in each page", {
 })
 
 test_that("rows_per_page works with page_by, subline_by and group_by", {
-  # Section rows are not counted, and are repeated in the next page
+  # Section rows are not counted, and are repeated on the next page
   one <- rtf_body(rows_data[-1], page_by = "trt", rows_per_page = c(5, 6))
   expect_equal(rows_layout(one), c("SdddSdd", "SddSdddd"))
 
@@ -500,7 +500,7 @@ test_that("rows_per_page is not changed by nrow and footnotes", {
 
 test_that("rows_per_page input is checked", {
   for (x in list(0, -1, 1.5, NA_real_, Inf, numeric(0))) {
-    expect_error(rtf_body(rows_data, rows_per_page = x), "rows_per_page must be positive whole numbers")
+    expect_error(rtf_body(rows_data, rows_per_page = x), "`rows_per_page` must be positive whole numbers")
   }
   expect_error(rtf_body(rows_data, rows_per_page = "5"))
 
@@ -545,7 +545,7 @@ test_that("rows_per_page does not stop if nrow is small", {
   expect_equal(page, c("SdddSdd", "SddSdddd"))
 })
 
-test_that("rows_per_page warning uses the lines displayed in each page", {
+test_that("rows_per_page warning uses the lines displayed on each page", {
   # Check there is no warning if nrow is the number of lines in the longest page, and there is
   # a warning for that page if nrow is one line less
   expect_line <- function(data, line, page, ..., encode = list(), add = identity) {
@@ -557,7 +557,7 @@ test_that("rows_per_page warning uses the lines displayed in each page", {
     expect_warning(encode_nrow(line - 1), paste0("^Page ", page, " defined by rows_per_page"))
   }
 
-  # Lines in each page with 1 column header: 8, 9
+  # Lines per page with 1 column header: 8, 9
   expect_line(rows_data[-1], 9, "2", page_by = "trt", rows_per_page = c(5, 6))
 
   # Page by header is not repeated: 9, 7
@@ -621,7 +621,7 @@ test_that("rows_per_page counts rows, and the warning counts lines", {
   expect_equal(x$info$page, 1)
 })
 
-test_that("border_first and border_last can be NULL, which keeps the borders of the row", {
+test_that("border_first and border_last accept NULL to keep existing row borders", {
   tbl <- data.frame(g = c("A", "A", "B", "B"), x = 1:4, y = 5:8)
   body <- function(...) {
     tbl |>
@@ -646,7 +646,7 @@ test_that("border_first and border_last can be NULL, which keeps the borders of 
   expect_equal(rtf_encode(rtf_body(tbl, border_last = NULL)), rtf_encode(rtf_body(tbl, border_last = "")))
   expect_match(rtf_encode(rtf_body(tbl, border_last = NULL, border_color_last = "red"))$body, "brdrcf552", fixed = TRUE)
 
-  # A table without rows keeps the border of the column header
+  # A zero-row table keeps the border of the column header
   empty <- function(...) rtf_encode(rtf_footnote(rtf_body(rtf_colheader(tbl[0, 1:2], "A|B", border_bottom = "dash"), ...), "F"))$body
   expect_match(empty(border_last = NULL), "clbrdrb\\brdrdash", fixed = TRUE)
   expect_false(grepl("clbrdrb\\brdrdash", empty(border_last = ""), fixed = TRUE))
@@ -661,7 +661,7 @@ cell_text <- function(x, ...) {
   matrix(cell, ncol = 2, byrow = TRUE)[-1, 2]
 }
 
-test_that("a column that can not be displayed as text is an error with its name", {
+test_that("a column that cannot be displayed as text raises an error with its name", {
   tbl <- data.frame(id = 1:2)
   invalid <- list(
     "a list" = list(c("a", "b"), 1:3),
@@ -676,13 +676,13 @@ test_that("a column that can not be displayed as text is an error with its name"
   for (i in seq_along(invalid)) {
     tbl$x <- invalid[[i]]
     message <- paste0(
-      "Column `x` of `tbl` is ", names(invalid)[i], ", which can not be displayed. ",
-      "Convert the column to text first"
+      "Column `x` of `tbl` is ", names(invalid)[i], " and cannot be displayed. ",
+      "Convert the column to character first"
     )
     expect_error(rtf_body(tbl), message, fixed = TRUE)
     # R does not keep the dimensions of an array with three dimensions
     if (length(dim(invalid[[i]])) < 3) expect_error(rtf_body(tbl[0, ]), "Column `x` of `tbl` is ")
-    # Also if the column is a label
+    # Even when the column is a label
     expect_error(rtf_body(tbl, page_by = "x"), message, fixed = TRUE)
     # Other functions do not use the columns
     expect_error(rtf_body(rtf_title(tbl, "Title")), message, fixed = TRUE)

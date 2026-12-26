@@ -49,7 +49,7 @@ test_that("pageby_row = 'first_row' works with group_by", {
     cells(rtf_body(x, page_by = "g", group_by = "h", pageby_row = "first_row")),
     c("h", "id", "H1", "1", "H1", "2", "H2", "3", "", "4", "H1", "5", "H1", "6", "H2", "7", "", "8")
   )
-  expect_error(rtf_body(x[c(1:4, 5), ], page_by = "g", group_by = "h", pageby_row = "first_row"), "only have one record")
+  expect_error(rtf_body(x[c(1:4, 5), ], page_by = "g", group_by = "h", pageby_row = "first_row"), "only one record")
 })
 
 test_that("'-----' does not display a page_by row in any level", {
@@ -61,7 +61,7 @@ test_that("'-----' does not display a page_by row in any level", {
   x$b[1:4] <- "-----"
   expect_equal(cells(rtf_body(x, page_by = c("b", "a"))), label[-2])
 
-  # The header repeated in the next page. The line of "-----" is not used
+  # The header repeated on the next page. The line of "-----" is not used
   x <- data.frame(a = "A1", b = "-----", id = 1:4)
   expect_equal(
     cells(rtf_body(rtf_page(x, nrow = 5), page_by = c("a", "b"))),
@@ -71,8 +71,8 @@ test_that("'-----' does not display a page_by row in any level", {
 
 test_that("missing values are not accepted in page_by and subline_by", {
   x <- data.frame(g = c("G1", "G1", NA, NA), id = 1:4)
-  expect_error(rtf_body(x, page_by = "g"), "`page_by` column 'g' has missing values.*-----")
-  expect_error(rtf_body(x, subline_by = "g"), "`subline_by` column 'g' has missing values")
+  expect_error(rtf_body(x, page_by = "g"), "`page_by` column 'g' contains missing values.*-----")
+  expect_error(rtf_body(x, subline_by = "g"), "`subline_by` column 'g' contains missing values")
   expect_equal(cells(rtf_body(x, group_by = "g"))[c(3, 5)], c("G1", ""))
 })
 
@@ -99,7 +99,7 @@ test_that("'-----' does not remove a record if pageby_row = 'first_row'", {
 
   # A group without a page_by row can have one record
   expect_equal(cells(first_row(x[3:6, ], page_by = "a")), c("id", letters[3:6]))
-  expect_error(first_row(x[1:4, ], page_by = "a"), "only have one record")
+  expect_error(first_row(x[1:4, ], page_by = "a"), "only one record")
 
   # The record is the page_by row of the first variable
   x <- data.frame(a = "A1", b = rep(c("-----", "B2"), each = 3), id = letters[1:6])

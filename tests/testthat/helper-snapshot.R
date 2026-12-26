@@ -1,8 +1,7 @@
-#' Snapshot of RTF Code with One Row in Each Line
+#' Snapshot RTF Output Line by Line
 #'
-#' `expect_snapshot_output()` displays a document as one long line, so a change in one cell is
-#' difficult to find in the difference. This function writes each line of the RTF code in its
-#' own line of the snapshot.
+#' `expect_snapshot_output()` prints an entire RTF document on one line, so diffs are hard to read.
+#' This helper prints each RTF line separately.
 #'
 #' @param x RTF code: a character vector, or a list as from `rtf_encode()`.
 expect_snapshot_rtf <- function(x) {

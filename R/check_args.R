@@ -200,7 +200,7 @@ check_value <- function(arg, name = deparse(substitute(arg))) {
 }
 
 check_not_null <- function(arg, name = deparse(substitute(arg))) {
-  if (is.null(arg)) stop("`", name, "` can not be NULL", call. = FALSE)
+  if (is.null(arg)) stop("`", name, "` cannot be NULL", call. = FALSE)
 }
 
 #' Check that a Number Can Be Written in the RTF Code
@@ -282,7 +282,7 @@ check_column_type <- function(tbl) {
   if (length(invalid) > 0) {
     stop(
       paste0("Column `", names(tbl)[invalid], "` of `tbl` is ", type[invalid],
-        ", which can not be displayed. Convert the column to text first",
+        " and cannot be displayed. Convert the column to character first",
         collapse = "\n"
       ),
       call. = FALSE

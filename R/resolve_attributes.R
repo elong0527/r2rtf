@@ -1,4 +1,4 @@
-#    Copyright (c) 2022 Merck & Co., Inc., Rahway, NJ, USA and its affiliates. All rights reserved.
+#    Copyright (c) 2026 Merck & Co., Inc., Rahway, NJ, USA and its affiliates. All rights reserved.
 #
 #    This file is part of the r2rtf program.
 #
@@ -29,7 +29,7 @@
 #'  \itemize{
 #'    \item Update the attributes that depend on the values of the table, if values were changed after \code{rtf_body()}.
 #'    \item Update the space beside the table in the indentation of page headers, page footers, titles, sublines, footnotes, and sources.
-#'    \item Remove the automatic column header if there is a header from `rtf_colheader()`.
+#'    \item Remove the automatic column header if there is a header from \code{rtf_colheader()}.
 #'    \item Use the column widths of the body for column headers without widths.
 #'    \item Set the page attribute use_color to TRUE if a component or its text has a color.
 #'    \item Use the page attribute use_i18n for all components.
@@ -80,7 +80,7 @@ resolve_attributes <- function(tbl) {
 #'
 #' `rtf_body()` measures the text, and copies the values for `page_by` and `subline_by`. If values
 #' were changed after it, for example with `tbl$n[1] <- "11 (*)"`, these attributes are created again,
-#' so the output is that of a table that has the values from the start. All other tables stay as they are.
+#' so the output matches passing those values initially. Unmodified tables are returned unchanged.
 #'
 #' @param tbl A data frame.
 #'
@@ -125,11 +125,10 @@ update_changed_value <- function(tbl) {
 
 #' Restore Repeated Values of `group_by` that Were Removed after `rtf_body()`
 #'
-#' A repeated value is not displayed, so some users remove it from the table. It is still necessary to find
-#' the groups. If the rows have another order now, a removed value is the value of the same row in
-#' `rtf_body()`. If a `group_by` column has other changes too, the user has new groups for the rows in their
-#' present order. Then, and if the rows have the same order, a removed value gets the value above it in its
-#' group. Values that were empty in `rtf_body()` are values of their own, and stay empty.
+#' Repeated values are not displayed, so some users remove them from the table, but they are needed to
+#' find the groups. If rows were reordered, removed values are restored from their original rows. If a
+#' `group_by` column was also modified, or if the rows have the same order, values are carried forward
+#' within each group in the current row order. Values that were empty in `rtf_body()` stay empty.
 #'
 #' @param tbl A data frame.
 #' @param original A list with the values, and the names of the columns and rows in `rtf_body()`.
@@ -181,7 +180,7 @@ restore_repeated_value <- function(tbl, original, group_by, by) {
   tbl
 }
 
-# Row of each row of a table in `rtf_body()`. The names 1, 2, 3, ... can be new, so they do not show another order
+# Row of each row of a table in `rtf_body()`. The names 1, 2, 3, ... can be new, so they do not show that rows were reordered
 find_original_row <- function(tbl, original) {
   row <- match(rownames(tbl), original$row)
   same <- seq_len(nrow(tbl))

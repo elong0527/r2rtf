@@ -65,7 +65,7 @@ test_that("a column header without widths has the widths of the body", {
     rtf_colheader("A | B | C", col_rel_width = 1) |>
     rtf_body(col_rel_width = width)
   expect_equal(cellx(x)[1], "3000 6000 9000")
-  # A header with another number of cells has equal widths
+  # A header with a different number of cells has equal widths
   x <- df |>
     rtf_colheader("A | B") |>
     rtf_colheader("A | B | C") |>
@@ -114,7 +114,7 @@ test_that("the rows of a page_by column with the width 0 are not displayed", {
   encode <- function(..., x = NULL, nrow = 10) rtf_encode(rtf_body(rtf_page(x, nrow = nrow), ...), verbose = TRUE)
   width <- c(0, 2, 1)
 
-  # The table is the same as with the label "-----", which has a line in each page
+  # The table is the same as with the label "-----", and takes a line on each page
   x0 <- replace(x, "page", "-----")
   one_page <- encode(x = x, page_by = "page", col_rel_width = width)
   expect_equal(one_page$body, encode(x = x0, page_by = "page", col_rel_width = c(1, 2, 1))$body)

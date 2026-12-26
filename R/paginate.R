@@ -1,4 +1,4 @@
-#    Copyright (c) 2022 Merck & Co., Inc., Rahway, NJ, USA and its affiliates. All rights reserved.
+#    Copyright (c) 2026 Merck & Co., Inc., Rahway, NJ, USA and its affiliates. All rights reserved.
 #
 #    This file is part of the r2rtf program.
 #
@@ -17,12 +17,12 @@
 
 # Page breaks of `as_rtf_table()` and `as_rtf_pageby()`. All numbers are lines.
 
-#' Lines Available for the Table Body in a Page
+#' Lines Available for the Table Body on a Page
 #'
 #' @param rtf_nrow A data frame with one row: the lines of a page (`page`), and the lines
 #' used by each component.
 #' @param page The page attributes, with the location of titles, footnotes, and sources.
-#' @param first,last Is it the first or last page of the table?
+#' @param first,last Logical indicating whether this is the first or last page of the table.
 #'
 #' @noRd
 page_total <- function(rtf_nrow, page, first = FALSE, last = FALSE) {
@@ -43,9 +43,9 @@ page_total <- function(rtf_nrow, page, first = FALSE, last = FALSE) {
 
 #' Assign Rows to Pages
 #'
-#' A row is moved to a new page if it does not fit in the current page. A section row
+#' A row is moved to a new page if it does not fit on the current page. A section row
 #' (`header`) is always on the page of the first data row below it. A data row that is
-#' higher than a page has its own page.
+#' taller than a page has its own page.
 #'
 #' `rtf_nrow$pageby` lines of each page are reserved for section rows that are repeated
 #' at the top of a page.
@@ -53,7 +53,7 @@ page_total <- function(rtf_nrow, page, first = FALSE, last = FALSE) {
 #' @param nrow A vector with the lines of each row.
 #' @param rtf_nrow,page See `page_total()`.
 #' @param section A factor. Each section starts a new page. The default is one section.
-#' @param header A logical vector. Is the row a section row?
+#' @param header A logical vector indicating whether each row is a section row.
 #' @param repeated A vector with one value for each data row: the lines of the section
 #' rows that are repeated if a page starts with this data row and its own section rows.
 #' @param used_line The lines that other tables use on the first page, or `NULL` if there are
@@ -129,7 +129,7 @@ paginate <- function(nrow,
   if (!is.null(section)) number <- as.integer(section) * 1e6 + number
 
   # Move rows of the last page to a new page if there is no space for the components that
-  # are only displayed in the last page. The reserved lines are not used for this check, so
+  # are only displayed on the last page. The reserved lines are not used for this check, so
   # a page with just enough space can still be split. This keeps the page breaks of
   # existing tables
   last_page <- number == number[length(number)]
@@ -179,7 +179,7 @@ stop_page_total <- function(rtf_nrow, total, n_row = 1) {
   line <- unlist(rtf_nrow[intersect(names(name), names(rtf_nrow))])
   line <- line[line > 0]
   stop(
-    "Increase nrow in rtf_page, can not display table body. `nrow` is ", rtf_nrow$page,
+    "Increase nrow in rtf_page, cannot display table body. `nrow` is ", rtf_nrow$page,
     ", but at least ", rtf_nrow$page + n_row - total, " lines are required for ",
     if (n_row == 1) "one row of the table and ",
     paste0(name[names(line)], " (", line, ")", collapse = ", "),

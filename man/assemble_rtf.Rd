@@ -7,11 +7,11 @@
 assemble_rtf(input, output, landscape = FALSE)
 }
 \arguments{
-\item{input}{Character vector of file path. All files must exist.}
+\item{input}{Character vector of file path.}
 
 \item{output}{Character string to the output file path, with the extension \code{.rtf}.}
 
-\item{landscape}{Deprecated. Each file keeps its own page direction.}
+\item{landscape}{Deprecated. This argument has no effect. Each file keeps its page orientation.}
 }
 \value{
 The path of the output file, invisibly.

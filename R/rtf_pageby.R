@@ -137,7 +137,7 @@ rtf_pageby <- function(tbl,
 #' @param tbl A data frame with the columns of `subline_by` and `page_by`.
 #' @param page_by The names of the `page_by` columns.
 #'
-#' @return The index of the rows. A group without rows gives an error.
+#' @return The index of the rows. Raises an error if any group has no data rows.
 #'
 #' @noRd
 pageby_data_row <- function(tbl, page_by) {
@@ -149,7 +149,7 @@ pageby_data_row <- function(tbl, page_by) {
   }
 
   if (any(tapply(!is_label, id, sum) < 1)) {
-    stop("first_row can not be used if a group only have one record", call. = FALSE)
+    stop("`pageby_row = \"first_row\"` cannot be used when a group has only one record", call. = FALSE)
   }
 
   which(!is_label)

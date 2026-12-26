@@ -19,7 +19,7 @@ value <- list(
   border_width = 10, cell_vertical_justification = "top"
 )
 
-test_that("a wrong number of values in a table is an error that names the argument", {
+test_that("a wrong number of values in a table raises an error naming the argument", {
   for (arg in names(value)) {
     x <- value[[arg]]
     call <- function(x) do.call(rtf_body, c(list(df), setNames(list(x), arg)))
@@ -39,7 +39,7 @@ test_that("a wrong number of values in a table is an error that names the argume
 })
 
 test_that("one value, a vector for the columns, and a matrix give the same output", {
-  skip_on_cran() # Many combinations, which need several seconds
+  skip_on_cran() # Many combinations that need several seconds
 
   for (arg in names(value)) {
     x <- value[[arg]]
@@ -103,7 +103,7 @@ test_that("a table with one column can have one value for each row", {
   expect_error(rtf_body(x, text_justification = c("l", "c")), "must have length 1, or one value for each cell \\(3 x 1\\); got length 2")
 })
 
-test_that("a wrong number of values for lines of text is an error that names the argument", {
+test_that("a wrong number of values for lines of text raises an error naming the argument", {
   components <- list(
     rtf_title = c("T1", "T2", "T3"), rtf_subline = c("T1", "T2", "T3"), rtf_footnote = c("T1", "T2", "T3"),
     rtf_source = c("T1", "T2", "T3"), rtf_page_header = c("T1", "T2", "T3"), rtf_page_footer = c("T1", "T2", "T3")

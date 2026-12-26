@@ -1,14 +1,8 @@
-# Check the code style of a pull request. The job shows the files that are different and
-# does not change them. To fix them, run `styler::style_pkg()` and commit the result.
+# Workflow derived from https://github.com/r-lib/actions/tree/v2/examples
+# Need help debugging build failures? Start at https://github.com/r-lib/actions#where-to-find-help
 on:
-  pull_request:
-    paths:
-      - "**.[rR]"
-      - "**.[qrR]md"
-      - "**.[rR]markdown"
-      - "**.[rR]nw"
-      - "**.[rR]profile"
-      - ".github/workflows/style.yaml"
+  push:
+    paths: ["**.[rR]", "**.[qrR]md", "**.[rR]markdown", "**.[rR]nw", "**.[rR]profile"]
 
 name: style.yaml
 
@@ -17,25 +11,65 @@ permissions: read-all
 jobs:
   style:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: r-lib/actions/setup-r@v2
+      - name: Checkout repo
+        uses: actions/checkout@v6
         with:
-          use-public-rspm: true
+          fetch-depth: 0
 
-      - uses: r-lib/actions/setup-r-dependencies@v2
+      - name: Setup R
+        uses: r-lib/actions/setup-r@v2
         with:
-          packages: any::styler, any::roxygen2
 
-      - name: Check the style
-        run: |
-          result <- styler::style_pkg(dry = "on")
-          files <- result$file[!result$changed %in% FALSE]
-          if (length(files) > 0) {
-            cat(paste0("::error file=", files, "::Run styler::style_pkg()"), sep = "\n")
-            quit(status = 1)
-          }
+      - name: Install styler and roxygen2
+        uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: styler, roxygen2
+
+      - name: Enable styler cache
+        run: styler::cache_activate()
         shell: Rscript {0}
+
+      - name: Determine cache location
+        id: styler-location
+        run: |
+          cat(
+            "location=",
+            styler::cache_info(format = "tabular")$location,
+            "\n",
+            file = Sys.getenv("GITHUB_OUTPUT"),
+            append = TRUE,
+            sep = ""
+          )
+        shell: Rscript {0}
+
+      - name: Cache styler
+        uses: actions/cache@v5
+        with:
+          path: ${{ steps.styler-location.outputs.location }}
+          key: ${{ runner.os }}-styler-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-styler-
+            ${{ runner.os }}-
+
+      - name: Style
+        run: styler::style_pkg()
+        shell: Rscript {0}
+
+      - name: Commit and push changes
+        run: |
+          if FILES_TO_COMMIT=($(git diff-index --name-only ${{ github.sha }} \
+              | egrep --ignore-case '\.(R|[qR]md|Rmarkdown|Rnw|Rprofile)$'))
+          then
+            git config --local user.name "$GITHUB_ACTOR"
+            git config --local user.email "$GITHUB_ACTOR@users.noreply.github.com"
+            git commit ${FILES_TO_COMMIT[*]} -m "Style code (GHA)"
+            git pull --ff-only
+            git push origin
+          else
+            echo "No changes to commit."
+          fi

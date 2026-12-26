@@ -1,4 +1,4 @@
-#    Copyright (c) 2022 Merck & Co., Inc., Rahway, NJ, USA and its affiliates. All rights reserved.
+#    Copyright (c) 2026 Merck & Co., Inc., Rahway, NJ, USA and its affiliates. All rights reserved.
 #
 #    This file is part of the r2rtf program.
 #
@@ -106,8 +106,8 @@ markup_part <- paste0("(?s)", paste(c(
   "\\\\(?:'[0-9A-Fa-f]{2}|[\\\\~^_-])?"
 ), collapse = "|"))
 
-# Line ends between two words, which would be joined, because programs ignore line ends in RTF
-# code. There is no word before them at the start of a group, and none after them at its end. The code
+# Line ends between two words. RTF viewers ignore raw newlines and would otherwise join adjacent
+# words. There is no word before them at the start of a group, and none after them at its end. The code
 # of a picture and the end of a cell or row are left out, because their line ends are not text
 line_end <- paste0(
   "(?:\\{\\\\pict(?![a-z])[^{}]*+|(?<!\\\\)\\\\(?:cell|row)(?![a-z]) ?\\}++[\\r\\n]++)(*SKIP)(*FAIL)",
@@ -137,7 +137,7 @@ carriage_return <- local({
     "\\\\[\\\\{}]",
     # The data of a picture, and the code of a field, which are not text
     "|\\{\\\\(?:\\*|(?:pict|fldinst)(?![a-z]))[^{}]*+(?:\\{[^{}]*+\\}[^{}]*+)*+(?:\\}\\r+)?",
-    # A control word, also at the end of a group, or white space
+    # A control word, even at the end of a group, or white space
     "|(?:", word, "\\}*|[ \\t\\n])\\r+",
     ")(*SKIP)(*FAIL)",
     "|(?<=[^ \\t\\r\\n])(?<!(?<!\\\\)\\{)\\r+(?=[^ \\t\\r\\n}])",
@@ -179,10 +179,9 @@ replace_carriage_return <- function(text) {
 #' not possible, for example in a UTF-8 or C locale, or gives control characters.
 #'
 #' This is called for the text of each component, because functions such as `gsub()` and
-#' `strsplit()` stop if the text is not valid in the locale of the session.
+#' `strsplit()` stop if the text is invalid in the locale of the session.
 #'
-#' @param text A vector, a factor, or a data frame, which can have text in its columns and
-#'   in their names.
+#' @param text A vector, factor, or data frame (converting both column values and column names).
 #'
 #' @return `text` with values that are ASCII, or UTF-8 with this declared encoding.
 #'
@@ -243,7 +242,7 @@ as_utf8 <- function(text) {
 #'   control word, or that follow markup, such as `x_{max}`.
 #'
 #' Other backslashes and braces are escaped, so `C:\data` and `{1, 2}` are
-#' displayed as they are. The result only has ASCII characters, and its braces are
+#' displayed literally. The result only has ASCII characters, and its braces are
 #' balanced.
 #'
 #' @param text A character vector or matrix.
@@ -504,7 +503,7 @@ is_text_after_word <- function(name, after) {
   }
   # Some programs switch these formats off with the number 0
   is_off <- name %in% c("super", "sub") && grepl("^0(?!\\.?[0-9])", after, perl = TRUE)
-  # A hyphen is the start of a number for programs, also if there are no digits
+  # A hyphen is the start of a number for programs, even if there are no digits
   startsWith(after, "-") ||
     (grepl("^[0-9]", after) && !name %in% rtf_control_words_with_switch && !is_off)
 }
@@ -626,7 +625,7 @@ unicode_to_rtf <- function(x) {
   paste0("\\uc1\\u", format(x, scientific = FALSE, trim = TRUE), "*", collapse = "")
 }
 
-#' Escape Characters that are not ASCII
+#' Escape Non-ASCII Characters
 #'
 #' @param text A character vector in UTF-8.
 #'
@@ -665,7 +664,7 @@ insert_page_numbers <- function(pages) {
   skip <- "\\\\\\\\(*SKIP)(*FAIL)|"
   name <- "\\\\(?:pgnhardcoding|totalpage)(?![A-Za-z])"
 
-  # A number directly after a control word is a part of it, also with a hyphen before it, so there
+  # A number directly after a control word is a part of it, even with a hyphen before it, so there
   # is a space between them
   word <- paste0("(?!", name, ")(\\\\[a-z]+(?:-?[0-9]+)?)(?=-?", name, ")")
   pages[index] <- gsub(paste0(skip, word), "\\1 ", pages[index], perl = TRUE)

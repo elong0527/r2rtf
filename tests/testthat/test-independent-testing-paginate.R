@@ -1,12 +1,12 @@
 long <- "The quick brown fox jumps over the lazy dog and keeps running through the forest until night"
 
-# Lines of the table body in each page
+# Lines of the table body per page
 body_line <- function(tbl, ...) {
   info <- rtf_encode(tbl, verbose = TRUE, ...)$info
   as.vector(tapply(info$nrow, info$page, sum))
 }
 
-test_that("pages with rows of more than one line are not higher than nrow", {
+test_that("pages with rows of more than one line do not exceed nrow", {
   tbl <- rtf_colheader(data.frame(id = 1:60, x = long), "ID | X")
   expect_equal(body_line(rtf_body(tbl)), c(38, 38, 38, 6))
 
@@ -58,8 +58,8 @@ test_that("the paragraph of subline_by is a line of the page", {
   expect_equal(body_line(rtf_body(tbl, subline_by = c("s", "t"))), c(37, 23))
 })
 
-test_that("pages are not higher than nrow", {
-  skip_on_cran() # Many combinations, which need several seconds
+test_that("pages do not exceed nrow", {
+  skip_on_cran() # Many combinations that need several seconds
 
   text <- c("a", "a", "line 1\nline 2", long)
   set.seed(1)

@@ -27,44 +27,36 @@ rtf_page_header(
 \arguments{
 \item{tbl}{A data frame.}
 
-\item{text}{A character vector. Each value is a separate paragraph. A missing value is an error.
-There is no page header if the vector has no values.
-A page header of an earlier call is not removed.}
+\item{text}{Character vector of header paragraphs. Missing (\code{NA}) values raise an error. An empty
+vector (\code{character(0)}) adds no header and leaves any existing header unchanged.}
 
-\item{text_font}{Text font type. Default is 1 for Times New Roman. To vary text font type
-by column or by line of text, use numeric vector with length of vector equal to number of
-columns or lines e.g. c(1,2,3).All possible input can be found
-in \code{r2rtf:::font_type()$type}.
-The width of text, which is used for page breaks, is measured with Times New
-Roman for Calibri, Symbol, and SimSun, and with Arial for Helvetica, Georgia,
-and Cambria.}
+\item{text_font}{Text font type. Default is 1 for Times New Roman. To vary it by column or by line of
+text, use a numeric vector with one value per column or line, for example \code{c(1, 2, 3)}. Valid
+values are listed in \code{r2rtf:::font_type()$type}. For page-break calculations, r2rtf approximates
+text width using Times New Roman metrics for Calibri, Symbol, and SimSun, and Arial metrics for
+Helvetica, Georgia, and Cambria.}
 
-\item{text_format}{Text format type. Default is NULL for normal. Combination of format type
-are permitted as input for e.g. "ub" for bold and underlined text. To vary
-text format by column or by line of text, use character vector with length of vector equal to
-number of columns or lines e.g. c("i","u","ib"). All possible input
-can be found in \code{r2rtf:::font_format()$type}. A letter that is repeated has no effect.}
+\item{text_format}{Text format type. Defaults to \code{NULL} for normal text. Combine letters to combine
+formats, for example \code{"ub"} for bold and underlined text. To vary it by column or by line of
+text, use a character vector with one value per column or line, for example \code{c("i", "u", "ib")}.
+Valid letters are listed in \code{r2rtf:::font_format()$type}. Repeating a letter has no effect.}
 
-\item{text_font_size}{Text font size.  To vary text font size by column or by line of text, use
-numeric vector with length of vector equal to number of columns or lines
-e.g. c(9,20,40).}
+\item{text_font_size}{Text font size. To vary it by column or by line of text, use a numeric vector
+with one value per column or line, for example \code{c(9, 20, 40)}.}
 
-\item{text_color}{Text color type. Default is NULL for black. To vary text color by column or by line of text,
-use character vector with length of vector equal to number of columns or lines
-e.g. c("white","red","blue"). All possible input can be found
-in \code{grDevices::colors()}, or \code{""} for no color.}
+\item{text_color}{Text color. Defaults to \code{NULL} for black. To vary it by column or by line of text,
+use a character vector with one value per column or line, for example \code{c("white", "red", "blue")}.
+Valid values are listed in \code{grDevices::colors()}. Use \code{""} for no color.}
 
-\item{text_background_color}{Text background color type. Default is NULL for white. To vary
-text color by column or by line of text, use character vector with length of vector
-equal to number of columns or lines e.g. c("white","red","blue").
-All possible input can be found in \code{grDevices::colors()}, or \code{""} for no color.}
+\item{text_background_color}{Text background color. Defaults to \code{NULL} for white. To vary it by column
+or by line of text, use a character vector with one value per column or line, for example
+\code{c("white", "red", "blue")}. Valid values are listed in \code{grDevices::colors()}. Use \code{""} for no
+color.}
 
-\item{text_justification}{Justification type for text. The default value is in the usage above.
-To vary text justification by column or by line of text, use character vector with
-length of vector equal to number of columns or lines e.g. c("c","l","r").
-All possible input can be found in \code{r2rtf:::justification()$type}.
-The type "d" is the same as "j" (justified). It does not align numbers
-at the decimal point.}
+\item{text_justification}{Justification type for text. To vary it by column or by line of text, use a
+character vector with one value per column or line, for example \code{c("c", "l", "r")}. Valid values
+are listed in \code{r2rtf:::justification()$type}. \code{"d"} behaves the same as \code{"j"} (justified) and
+does not align numbers on the decimal point.}
 
 \item{text_indent_first}{A value of text indent in first line. The unit is twip.}
 
@@ -72,31 +64,20 @@ at the decimal point.}
 
 \item{text_indent_right}{A value of text right indent. The unit is twip.}
 
-\item{text_space}{Line space. All possible input are 1 (single, the default), 1.5, and 2 (double).}
+\item{text_space}{Line spacing. Valid values are 1 (single, the default), 1.5, and 2 (double).}
 
 \item{text_space_before}{Line space before a paragraph in twips.}
 
 \item{text_space_after}{Line space after a paragraph in twips.}
 
-\item{text_convert}{A logical value to convert LaTeX commands, such as \code{"\\\\alpha"} and
-\code{"\\\\bar{x}"}, and the shortcuts \code{^}, \verb{_}, \code{>=}, and \code{<=}. If it is \code{FALSE},
-a line break is displayed as a space. Only complete names of commands are
-converted, so write \code{"{\\\\dagger}a"} for a symbol before a letter. Units can
-follow the micro sign, as in \code{"\\\\mug/mL"}. RTF control words for characters,
-paragraphs, and table rows, such as \code{"\\\\line"}, are always used. Other backslashes
-and braces are displayed as they are, for example in the path \code{"C:\\\\data"}. Write
-\code{"\\\\\\\\"} in a string for a backslash before the name of a command or control
-word, as in \code{"C:\\\\\\\\in"}, or before a tilde or hyphen, because \code{"\\\\~"} and \code{"\\\\-"}
-are the RTF code of a space without line break and of an optional hyphen.
-If \code{text_convert} is \code{TRUE}, write \code{"\\\\_"} or \code{"\\\\^"} (for example, \code{"SITE\\\\_0011"})
-for a literal underscore or caret. If it is \code{FALSE}, write them without a
-backslash, because \code{"\\\\_"} is the RTF code of a hyphen without line break then.
-The path \verb{C:\\_macros} is \code{"C:\\\\\\\\_macros"} in this case.}
+\item{text_convert}{Logical indicating whether to convert LaTeX commands (such as \code{"\\\\alpha"}) and the
+shortcuts \code{^}, \verb{_}, \code{>=}, and \code{<=}. See the "Text conversion" section of \code{\link[=rtf_body]{rtf_body()}} for details
+and escaping rules.}
 
 \item{text_indent_reference}{The reference start point of text indent. Accept \code{table} or \code{page_margin}}
 
-\item{text_hyphenation}{A logical value to control whether display text linked with hyphenation. Default is NULL
-for the setting of the program that displays the document.}
+\item{text_hyphenation}{Logical indicating whether to enable hyphenation. Defaults to \code{NULL} to use the
+RTF viewer's default.}
 }
 \value{
 the same data frame \code{tbl} with additional attributes for page header
@@ -105,17 +86,15 @@ the same data frame \code{tbl} with additional attributes for page header
 Add RTF Page Header Information
 }
 \details{
-All arguments for text have one value, or one value for each paragraph. Any other number of
-values is an error.
+Arguments for text take a single value or one value per paragraph. Passing any other length raises an
+error.
 
-The page header and page footer are written once for a document, and displayed on each page.
-\verb{\\\\pagenumber_hardcoding} is a field with the number of the page, and \verb{\\\\totalpage} is the number of
-pages. In a document from \code{assemble_rtf()}, they are the page and the pages of the file, so the
-numbers start again. \verb{\\\\pagenumber} in the title of this file, and in the files after it, continues
-with these numbers. LibreOffice also counts a blank page between two pages with odd numbers, so
-\verb{\\\\pagefield} can be higher than the number of pages. Use only one kind of numbers in the files:
-\verb{\\\\pagenumber} and \verb{\\\\pagefield}, or \verb{\\\\pagenumber_hardcoding} and \verb{\\\\totalpage}.
+A document, including a list of tables in \code{rtf_encode()}, has one page header and one page footer. To
+combine tables with different ones, use \code{assemble_rtf()}.
 
-A list of tables in \code{rtf_encode()} has one page header and one page footer. Use \code{assemble_rtf()} if
-the tables need different ones.
+Use one page-numbering style per document: \verb{\\\\pagenumber} and \verb{\\\\pagefield} for pages of the document,
+or \verb{\\\\pagenumber_hardcoding} and \verb{\\\\totalpage} for pages of each file combined by \code{assemble_rtf()}.
+With \verb{\\\\pagenumber_hardcoding}, numbering restarts at 1 for each file, and any later \verb{\\\\pagenumber}
+continues from there. LibreOffice also counts the blank page between two odd-numbered pages, so
+\verb{\\\\pagefield} can exceed the actual page count.
 }

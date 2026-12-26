@@ -97,7 +97,7 @@ test_that("rtf_rich_text reports wrong tags and braces", {
 
   # A style has a name for each value, so values are not used by position
   for (style in list(10, "b", list("b"), list(format = "b", 3), list(format = "b", format = "i"))) {
-    expect_error(rtf_rich_text("a", list(.a = style)), "`theme$.a` must be a list with a different name", fixed = TRUE)
+    expect_error(rtf_rich_text("a", list(.a = style)), "`theme$.a` must be a list with unique, non-empty names", fixed = TRUE)
   }
   expect_error(rtf_rich_text("a", list(.emph = list(), .a = list(size = 1))), "`theme$.a` has attributes", fixed = TRUE)
   expect_equal(rtf_rich_text("{.a x} {.b y}", list(.a = c(format = "b"), .b = NULL)), "{\\b x} {\\uc1 y}")

@@ -256,7 +256,7 @@ list_table <- function(i, n, nrow = 10, ...) {
 }
 
 test_that("all rows of a list of tables are displayed once", {
-  skip_on_cran() # Many combinations, which need several seconds
+  skip_on_cran() # Many combinations that need several seconds
 
   set.seed(1)
   for (k in 1:60) {
@@ -307,7 +307,7 @@ test_that("the titles of a list of tables are displayed", {
   # A table without title has the title of the table before it
   expect_equal(title(one, list_table(2, 12)), list("Title 1", "Title 1"))
 
-  # The title above the third table is that of the second table, if it has one
+  # The title above the third table matches the second table, if it has one
   two <- rtf_title(list_table(2, 1), "Title 2")
   three <- rtf_title(list_table(3, 9), "Title 2")
   expect_equal(title(one, two, three), list(c("Title 1", "Title 2"), "Title 2"))
@@ -321,7 +321,7 @@ test_that("the titles of a list of tables are displayed", {
   expect_equal(title(one, rtf_title(list_table(2, 9), "Title 1")), list("Title 1", "Title 1"))
 })
 
-test_that("page numbers of a list of tables are those of the document", {
+test_that("page numbers of a list of tables match the document", {
   tbl <- list(
     rtf_title(list_table(1, 10), "Page \\pagenumber_hardcoding of \\totalpage"),
     rtf_title(list_table(2, 10), "Page \\pagenumber_hardcoding of \\totalpage")
@@ -332,7 +332,7 @@ test_that("page numbers of a list of tables are those of the document", {
 })
 
 test_that("titles and sublines of a list of tables are lines of each page", {
-  skip_on_cran() # Many combinations, which need several seconds
+  skip_on_cran() # Many combinations that need several seconds
 
   table <- function(i, n, title = NULL, subline = NULL) {
     tbl <- list_table(i, n)
@@ -340,7 +340,7 @@ test_that("titles and sublines of a list of tables are lines of each page", {
     if (!is.null(subline)) tbl <- rtf_subline(tbl, subline)
     tbl
   }
-  # Table rows, titles, and sublines in each page
+  # Table rows, titles, and sublines on each page
   page_line <- function(...) {
     page <- list_pages(list(...))
     list_line(page) + lengths(regmatches(page, gregexpr("Title|Subline", page)))
@@ -363,7 +363,7 @@ test_that("titles and sublines of a list of tables are lines of each page", {
   }
 })
 
-test_that("the same title of a list of tables is displayed once in a page", {
+test_that("the same title of a list of tables is displayed once on a page", {
   title <- function(...) {
     page <- list_pages(list(...))
     lengths(regmatches(page, gregexpr("Title", page)))
@@ -377,7 +377,7 @@ test_that("the same title of a list of tables is displayed once in a page", {
   expect_equal(title(one, rtf_page(rtf_body(rtf_title(tbl, "Title", text_font_size = 12L)), col_width = 6)), 1)
   expect_equal(title(one, rtf_body(rtf_title(tbl, "Title", text_font_size = 10))), 2)
 
-  # The same title can have more lines in a table with other margins
+  # The same title can have more lines in a table with different margins
   text <- paste(rep("Title", 25), collapse = " ")
   create <- function(margin) {
     rtf_body(rtf_title(rtf_page(data.frame(id = 1), margin = c(margin, margin, 1, 1, 1, 1), col_width = 6), text), as_colheader = FALSE)
@@ -393,7 +393,7 @@ test_that("a list with one table is the same as the table", {
   expect_equal(rtf_encode(list(tbl), page_title = "first"), rtf_encode(tbl, page_title = "first"))
 })
 
-test_that("a list can have tables without rows", {
+test_that("a list can have zero-row tables", {
   empty <- function(i, ...) {
     tbl <- list_table(i, 1, ...)
     names <- names(tbl)
@@ -403,11 +403,11 @@ test_that("a list can have tables without rows", {
   line <- function(...) list_line(list_pages(list(...)))
 
   expect_equal(line(list_table(1, 3), empty(2), list_table(3, 2)), 4 + 1 + 3)
-  # The column header does not fit in the first page
+  # The column header does not fit on the first page
   expect_equal(line(list_table(1, 8), empty(2)), 10)
   expect_equal(line(list_table(1, 9), empty(2)), c(10, 1))
 
-  # A table without rows and column header is not displayed, but its title and footnote
+  # A zero-row table without a column header is not displayed, but its title and footnote
   first <- rtf_footnote(rtf_title(empty(1, as_colheader = FALSE), "Title 1"), "Footnote")
   last <- empty(3, as_colheader = FALSE)
   expect_equal(
@@ -422,7 +422,7 @@ test_that("a list can have tables without rows", {
   expect_equal(expect_silent(line(x, rtf_body(rtf_page(data, nrow = 10)))), c(10, 10, 4))
   expect_equal(line(rtf_body(rtf_page(data[1:2, ], nrow = 10)), x, rtf_body(rtf_page(data, nrow = 10)))[1], 3)
 
-  # The next table keeps the components that the table without rows does not have
+  # The next table keeps the components that the zero-row table does not have
   one <- data.frame(id = 1:2) |>
     rtf_page(col_width = 4, border_last = "single", use_i18n = TRUE) |>
     rtf_page_header("Header") |>

@@ -34,17 +34,14 @@
 #' \if{html}{The contents of this section are shown in PDF user manual only.}
 #'
 #' @name rtf_encode
-#' @param tbl A data frame for table, a list of data frames for tables below each other, or a list of
-#'   binary string for figure. In a list of data frames, a table without title and subline has those of the table
-#'   before it. The title and subline are displayed in each page, and above each table with a different title or
-#'   subline. `NULL` as a table gives an empty document, with a warning.
+#' @param tbl A data frame for a table, a list of data frames for stacked tables, or a list of binary
+#'   strings for figures. In a list of data frames, a table without a title and subline inherits them
+#'   from the preceding table. The title and subline appear on each page, and above each table with a
+#'   different title or subline. Passing `NULL` emits a warning and returns an empty RTF document.
 #' @param doc_type The doc_type of input, default is table.
-#' @param page_title A character of title displaying location.
-#'                   Possible values are "first", "last" and "all".
-#' @param page_footnote A character of footnote displaying location.
-#'                   Possible values are "first", "last" and "all".
-#' @param page_source A character of data source displaying location.
-#'                   Possible values are "first", "last" and "all".
+#' @param page_title Pages that display the title: `"all"` (default), `"first"`, or `"last"`.
+#' @param page_footnote Pages that display the footnote: `"last"` (default), `"first"`, or `"all"`.
+#' @param page_source Pages that display the data source: `"last"` (default), `"first"`, or `"all"`.
 #' @param verbose a boolean value to return more details of RTF encoding.
 #'
 #' @return A list of character strings with RTF code: `start`, `body`, and `end`. For a table with
@@ -117,10 +114,9 @@ rtf_encode <- function(tbl,
   check_value(verbose)
 
   if (doc_type == "table") {
-    # Before r2rtf 1.4.0, this wrote an empty file. The tests of metalite.ae need the file. Without a
-    # font table, assemble_rtf() does not accept it
+    # Preserve empty-document fallback for NULL input for backward compatibility
     if (is.null(tbl)) {
-      warning("`tbl` is NULL, so the RTF document is empty. Is the name of the table correct?", call. = FALSE)
+      warning("`tbl` is `NULL`; returning an empty RTF document", call. = FALSE)
       return(list(start = as_rtf_init(), body = "", end = as_rtf_end()))
     }
 
@@ -183,7 +179,7 @@ rtf_encode <- function(tbl,
 
 #' Check that a table has the attributes of rtf_body()
 #'
-#' The attributes have a value for each cell. A table that has lost all rows is displayed without rows.
+#' The attributes have a value for each cell. A zero-row data frame renders without body rows.
 #'
 #' @param tbl A data frame.
 #' @param name The name of the table that is displayed in the error message.
@@ -208,7 +204,8 @@ check_table_body <- function(tbl, name) {
   # The column header, the widths, and the formats have the order of rtf_body()
   name_body <- attr(tbl, "rtf_body_value")$name
   if (!is.null(name_body) && !identical(names(tbl), name_body) && identical(sort(names(tbl)), sort(name_body))) {
-    stop("The columns of `", name, "` have another order than in `rtf_body()`. Change the order before `rtf_body()`",
+    stop("The columns of `", name, "` were reordered after calling `rtf_body()`. ",
+      "Reorder columns before calling `rtf_body()`",
       call. = FALSE
     )
   }
