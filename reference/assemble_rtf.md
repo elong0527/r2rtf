@@ -15,7 +15,7 @@ assemble_rtf(input, output, landscape = FALSE)
 
 - input:
 
-  Character vector of file path. All files must exist.
+  Character vector of file path.
 
 - output:
 
@@ -23,7 +23,8 @@ assemble_rtf(input, output, landscape = FALSE)
 
 - landscape:
 
-  Deprecated. Each file keeps its own page direction.
+  Deprecated. This argument has no effect. Each file keeps its page
+  orientation.
 
 ## Value
 

@@ -21,9 +21,9 @@ r2rtf:::border_type()$name
     ## [16] "frame"
 
 The border type can be used to define the top, left, right and bottom
-border types. LibreOffice, which created the PDF below, does not display
-the types `"thick"`, `"triple"`, `"wavy"`, `"double-wavy"`, `"striped"`,
-and `"frame"`.
+border types. LibreOffice (used to generate the following PDF) does not
+render the `"thick"`, `"triple"`, `"wavy"`, `"double-wavy"`,
+`"striped"`, or `"frame"` border types.
 
 This example define different top border line.
 
@@ -43,10 +43,10 @@ db %>%
 The top, left, and bottom borders are defined for each cell. The right
 border is only defined for the last column. This example uses a dashed
 line for the top border and a double line for the left border of each
-cell, and a single line for the right border of the last column. The
-first and last line of the table are double lines, which is the default
-of `border_first` and `border_last` in
-[`rtf_page()`](https://merck.github.io/r2rtf/reference/rtf_page.md).
+cell, and a single line for the right border of the last column. The top
+and bottom borders of the table are double lines by default (set by
+`border_first` and `border_last` in
+[`rtf_page()`](https://merck.github.io/r2rtf/reference/rtf_page.md)).
 
 ``` r
 
@@ -118,11 +118,9 @@ rtf_db %>% attr("border_top")
     ## [5,] ""   ""   ""   ""   ""  
     ## [6,] ""   ""   ""   ""   ""
 
-User can use single value, vector, and matrix to control the border
-type. Specifically, a vector with one value for each column is
-transferred to a matrix by row. Therefore, it is useful to set columns
-type by using vector. Any other number of values is an error, unless the
-vector has one value for each cell.
+Supply a single value, one value per column, or one value per cell; any
+other length raises an error. A vector with one value per column is
+converted to a matrix by row, so it sets the border type of each column.
 
 ``` r
 
@@ -151,9 +149,9 @@ rtf_db %>%
 
 ## Cell Justification
 
-The text of a table cell can be left, center, or right justified, or
-justified on both sides (`"j"`). The type `"d"` is the same as `"j"`. It
-does not align numbers at the decimal point.
+Table cells support left (`"l"`), center (`"c"`), right (`"r"`), and
+full (`"j"`) justification. `"d"` behaves the same as `"j"` and does not
+align numbers on the decimal point.
 
 The numeric display example keeps calculations unrounded until display.
 `r2rtf:::format_fixed_ties_away()` then applies ties-away-from-zero
@@ -195,12 +193,11 @@ db[, rep(1, 4)] %>%
 
 Column width is determined by width ratio between the row using
 `col_rel_width`. The default is to have the same width for each column.
-The actual width is calculated with the total width of the table, which
-is the `col_width` argument in
-[`rtf_page()`](https://merck.github.io/r2rtf/reference/rtf_page.md). The
-default value of `col_width` is the page width minus 2.25 inches for
-portrait and 2.5 inches for landscape pages, which is 6.25 and 8.5
-inches for the default page size.
+Actual column widths scale to the table’s total width (`col_width` in
+[`rtf_page()`](https://merck.github.io/r2rtf/reference/rtf_page.md)). By
+default, `col_width` is the page width minus 2.25 inches in portrait
+orientation (6.25 inches on Letter paper) or minus 2.5 inches in
+landscape orientation (8.5 inches on Letter paper).
 
 This example shows the default setting
 

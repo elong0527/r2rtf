@@ -5,19 +5,19 @@
 `r2rtf` provides multiple ways to convert RTF format to other formats
 including PDF, DOCX, and HTML:
 
-1.  **User-facing functions**:
-    [`write_pdf()`](https://merck.github.io/r2rtf/reference/write_pdf.md),
-    [`write_docx()`](https://merck.github.io/r2rtf/reference/write_docx.md),
-    and
-    [`write_html()`](https://merck.github.io/r2rtf/reference/write_html.md) -
-    Exported functions for converting RTF encoding to PDF, DOCX, or HTML
-2.  **Internal function**: `r2rtf:::rtf_convert_format()` - Lower-level
-    function for batch conversion of RTF files
+- User-facing functions:
+  [`write_pdf()`](https://merck.github.io/r2rtf/reference/write_pdf.md),
+  [`write_docx()`](https://merck.github.io/r2rtf/reference/write_docx.md),
+  and
+  [`write_html()`](https://merck.github.io/r2rtf/reference/write_html.md)
+  convert RTF encoding to PDF, DOCX, or HTML.
+- Internal function: `r2rtf:::rtf_convert_format()` converts existing
+  RTF files in batches.
 
-All conversion features require LibreOffice \>= 7.1 and currently
-support Unix/Linux/macOS systems only.
+All conversion features require LibreOffice 7.1 or later, and support
+Unix, Linux, and macOS only.
 
-## Using write_pdf(), write_docx(), and write_html()
+## Export to PDF, DOCX, and HTML
 
 The
 [`write_pdf()`](https://merck.github.io/r2rtf/reference/write_pdf.md),
@@ -66,21 +66,19 @@ rtf <- head(cars) |>
 write_html(rtf, "output/table.html")
 ```
 
-Figures are inside the HTML file, so it can be moved or sent without
-other files.
+Figures are embedded directly in the HTML file so it is self-contained.
 
-## Using rtf_convert_format() (Advanced)
+## Convert existing RTF files
 
 The internal `r2rtf:::rtf_convert_format()` function provides more
 control for batch processing of existing RTF files.
 
-By default, `r2rtf:::rtf_convert_format` converts RTF files to PDF
-format. The PDF file will be saved in the working directory with the
-same file name by default. Use the `output_dir` argument for another
-folder.
+By default, `rtf_convert_format()` saves the PDF in the working
+directory with the same base filename; pass `output_dir` to choose a
+different directory.
 
-In the example below, `ae_example.pdf` will be created in the working
-directory, and not in the `rtf` folder.
+The following example creates `ae_example.pdf` in the working directory,
+not in the `rtf` directory.
 
 ``` r
 
@@ -104,11 +102,11 @@ r2rtf:::rtf_convert_format(input = "rtf/ae_example.rtf", format = "html")
 
 ### Limitations
 
-There is one known limitation after RTF file convert to HTML files:
+HTML files have one known limitation:
 
-- table border issue.
-  - “small dash”, “dot dash”, “dot dot”, “thick”, “triple”, “wavy”,
-    “double-wavy”, “striped”, and “frame” border types are not displayed
+- The border types `"small dash"`, `"dot dash"`, `"dot dot"`, `"thick"`,
+  `"triple"`, `"wavy"`, `"double-wavy"`, `"striped"`, and `"frame"` are
+  not displayed.
 
 [TABLE]
 

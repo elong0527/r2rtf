@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="index.html">r2rtf</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -35,11 +35,11 @@
 
 <div id="known-differences-between-r2rtf-and-rtflite" class="section level1">
 
-<p><a href="https://github.com/pharmaverse/rtflite" class="external-link">rtflite</a> is the Python version of r2rtf. Both packages should write the same RTF for the same table. This file lists the differences that are intended. Any other difference is a bug in one of the packages.</p>
-<p>The list compares r2rtf 1.4.0 with rtflite 2.7.0.</p>
+<p><a href="https://github.com/pharmaverse/rtflite" class="external-link">rtflite</a> is the Python version of r2rtf. Both packages aim to produce identical RTF for the same table. This file lists the intended differences between r2rtf 2.0.0 and rtflite 2.7.0. Any other difference is a bug in one of the packages.</p>
 <p>rtflite describes the differences for its users in the article <a href="https://github.com/pharmaverse/rtflite/blob/main/docs/articles/r2rtf.md" class="external-link">Coming from r2rtf</a>. Its tests compare the RTF of both packages, and read the differences in the output from <a href="https://github.com/pharmaverse/rtflite/blob/main/tests/known_differences.py" class="external-link"><code>known_differences.py</code></a>.</p>
 <div class="section level2">
 <h2 id="functions-and-arguments">Functions and arguments<a class="anchor" aria-label="anchor" href="#functions-and-arguments"></a></h2>
+<p>The following table lists functions and arguments that have different names or are available in only one package.</p>
 <table class="table"><colgroup><col width="25%"><col width="25%"><col width="25%"><col width="25%"></colgroup><thead><tr><th>Topic</th>
 <th>r2rtf</th>
 <th>rtflite</th>
@@ -62,143 +62,152 @@
 <td>
 <code>rtf</code> of <code><a href="reference/write_rtf.html">write_rtf()</a></code>, <code><a href="reference/write_docx.html">write_docx()</a></code>, <code><a href="reference/write_html.html">write_html()</a></code>, and <code><a href="reference/write_pdf.html">write_pdf()</a></code>
 </td>
-<td>not needed</td>
+<td>Not needed</td>
 <td>These functions are methods of the document</td>
-</tr><tr><td><code><a href="reference/utf8Tortf.html">utf8Tortf()</a></code></td>
-<td>available</td>
-<td>not available</td>
-<td>All text is converted. The function is kept for programs that use it</td>
+</tr><tr><td>
+<code><a href="reference/utf8_to_rtf.html">utf8_to_rtf()</a></code> and its deprecated alias <code><a href="reference/utf8_to_rtf.html">utf8Tortf()</a></code>
+</td>
+<td>Available</td>
+<td>Not available</td>
+<td>rtflite converts all text automatically. r2rtf keeps the function for packages that use it</td>
 </tr><tr><td><code>get_string_width()</code></td>
-<td>not available</td>
-<td>available</td>
-<td></td>
+<td>Not available</td>
+<td>Available</td>
+<td>r2rtf measures text width with an internal helper only</td>
 </tr><tr><td>Location of titles, footnotes, and sources</td>
 <td>
 <code>page_title</code>, <code>page_footnote</code>, and <code>page_source</code> of <code><a href="reference/rtf_encode.html">rtf_encode()</a></code>
 </td>
-<td>the same names in <code>RTFPage</code>
+<td>The same names in <code>RTFPage</code>
 </td>
 <td>A document is an object in rtflite</td>
 </tr><tr><td>
 <code>doc_type</code> and <code>verbose</code> of <code><a href="reference/rtf_encode.html">rtf_encode()</a></code>, <code>fig_format</code> of <code><a href="reference/rtf_figure.html">rtf_figure()</a></code>, <code>use_i18n</code> of <code><a href="reference/rtf_page.html">rtf_page()</a></code>
 </td>
-<td>available</td>
-<td>not needed</td>
-<td>rtflite knows the type of the document and the files, and writes the font SimSun if it is used</td>
+<td>Available</td>
+<td>Not needed</td>
+<td>r2rtf keeps these arguments for backward compatibility. rtflite infers the document type, figure format, and fonts automatically</td>
 </tr><tr><td>
 <code>landscape</code> of <code><a href="reference/assemble_rtf.html">assemble_rtf()</a></code>, <code>last_row</code> of <code><a href="reference/rtf_body.html">rtf_body()</a></code>
 </td>
-<td>deprecated, without effect</td>
+<td>Deprecated, has no effect</td>
 <td>
-<code>last_row</code> without effect</td>
-<td>Each file keeps its page direction</td>
+<code>last_row</code> has no effect</td>
+<td>Each file keeps its page orientation</td>
 </tr><tr><td>Title in several arguments</td>
 <td>
 <code>title</code> and <code>subtitle</code>
 </td>
-<td>one list of lines</td>
+<td>One list of lines</td>
 <td>The text of each rtflite component is one list</td>
 </tr><tr><td>Path of LibreOffice</td>
-<td><code>options(r2rtf.libreoffice = )</code></td>
-<td>the argument <code>converter</code>
+<td><code>options(r2rtf.libreoffice = "/path/to/soffice")</code></td>
+<td>The argument <code>converter</code>
 </td>
-<td>Usual way in each language</td>
+<td>Each package follows the convention of its language</td>
 </tr><tr><td><code>concatenate_docx()</code></td>
-<td>not available</td>
-<td>available</td>
+<td>Not available</td>
+<td>Available</td>
 <td>It joins DOCX files without Word fields</td>
 </tr><tr><td>Search for LibreOffice</td>
-<td>names with a version, such as <code>libreoffice24.8</code>, before <code>libreoffice</code> and <code>soffice</code>. The version is not checked for the path in the option</td>
-<td>names with a version after <code>soffice</code> and <code>libreoffice</code>. The version is always checked</td>
+<td>Names with a version, such as <code>libreoffice24.8</code>, before <code>libreoffice</code> and <code>soffice</code>. The version is not checked for the path in the option</td>
+<td>Names with a version after <code>soffice</code> and <code>libreoffice</code>. The version is always checked</td>
 <td>Behavior of earlier versions</td>
 </tr><tr><td>Time limit of a conversion</td>
-<td>no limit</td>
+<td>No limit</td>
 <td>120 seconds. <code>LibreOfficeConverter(timeout=None)</code> has no limit</td>
-<td>A conversion that does not end is an error in rtflite</td>
+<td>rtflite raises an error if a conversion hangs or times out</td>
 </tr><tr><td>File of <code><a href="reference/write_rtf.html">write_rtf()</a></code>
 </td>
-<td>also a connection, or <code>""</code> for the console</td>
-<td>the path of a file</td>
-<td>Usual way in each language</td>
+<td>The path of a file, a connection, or <code>""</code> for the console</td>
+<td>The path of a file</td>
+<td>Each package follows the convention of its language</td>
 </tr><tr><td>Figures</td>
 <td>
-<code><a href="reference/rtf_figure.html">rtf_figure()</a></code> has the content of the files, which is the result of <code><a href="reference/rtf_read_figure.html">rtf_read_figure()</a></code>
+<code><a href="reference/rtf_figure.html">rtf_figure()</a></code> accepts binary content from <code><a href="reference/rtf_read_figure.html">rtf_read_figure()</a></code>
 </td>
 <td>
-<code>RTFFigure</code> has the paths of the files</td>
-<td>A document is one object in rtflite, which reads the files</td>
+<code>RTFFigure</code> stores file paths and reads files during encoding</td>
+<td>A document is an object in rtflite</td>
 </tr></tbody></table></div>
 <div class="section level2">
 <h2 id="values-of-arguments">Values of arguments<a class="anchor" aria-label="anchor" href="#values-of-arguments"></a></h2>
+<p>The following table lists arguments that accept different values in each package.</p>
 <table class="table"><colgroup><col width="25%"><col width="25%"><col width="25%"><col width="25%"></colgroup><thead><tr><th>Topic</th>
 <th>r2rtf</th>
 <th>rtflite</th>
 <th>Reason</th>
 </tr></thead><tbody><tr><td>Values for each column of a table with <code>page_by</code> or <code>subline_by</code>
 </td>
-<td>one value for each column of the data. Only <code>col_rel_width</code> can leave out the columns that are not displayed. A column header with text has one value for each of its cells</td>
-<td>also one value for each displayed column</td>
+<td>One value for each column of the data. Only <code>col_rel_width</code> can omit the columns that are not displayed. A column header with text has one value for each of its cells</td>
+<td>One value for each column of the data, or for each displayed column</td>
 <td>Vectors in r2rtf are matched to the columns of the data frame (<a href="https://github.com/pharmaverse/rtflite/issues/298" class="external-link">#298</a>)</td>
 </tr><tr><td>Text of a column header</td>
-<td>one string with <code>\|</code> between the cells. A vector is an error</td>
-<td>also a list with one value for each cell, which can contain <code>\|</code>
+<td>One string with <code>\|</code> between the cells. A vector raises an error</td>
+<td>One string, or a list with one value for each cell. Values in a list can contain <code>\|</code>
 </td>
 <td>Interface of earlier versions</td>
 </tr><tr><td>
 <code>NULL</code> in R, <code>None</code> in Python</td>
-<td>an error for sizes, indentations, <code>text_space_before</code>, <code>text_space_after</code>, <code>text_space</code> of a table, and other arguments that need a value, such as <code>text_font</code>. No RTF code for <code>text_justification</code> (except in <code><a href="reference/rtf_body.html">rtf_body()</a></code>), <code>cell_justification</code>, <code>cell_vertical_justification</code>, the type of a border, such as <code>border_left</code>, and <code>text_hyphenation</code> of a paragraph. <code>border_first</code> and <code>border_last</code> keep the border of the first and last row (<code>""</code> removes it). The default value for the others</td>
-<td>the default value</td>
+<td>Depends on the argument, as described below the table</td>
+<td>The default value</td>
 <td>
-<code>None</code> is a value that is not set in rtflite</td>
+<code>None</code> means that a value is not set in rtflite</td>
 </tr><tr><td>Several values for <code>cell_nrow</code>, <code>cell_height</code>, and <code>cell_justification</code>
 </td>
-<td>one value for each row of the body. For the lines of a footnote or source, <code>cell_height</code> and <code>cell_justification</code> only</td>
-<td>also one value for each cell, if the values of a row are the same. <code>cell_nrow</code> can have different values in a row, and the largest one is used</td>
+<td>One value for each row of the body. For the lines of a footnote or source, <code>cell_height</code> and <code>cell_justification</code> only</td>
+<td>One value for each row, or for each cell if the values of a row are the same. <code>cell_nrow</code> can have different values in a row, and the largest one is used</td>
 <td>These arguments belong to a row in r2rtf (<a href="https://github.com/pharmaverse/rtflite/issues/351" class="external-link">#351</a>)</td>
 </tr><tr><td>
 <code>text_space</code> of a table</td>
-<td>one value</td>
-<td>also one value for each column, row, or cell</td>
+<td>One value</td>
+<td>One value, or one value for each column, row, or cell</td>
 <td>All cells of a row have the same height</td>
 </tr><tr><td>Spaces, indentations, <code>border_width</code>, and <code>nrow</code> with a fraction, such as 100.5</td>
-<td>accepted, and rounded in the RTF code</td>
-<td>an error</td>
-<td>The type of a number in R</td>
+<td>Accepted, and rounded in the RTF code</td>
+<td>Raises an error</td>
+<td>Numbers in R are not integers by default</td>
 </tr><tr><td>
 <code>""</code> for <code>text_justification</code>, <code>cell_justification</code>, and <code>cell_vertical_justification</code>
 </td>
-<td>an error</td>
-<td>accepted, for no RTF code</td>
+<td>Raises an error</td>
+<td>Accepted, and writes no RTF code</td>
 <td>rtflite can write a paragraph or cell without this control word</td>
 </tr><tr><td><code>text_indent_reference = "page"</code></td>
-<td>an error</td>
-<td>the same as <code>"page_margin"</code>
+<td>Raises an error</td>
+<td>The same as <code>"page_margin"</code>
 </td>
 <td>Earlier name in rtflite</td>
 </tr><tr><td>Text and border attributes of a table, with a value for each row or cell</td>
-<td>a matrix, or a vector with the values of all cells, row by row. There is no form with one value for each row</td>
-<td>a list for each row, or a tuple with one value for each row</td>
+<td>A matrix, or a vector with the values of all cells, row by row. There is no form with one value for each row</td>
+<td>A list for each row, or a tuple with one value for each row</td>
 <td>Python has lists and tuples</td>
 </tr><tr><td>No <code>text</code> in <code><a href="reference/rtf_page_footer.html">rtf_page_footer()</a></code> and <code><a href="reference/rtf_subline.html">rtf_subline()</a></code>
 </td>
-<td>an error</td>
+<td>Raises an error</td>
 <td>
 <code>RTFPageFooter()</code> and <code>RTFSubline()</code> display nothing</td>
 <td>
-<code>None</code> is a value that is not set in rtflite</td>
+<code>None</code> means that a value is not set in rtflite</td>
 </tr><tr><td>No table</td>
 <td>
-<code>rtf_encode(NULL)</code> gives an empty document, with a warning. <code>NULL</code> in a list, or as a figure, is an error</td>
+<code>rtf_encode(NULL)</code> returns an empty document with a warning. <code>NULL</code> in a list, or as a figure, raises an error</td>
 <td>
-<code>RTFDocument()</code> without <code>df</code> and <code>rtf_figure</code> is an error</td>
-<td>Behavior of earlier versions, which tests of other packages need</td>
+<code>RTFDocument()</code> without <code>df</code> and <code>rtf_figure</code> raises an error</td>
+<td>r2rtf keeps this behavior for packages whose tests rely on it</td>
 </tr><tr><td>Two columns of the data with the same name</td>
-<td>displayed</td>
-<td>an error</td>
+<td>Displayed</td>
+<td>Raises an error</td>
 <td>Columns of polars data frames have different names</td>
-</tr></tbody></table></div>
+</tr></tbody></table><p>In r2rtf, the effect of <code>NULL</code> depends on the argument:</p>
+<ul><li>Raises an error: sizes, indentations, <code>text_space_before</code>, <code>text_space_after</code>, <code>text_space</code> of a table, and other arguments that need a value, such as <code>text_font</code>.</li>
+<li>Writes no RTF code: <code>text_justification</code> (except in <code><a href="reference/rtf_body.html">rtf_body()</a></code>), <code>cell_justification</code>, <code>cell_vertical_justification</code>, border types such as <code>border_left</code>, and <code>text_hyphenation</code> of a paragraph.</li>
+<li>Keeps the border of the first or last row: <code>border_first</code> and <code>border_last</code>. Use <code>""</code> to remove the border.</li>
+<li>Uses the default value: all other arguments.</li>
+</ul></div>
 <div class="section level2">
 <h2 id="text">Text<a class="anchor" aria-label="anchor" href="#text"></a></h2>
+<p>The following table lists data values that each package converts to different text.</p>
 <table class="table"><colgroup><col width="25%"><col width="25%"><col width="25%"><col width="25%"></colgroup><thead><tr><th>Topic</th>
 <th>r2rtf</th>
 <th>rtflite</th>
@@ -216,7 +225,7 @@
 <td>
 <code>NaN</code>, <code>Inf</code>
 </td>
-<td>an empty cell, <code>inf</code>
+<td>An empty cell, <code>inf</code>
 </td>
 <td>Text of the language</td>
 </tr><tr><td>Large numbers</td>
@@ -229,86 +238,88 @@
 <td><code>0.0001</code></td>
 <td>Text of the language</td>
 </tr><tr><td>Floating-point numbers with more than 18 digits</td>
-<td>an exponent or all digits, such as <code>1234567890123456768</code>
+<td>An exponent or all digits, such as <code>1234567890123456768</code>
 </td>
-<td>always an exponent, such as <code>1.23456789012346e+18</code>
+<td>Always an exponent, such as <code>1.23456789012346e+18</code>
 </td>
 <td>rtflite writes 15 digits of these numbers</td>
 </tr><tr><td>Durations</td>
-<td>a number without its unit, such as <code>1.5</code>
+<td>A number without its unit, such as <code>1.5</code>
 </td>
 <td><code>1:30:00</code></td>
 <td>Text of the language</td>
 </tr></tbody></table></div>
 <div class="section level2">
 <h2 id="output">Output<a class="anchor" aria-label="anchor" href="#output"></a></h2>
+<p>The following table lists differences in the RTF code and in converted files.</p>
 <table class="table"><colgroup><col width="25%"><col width="25%"><col width="25%"><col width="25%"></colgroup><thead><tr><th>Topic</th>
 <th>r2rtf</th>
 <th>rtflite</th>
 <th>Reason</th>
 </tr></thead><tbody><tr><td>Color table</td>
-<td>all colors of <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">grDevices::colors()</a></code>, if the document has a color other than black, or with <code>rtf_page(use_color = TRUE)</code>. The number in <code>\cf</code> is the position of the color</td>
-<td>the colors of the document, also if it only has black. All colors with <code>RTFPage(use_color=True)</code>
+<td>All colors of <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">grDevices::colors()</a></code>, if the document has a color other than black, or with <code>rtf_page(use_color = TRUE)</code>
 </td>
-<td>Size of the file</td>
+<td>The colors of the document, even if it only has black. All colors with <code>RTFPage(use_color=True)</code>
+</td>
+<td>r2rtf writes all 657 colors to keep <code>\cf</code> indices fixed. rtflite writes only the colors in use to reduce file size</td>
 </tr><tr><td>List of tables: page setup</td>
-<td>written for each table of a page</td>
-<td>once for each page</td>
+<td>Written for each table of a page</td>
+<td>Written once for each page</td>
 <td>Each table of r2rtf has its own page attributes</td>
 </tr><tr><td>List of tables: title, subline, footnote, and source</td>
-<td>each table can have its own title and subline. The title is on all pages, the footnote and source are on the last page, and other locations are an error</td>
-<td>one title, subline, footnote, and source for the document, in all locations</td>
+<td>Each table can have its own title and subline. The title is on all pages, the footnote and source are on the last page, and other locations raise an error</td>
+<td>One title, subline, footnote, and source for the document, in all locations</td>
 <td>The components belong to the table in r2rtf, and to the document in rtflite</td>
 </tr><tr><td>Footnote and source of a figure with <code>as_table = TRUE</code>
 </td>
-<td>a paragraph for the footnote, and a table row for the source</td>
-<td>an error</td>
+<td>A paragraph for the footnote, and a table row for the source</td>
+<td>Raises an error</td>
 <td>
 <code>as_table = TRUE</code> is the default of <code><a href="reference/rtf_footnote.html">rtf_footnote()</a></code>
 </td>
 </tr><tr><td><code><a href="reference/assemble_rtf.html">assemble_rtf()</a></code></td>
-<td>the page settings are before each page</td>
-<td>the page settings are once for each file</td>
+<td>The page settings are before each page</td>
+<td>The page settings are once for each file</td>
 <td>The files are displayed in the same way</td>
 </tr><tr><td>
-<code><a href="reference/assemble_rtf.html">assemble_rtf()</a></code> of files with different numbers for the same font, such as files of r2rtf and files that were saved in LibreOffice</td>
-<td>an error</td>
-<td>the fonts have new numbers</td>
+<code><a href="reference/assemble_rtf.html">assemble_rtf()</a></code> of files with different numbers for the same font, such as files of r2rtf and files saved in LibreOffice</td>
+<td>Raises an error</td>
+<td>The fonts have new numbers</td>
 <td>r2rtf does not change the numbers of fonts</td>
 </tr><tr><td><code><a href="reference/assemble_docx.html">assemble_docx()</a></code></td>
-<td>the path <code>/a/b.rtf</code> is <code>\\a\\b.rtf</code> in the Word field. The page margins are 2.5 cm</td>
-<td>the path is <code>/a/b.rtf</code>. The page margins are 1 inch, and 1.25 inch at the left and right</td>
+<td>The path <code>/a/b.rtf</code> is <code>\\a\\b.rtf</code> in the Word field. The page margins are 2.5 cm</td>
+<td>The path is <code>/a/b.rtf</code>. The page margins are 1 inch, and 1.25 inch at the left and right</td>
 <td>Path of earlier versions, and margins of the officer and python-docx packages</td>
 </tr><tr><td>
 <code><a href="reference/rtf_colheader.html">rtf_colheader()</a></code> and <code>rtf_colheader("")</code>
 </td>
-<td>the header with the names of the columns, if the table has no other header</td>
+<td>The header with the names of the columns, if the table has no other header</td>
 <td>
-<code>RTFColumnHeader()</code> is this header, also below another one. <code>RTFColumnHeader(text="")</code> displays no header</td>
+<code>RTFColumnHeader()</code> is this header, even below another one. <code>RTFColumnHeader(text="")</code> displays no header</td>
 <td>
 <code>rtf_body(as_colheader = FALSE)</code> displays no header in r2rtf</td>
 </tr><tr><td><code>rtf_colheader(character(0))</code></td>
-<td>the header with the names of the columns, if the table has no other header</td>
+<td>The header with the names of the columns, if the table has no other header</td>
 <td>
 <code>RTFColumnHeader(text=[])</code> displays no header</td>
 <td>
 <code>rtf_body(as_colheader = FALSE)</code> displays no header in r2rtf</td>
 </tr><tr><td><code><a href="reference/write_html.html">write_html()</a></code></td>
-<td>titles, footnotes, page headers, and other paragraphs are rows of a table, and the height of lines is removed</td>
-<td>the output of LibreOffice is not changed</td>
+<td>Titles, footnotes, page headers, and other paragraphs are rows of a table, and the height of lines is removed</td>
+<td>The output of LibreOffice is not changed</td>
 <td>Behavior of earlier versions</td>
-</tr><tr><td>Width of Calibri, Georgia, and Cambria, which is used for page breaks</td>
+</tr><tr><td>Font width metrics for page breaks (Calibri, Georgia, Cambria)</td>
 <td>Calibri is measured with Times New Roman, the others with Arial</td>
-<td>measured with fonts of the same width</td>
+<td>Measured with fonts of the same width</td>
 <td>R does not have the widths of these fonts</td>
-</tr><tr><td>Width of symbols, such as <code>≥</code>, which is used for page breaks</td>
-<td>the width of “n”</td>
-<td>the width in the font, if it has the symbol</td>
+</tr><tr><td>Symbol width metrics for page breaks (for example, <code>≥</code>)</td>
+<td>The width of “n”</td>
+<td>The width in the font, if it has the symbol</td>
 <td>The width in r2rtf does not depend on the R version</td>
 </tr></tbody></table></div>
 <div class="section level2">
-<h2 id="how-to-change-this-list">How to change this list<a class="anchor" aria-label="anchor" href="#how-to-change-this-list"></a></h2>
-<p>Add a row, with a link to an issue, in the pull request that creates the difference. Remove the row if the packages behave the same again. The template of pull requests has a line for this file.</p>
+<h2 id="update-this-list">Update this list<a class="anchor" aria-label="anchor" href="#update-this-list"></a></h2>
+<p>Add a row, with a link to an issue, in the pull request that creates the difference. Remove the row when the packages behave the same again. The pull request template includes a checklist item for updating this file.</p>
 </div>
 </div>
 

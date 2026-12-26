@@ -146,13 +146,13 @@ head(tbl) %>%
 
 Note:
 
-- The `col_rel_width` in the
+- `col_rel_width` in
   [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md)
-  function controls the relative width of the table body, and of a
-  column header with the same number of columns. A column header with
-  another number of columns needs its own `col_rel_width` in
-  [`rtf_colheader()`](https://merck.github.io/r2rtf/reference/rtf_colheader.md).
-  By default, its columns have the same width.
+  controls the relative widths of the table body and of any column
+  header with the same column count. Column headers with a different
+  number of columns need their own `col_rel_width` in
+  [`rtf_colheader()`](https://merck.github.io/r2rtf/reference/rtf_colheader.md);
+  otherwise, their columns have equal widths.
 - The total column width is defined in the `col_width` argument of the
   [`rtf_page()`](https://merck.github.io/r2rtf/reference/rtf_page.md)
   function.
@@ -210,18 +210,16 @@ head(tbl, 50) %>%
 In `rtf_*()` functions such as
 [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md),
 [`rtf_footnote()`](https://merck.github.io/r2rtf/reference/rtf_footnote.md),
-the `text_justification` argument is used to align text. Default is
-`"c"` for center justification in most functions. It is `"l"` for left
-justification in
-[`rtf_footnote()`](https://merck.github.io/r2rtf/reference/rtf_footnote.md)
-and
+the `text_justification` argument is used to align text. The default is
+`"c"` (center) in most functions, `"l"` (left) in
+[`rtf_footnote()`](https://merck.github.io/r2rtf/reference/rtf_footnote.md),
 [`rtf_subline()`](https://merck.github.io/r2rtf/reference/rtf_subline.md),
-and for the columns in `page_by` and `subline_by` of
+and `page_by`/`subline_by` columns of
 [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md), and
-`"r"` for right justification in
+`"r"` (right) in
 [`rtf_page_header()`](https://merck.github.io/r2rtf/reference/rtf_page_header.md).
-To vary text justification by column, use character vector with length
-of vector equal to number of columns (e.g., `c("c","l","r")`).
+To vary text justification by column, use a character vector with one
+value per column, for example `c("c", "l", "r")`.
 
 All possible inputs can be found in the first column of
 `r2rtf:::justification()`.
@@ -478,7 +476,7 @@ head(tbl) %>%
 
 In the `r2rtf` package, `'^'` is a character to be converted to rtf code
 `'\\super'` to generate superscript; `'_'` is for subscript. They apply
-to the rest of the text, also after a line break. Use braces to end
+to the rest of the text, even across line breaks. Use braces to end
 them, as in `'kg/m{^2} (n)'`.
 
 Similarly, `'<='` is a `r2rtf` package specified character to be
@@ -486,8 +484,8 @@ converted to LaTeX command `'\\leq'` to generate special character
 $`\leq`$.
 
 LaTeX commands can be used for Greek letters and math symbol such as
-$`\alpha`$, $`\pm`$, $`\infty`$. You will need to use double backslash
-`\\` to escape backslash in R. i.e. `"\\alpha"`, `"\\pm"` and
+$`\alpha`$, $`\pm`$, $`\infty`$. Escape each backslash in an R string
+with a second backslash, for example `"\\alpha"`, `"\\pm"`, and
 `"\\infty"`. A list of LaTeX commands can be found
 [here](https://www.overleaf.com/learn/latex/List_of_Greek_letters_and_math_symbols).
 
@@ -495,10 +493,10 @@ Only complete names of commands are converted. Use braces for a symbol
 before a letter, such as `"{\\dagger}a"`. Units can follow the micro
 sign, such as `"\\mug/mL"`. RTF control words for characters,
 paragraphs, and table rows, such as `\line`, `\tab`, and `\cell`, are
-used and not displayed. All other backslashes are displayed, for example
-in the path `"C:\\data\\summary"`. If a name in a path is a command or a
-control word, such as `\in` or `\page`, use two backslashes in the text,
-i.e. `"C:\\\\in"`.
+interpreted as RTF markup. All other backslashes appear literally, for
+example in the path `"C:\\data\\summary"`. If a name in a path is a
+command or a control word, such as `\in` or `\page`, the text needs two
+backslashes, written as four in an R string: `"C:\\\\in"`.
 
 Example below demonstrates this idea.
 
@@ -651,8 +649,8 @@ function to group/separate table by single cell row with assigned
 
 A row header will be generated at the beginning of each `page_by` group.
 
-If `new_page = TRUE`, different values of `page_by` will be broken into
-different pages. Default is `FALSE`.
+If `new_page = TRUE`, each `page_by` group starts on a new page. The
+default is `FALSE`.
 
 Below example showed using treatment group as `page_by` variable.
 

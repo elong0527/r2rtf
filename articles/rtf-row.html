@@ -25,7 +25,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">r2rtf</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -80,10 +80,10 @@ listed below.</p>
 <span><span class="co">## [11] "wavy"        "double-wavy" "striped"     "embossed"    "engraved"   </span></span>
 <span><span class="co">## [16] "frame"</span></span></code></pre>
 <p>The border type can be used to define the top, left, right and bottom
-border types. LibreOffice, which created the PDF below, does not display
-the types <code>"thick"</code>, <code>"triple"</code>,
+border types. LibreOffice (used to generate the following PDF) does not
+render the <code>"thick"</code>, <code>"triple"</code>,
 <code>"wavy"</code>, <code>"double-wavy"</code>, <code>"striped"</code>,
-and <code>"frame"</code>.</p>
+or <code>"frame"</code> border types.</p>
 <p>This example define different top border line.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">.n</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="fu">r2rtf</span><span class="fu">:::</span><span class="fu">border_type</span><span class="op">(</span><span class="op">)</span><span class="op">$</span><span class="va">name</span><span class="op">)</span></span>
@@ -99,9 +99,9 @@ and <code>"frame"</code>.</p>
 right border is only defined for the last column. This example uses a
 dashed line for the top border and a double line for the left border of
 each cell, and a single line for the right border of the last column.
-The first and last line of the table are double lines, which is the
-default of <code>border_first</code> and <code>border_last</code> in
-<code><a href="../reference/rtf_page.html">rtf_page()</a></code>.</p>
+The top and bottom borders of the table are double lines by default (set
+by <code>border_first</code> and <code>border_last</code> in
+<code><a href="../reference/rtf_page.html">rtf_page()</a></code>).</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">iris</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
@@ -154,11 +154,10 @@ line at the first and last line and blank at the middle)</p>
 <span><span class="co">## [4,] ""   ""   ""   ""   ""  </span></span>
 <span><span class="co">## [5,] ""   ""   ""   ""   ""  </span></span>
 <span><span class="co">## [6,] ""   ""   ""   ""   ""</span></span></code></pre>
-<p>User can use single value, vector, and matrix to control the border
-type. Specifically, a vector with one value for each column is
-transferred to a matrix by row. Therefore, it is useful to set columns
-type by using vector. Any other number of values is an error, unless the
-vector has one value for each cell.</p>
+<p>Supply a single value, one value per column, or one value per cell;
+any other length raises an error. A vector with one value per column is
+converted to a matrix by row, so it sets the border type of each
+column.</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu">r2rtf</span><span class="fu">:::</span><span class="fu">border_type</span><span class="op">(</span><span class="op">)</span><span class="op">$</span><span class="va">name</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span>, nrow <span class="op">=</span> <span class="fl">6</span>, ncol <span class="op">=</span> <span class="fl">5</span>, byrow <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##      [,1] [,2]     [,3]     [,4]  [,5]  </span></span>
@@ -182,10 +181,10 @@ vector has one value for each cell.</p>
 <div class="section level2">
 <h2 id="cell-justification">Cell Justification<a class="anchor" aria-label="anchor" href="#cell-justification"></a>
 </h2>
-<p>The text of a table cell can be left, center, or right justified, or
-justified on both sides (<code>"j"</code>). The type <code>"d"</code> is
-the same as <code>"j"</code>. It does not align numbers at the decimal
-point.</p>
+<p>Table cells support left (<code>"l"</code>), center
+(<code>"c"</code>), right (<code>"r"</code>), and full
+(<code>"j"</code>) justification. <code>"d"</code> behaves the same as
+<code>"j"</code> and does not align numbers on the decimal point.</p>
 <p>The numeric display example keeps calculations unrounded until
 display. <code>r2rtf:::format_fixed_ties_away()</code> then applies
 ties-away-from-zero rounding and retains the requested number of decimal
@@ -218,12 +217,11 @@ places with fixed-point formatting.</p>
 </h2>
 <p>Column width is determined by width ratio between the row using
 <code>col_rel_width</code>. The default is to have the same width for
-each column. The actual width is calculated with the total width of the
-table, which is the <code>col_width</code> argument in
-<code><a href="../reference/rtf_page.html">rtf_page()</a></code>. The default value of <code>col_width</code> is
-the page width minus 2.25 inches for portrait and 2.5 inches for
-landscape pages, which is 6.25 and 8.5 inches for the default page
-size.</p>
+each column. Actual column widths scale to the table’s total width
+(<code>col_width</code> in <code><a href="../reference/rtf_page.html">rtf_page()</a></code>). By default,
+<code>col_width</code> is the page width minus 2.25 inches in portrait
+orientation (6.25 inches on Letter paper) or minus 2.5 inches in
+landscape orientation (8.5 inches on Letter paper).</p>
 <p>This example shows the default setting</p>
 <div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">iris</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>

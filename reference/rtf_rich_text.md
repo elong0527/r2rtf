@@ -2,8 +2,8 @@
 
 The tag in `{.tag text}` defines the format of the text in the braces.
 The result can be used for all text of a table, for example for values
-of the data frame, column headers, titles, and footnotes. The colors are
-displayed without a color argument of the component.
+of the data frame, column headers, titles, and footnotes. Colors defined
+in `theme` are added to the document's color table automatically.
 
 ## Usage
 
@@ -23,11 +23,11 @@ rtf_rich_text(text, theme = NULL)
   A named list with the styles of tags. They are added to the default
   tags `.emph` (italic) and `.strong` (bold), and replace a default tag
   with the same name. Each style is a named list with any of `font`,
-  `font_size`, `format`, `color`, and `background_color`. The values are
-  those of the `text_*` arguments of
+  `font_size`, `format`, `color`, and `background_color`. Values match
+  the corresponding `text_*` arguments of
   [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md).
-  Other attributes are those of the text around the tag, for example of
-  the table cell.
+  Unspecified attributes inherit from the surrounding text, such as the
+  table cell.
 
 ## Value
 
@@ -38,10 +38,10 @@ instead of the tags.
 
 A tag starts with a dot and a letter, and can have letters, digits, `_`,
 and `-`. There must be a space after it. Tags can be nested. If a text
-has a tag, each brace must have a closing brace. Write `\\{` or `\\}` in
-a string to display a brace that has none, and for braces directly after
-a tag, as in `{.emph \\{1, 2\\}}`. Without the backslashes, they are a
-part of the format, and are not displayed.
+has a tag, all braces must be balanced. Escape a literal unmatched
+brace, or literal braces directly after a tag, as `\\{` or `\\}` (for
+example, `{.emph \\{1, 2\\}}`). Unescaped braces act as formatting
+delimiters.
 
 A tag must end in the same cell. In
 [`rtf_colheader()`](https://merck.github.io/r2rtf/reference/rtf_colheader.md),

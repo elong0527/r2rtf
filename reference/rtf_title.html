@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">r2rtf</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -71,59 +71,53 @@
 
 
 <dt id="arg-title">title<a class="anchor" aria-label="anchor" href="#arg-title"></a></dt>
-<dd><p>Title in a character vector. Each value is a separate line. A missing value is an error.</p></dd>
+<dd><p>Character vector of title lines. Missing (<code>NA</code>) values raise an error.</p></dd>
 
 
 <dt id="arg-subtitle">subtitle<a class="anchor" aria-label="anchor" href="#arg-subtitle"></a></dt>
-<dd><p>Subtitle in a character vector. Each value is a separate line after the title. There is no
-title if both vectors have no values.</p></dd>
+<dd><p>Character vector of subtitle lines, displayed below the title. Missing (<code>NA</code>) values
+raise an error. If both <code>title</code> and <code>subtitle</code> are empty, no title is added and any existing title
+is left unchanged.</p></dd>
 
 
 <dt id="arg-text-font">text_font<a class="anchor" aria-label="anchor" href="#arg-text-font"></a></dt>
-<dd><p>Text font type. Default is 1 for Times New Roman. To vary text font type
-by column or by line of text, use numeric vector with length of vector equal to number of
-columns or lines e.g. c(1,2,3).All possible input can be found
-in <code>r2rtf:::font_type()$type</code>.
-The width of text, which is used for page breaks, is measured with Times New
-Roman for Calibri, Symbol, and SimSun, and with Arial for Helvetica, Georgia,
-and Cambria.</p></dd>
+<dd><p>Text font type. Default is 1 for Times New Roman. To vary it by column or by line of
+text, use a numeric vector with one value per column or line, for example <code>c(1, 2, 3)</code>. Valid
+values are listed in <code>r2rtf:::font_type()$type</code>. For page-break calculations, r2rtf approximates
+text width using Times New Roman metrics for Calibri, Symbol, and SimSun, and Arial metrics for
+Helvetica, Georgia, and Cambria.</p></dd>
 
 
 <dt id="arg-text-format">text_format<a class="anchor" aria-label="anchor" href="#arg-text-format"></a></dt>
-<dd><p>Text format type. Default is NULL for normal. Combination of format type
-are permitted as input for e.g. "ub" for bold and underlined text. To vary
-text format by column or by line of text, use character vector with length of vector equal to
-number of columns or lines e.g. c("i","u","ib"). All possible input
-can be found in <code>r2rtf:::font_format()$type</code>. A letter that is repeated has no effect.</p></dd>
+<dd><p>Text format type. Defaults to <code>NULL</code> for normal text. Combine letters to combine
+formats, for example <code>"ub"</code> for bold and underlined text. To vary it by column or by line of
+text, use a character vector with one value per column or line, for example <code>c("i", "u", "ib")</code>.
+Valid letters are listed in <code>r2rtf:::font_format()$type</code>. Repeating a letter has no effect.</p></dd>
 
 
 <dt id="arg-text-font-size">text_font_size<a class="anchor" aria-label="anchor" href="#arg-text-font-size"></a></dt>
-<dd><p>Text font size.  To vary text font size by column or by line of text, use
-numeric vector with length of vector equal to number of columns or lines
-e.g. c(9,20,40).</p></dd>
+<dd><p>Text font size. To vary it by column or by line of text, use a numeric vector
+with one value per column or line, for example <code>c(9, 20, 40)</code>.</p></dd>
 
 
 <dt id="arg-text-color">text_color<a class="anchor" aria-label="anchor" href="#arg-text-color"></a></dt>
-<dd><p>Text color type. Default is NULL for black. To vary text color by column or by line of text,
-use character vector with length of vector equal to number of columns or lines
-e.g. c("white","red","blue"). All possible input can be found
-in <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">grDevices::colors()</a></code>, or <code>""</code> for no color.</p></dd>
+<dd><p>Text color. Defaults to <code>NULL</code> for black. To vary it by column or by line of text,
+use a character vector with one value per column or line, for example <code>c("white", "red", "blue")</code>.
+Valid values are listed in <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">grDevices::colors()</a></code>. Use <code>""</code> for no color.</p></dd>
 
 
 <dt id="arg-text-background-color">text_background_color<a class="anchor" aria-label="anchor" href="#arg-text-background-color"></a></dt>
-<dd><p>Text background color type. Default is NULL for white. To vary
-text color by column or by line of text, use character vector with length of vector
-equal to number of columns or lines e.g. c("white","red","blue").
-All possible input can be found in <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">grDevices::colors()</a></code>, or <code>""</code> for no color.</p></dd>
+<dd><p>Text background color. Defaults to <code>NULL</code> for white. To vary it by column
+or by line of text, use a character vector with one value per column or line, for example
+<code>c("white", "red", "blue")</code>. Valid values are listed in <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">grDevices::colors()</a></code>. Use <code>""</code> for no
+color.</p></dd>
 
 
 <dt id="arg-text-justification">text_justification<a class="anchor" aria-label="anchor" href="#arg-text-justification"></a></dt>
-<dd><p>Justification type for text. The default value is in the usage above.
-To vary text justification by column or by line of text, use character vector with
-length of vector equal to number of columns or lines e.g. c("c","l","r").
-All possible input can be found in <code>r2rtf:::justification()$type</code>.
-The type "d" is the same as "j" (justified). It does not align numbers
-at the decimal point.</p></dd>
+<dd><p>Justification type for text. To vary it by column or by line of text, use a
+character vector with one value per column or line, for example <code>c("c", "l", "r")</code>. Valid values
+are listed in <code>r2rtf:::justification()$type</code>. <code>"d"</code> behaves the same as <code>"j"</code> (justified) and
+does not align numbers on the decimal point.</p></dd>
 
 
 <dt id="arg-text-indent-first">text_indent_first<a class="anchor" aria-label="anchor" href="#arg-text-indent-first"></a></dt>
@@ -143,7 +137,7 @@ at the decimal point.</p></dd>
 
 
 <dt id="arg-text-space">text_space<a class="anchor" aria-label="anchor" href="#arg-text-space"></a></dt>
-<dd><p>Line space. All possible input are 1 (single, the default), 1.5, and 2 (double).</p></dd>
+<dd><p>Line spacing. Valid values are 1 (single, the default), 1.5, and 2 (double).</p></dd>
 
 
 <dt id="arg-text-space-before">text_space_before<a class="anchor" aria-label="anchor" href="#arg-text-space-before"></a></dt>
@@ -155,24 +149,13 @@ at the decimal point.</p></dd>
 
 
 <dt id="arg-text-hyphenation">text_hyphenation<a class="anchor" aria-label="anchor" href="#arg-text-hyphenation"></a></dt>
-<dd><p>A logical value to control whether display text linked with hyphenation.</p></dd>
+<dd><p>Logical indicating whether to enable hyphenation. Default is <code>TRUE</code>.</p></dd>
 
 
 <dt id="arg-text-convert">text_convert<a class="anchor" aria-label="anchor" href="#arg-text-convert"></a></dt>
-<dd><p>A logical value to convert LaTeX commands, such as <code>"\\alpha"</code> and
-<code>"\\bar{x}"</code>, and the shortcuts <code>^</code>, <code>_</code>, <code>&gt;=</code>, and <code>&lt;=</code>. If it is <code>FALSE</code>,
-a line break is displayed as a space. Only complete names of commands are
-converted, so write <code>"{\\dagger}a"</code> for a symbol before a letter. Units can
-follow the micro sign, as in <code>"\\mug/mL"</code>. RTF control words for characters,
-paragraphs, and table rows, such as <code>"\\line"</code>, are always used. Other backslashes
-and braces are displayed as they are, for example in the path <code>"C:\\data"</code>. Write
-<code>"\\\\"</code> in a string for a backslash before the name of a command or control
-word, as in <code>"C:\\\\in"</code>, or before a tilde or hyphen, because <code>"\\~"</code> and <code>"\\-"</code>
-are the RTF code of a space without line break and of an optional hyphen.
-If <code>text_convert</code> is <code>TRUE</code>, write <code>"\\_"</code> or <code>"\\^"</code> (for example, <code>"SITE\\_0011"</code>)
-for a literal underscore or caret. If it is <code>FALSE</code>, write them without a
-backslash, because <code>"\\_"</code> is the RTF code of a hyphen without line break then.
-The path <code>C:\_macros</code> is <code>"C:\\\\_macros"</code> in this case.</p></dd>
+<dd><p>Logical indicating whether to convert LaTeX commands (such as <code>"\\alpha"</code>) and the
+shortcuts <code>^</code>, <code>_</code>, <code>&gt;=</code>, and <code>&lt;=</code>. See the "Text conversion" section of <code><a href="rtf_body.html">rtf_body()</a></code> for details
+and escaping rules.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -181,9 +164,10 @@ The path <code>C:\_macros</code> is <code>"C:\\\\_macros"</code> in this case.</
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>All arguments for text have one value, or one value for each line of text. Any other number of
-values is an error. The lines are one paragraph. If they have different values of
-<code>text_justification</code>, <code>text_hyphenation</code>, an indentation, or a space, each line is a paragraph.</p>
+    <p>Arguments for text take a single value or one value per line. Passing any other length raises an
+error.</p>
+<p>Lines share one paragraph unless they differ in <code>text_justification</code>, <code>text_hyphenation</code>,
+indentation, or spacing, in which case each line becomes its own paragraph.</p>
     </div>
     <div class="section level2">
     <h2 id="specification">Specification<a class="anchor" aria-label="anchor" href="#specification"></a></h2>

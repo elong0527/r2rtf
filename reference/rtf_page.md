@@ -42,50 +42,50 @@ rtf_page(
 
 - margin:
 
-  A numeric vector of length 6 for page margin in inches. The value set
-  left, right, top, bottom, header and footer margin in order. A margin
-  can be 0. Default value depends on the page orientation and set by
-  `r2rtf:::set_margin("wma", orientation)`
+  A numeric vector of length 6 for page margins in inches, in the order
+  left, right, top, bottom, header, and footer. A margin can be 0. The
+  default depends on the page orientation and is set by
+  `r2rtf:::set_margin("wma", orientation)`.
 
 - nrow:
 
-  Number of rows in each page, including title, column header, footnote
-  and source. Use `rows_per_page` in
-  [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md) to
-  define the number of table body rows in each page. Then `nrow` does
-  not define page breaks, and a warning is given if a page has more
-  lines than `nrow`.
+  Number of lines per page, including title, column header, footnote,
+  and source. To control the number of table body rows per page, use
+  `rows_per_page` in
+  [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md).
+  When set, `rows_per_page` overrides `nrow` for page breaks, and r2rtf
+  warns if any page exceeds `nrow` lines.
 
 - border_first:
 
-  First top border type of the whole table. All possible input can be
-  found in `r2rtf:::border_type()$name`. `NULL` keeps the top border of
-  the first row, and `""` removes it.
+  First top border type of the whole table. Valid values are listed in
+  `r2rtf:::border_type()$name`. `NULL` keeps the top border of the first
+  row, and `""` removes it.
 
 - border_last:
 
-  Last bottom border type of the whole table. All possible input can be
-  found in `r2rtf:::border_type()$name`. `NULL` keeps the bottom border
-  of the last row, and `""` removes it.
+  Last bottom border type of the whole table. Valid values are listed in
+  `r2rtf:::border_type()$name`. `NULL` keeps the bottom border of the
+  last row, and `""` removes it.
 
 - border_color_first:
 
-  First top border color type of the whole table. Default is NULL for
-  black. All possible input can be found in
-  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html), or
+  First top border color of the whole table. Defaults to `NULL` for
+  black. Valid values are listed in
+  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html). Use
   `""` for no color.
 
 - border_color_last:
 
-  Last bottom border color type of the whole table. Default is NULL for
-  black. All possible input can be found in
-  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html), or
+  Last bottom border color of the whole table. Defaults to `NULL` for
+  black. Valid values are listed in
+  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html). Use
   `""` for no color.
 
 - col_width:
 
-  A numeric value of total column width in inch. Default is
-  `width - ifelse(orientation == "portrait", 2.25, 2.5)`
+  A numeric value of total column width in inches. Default is
+  `width - ifelse(orientation == "portrait", 2.25, 2.5)`.
 
 - use_color:
 
@@ -93,8 +93,8 @@ rtf_page(
 
 - use_i18n:
 
-  A logical value to enable internationalization fonts (e.g., SimSun for
-  Chinese). Default is FALSE.
+  A logical value to enable internationalization fonts (for example,
+  SimSun for Chinese). Default is `FALSE`.
 
 ## Value
 

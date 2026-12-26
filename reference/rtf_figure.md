@@ -23,19 +23,22 @@ rtf_figure(
 
 - fig_width:
 
-  the width of figures in inch, one value or one value for each figure
+  Width of the figures in inches. Use one value for all figures, or one
+  value per figure.
 
 - fig_height:
 
-  the height of figures in inch, one value or one value for each figure
+  Height of the figures in inches. Use one value for all figures, or one
+  value per figure.
 
 - fig_format:
 
-  the figure format defined in `r2rtf:::fig_format()`
+  Figure format, as listed in `r2rtf:::fig_format()`.
 
 - fig_align:
 
-  the alignment of all figures, `"left"`, `"center"`, or `"right"`
+  Alignment of all figures: `"center"` (default), `"left"`, or
+  `"right"`.
 
 ## Value
 

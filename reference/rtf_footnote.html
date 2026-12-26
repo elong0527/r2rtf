@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">r2rtf</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -84,144 +84,131 @@
 
 
 <dt id="arg-footnote">footnote<a class="anchor" aria-label="anchor" href="#arg-footnote"></a></dt>
-<dd><p>A vector of character for footnote text. Each value is a separate line. A missing value is
-an error. There is no footnote if the vector has no values.
-A footnote of an earlier call is not removed.</p></dd>
+<dd><p>Character vector of footnote lines. Missing (<code>NA</code>) values raise an error. An empty
+vector (<code>character(0)</code>) adds no footnote and leaves any existing footnote unchanged.</p></dd>
 
 
 <dt id="arg-border-left">border_left<a class="anchor" aria-label="anchor" href="#arg-border-left"></a></dt>
-<dd><p>Left border type. To vary left border by column or by line of a footnote or source, use
-character vector with length of vector equal to number of columns or lines
-e.g. c("single","single","single"). All possible input can be found in
-<code>r2rtf:::border_type()$name</code>. The names "dotted", "dashed", "small-dash",
-"dash-dotted", and "dash-dot-dotted" of the Python package rtflite are also accepted.
-LibreOffice 24.2, which <code><a href="write_docx.html">write_docx()</a></code>, <code><a href="write_html.html">write_html()</a></code>, and <code><a href="write_pdf.html">write_pdf()</a></code> use, does not
-display "thick", "triple", "wavy", "double-wavy", "striped", and "frame".</p></dd>
+<dd><p>Left border type. To vary it by column, or by line of a footnote or
+source, use a character vector with one value per column or line, for example
+<code>c("single", "single", "single")</code>. Valid values are listed in <code>r2rtf:::border_type()$name</code>.
+The rtflite names <code>"dotted"</code>, <code>"dashed"</code>, <code>"small-dash"</code>, <code>"dash-dotted"</code>, and
+<code>"dash-dot-dotted"</code> are also accepted. LibreOffice does not render <code>"thick"</code>, <code>"triple"</code>,
+<code>"wavy"</code>, <code>"double-wavy"</code>, <code>"striped"</code>, or <code>"frame"</code> borders (affecting <code><a href="write_docx.html">write_docx()</a></code>,
+<code><a href="write_html.html">write_html()</a></code>, and <code><a href="write_pdf.html">write_pdf()</a></code>).</p></dd>
 
 
 <dt id="arg-border-right">border_right<a class="anchor" aria-label="anchor" href="#arg-border-right"></a></dt>
-<dd><p>Right border type. To vary right border by column or by line of a footnote or source, use
-character vector with length of vector equal to number of columns or lines
-e.g. c("single","single","single"). All possible input can be found in
-<code>r2rtf:::border_type()$name</code>.</p></dd>
+<dd><p>Right border type. To vary it by column, or by line of a footnote or
+source, use a character vector with one value per column or line, for example
+<code>c("single", "single", "single")</code>. Valid values are listed in <code>r2rtf:::border_type()$name</code>.</p></dd>
 
 
 <dt id="arg-border-top">border_top<a class="anchor" aria-label="anchor" href="#arg-border-top"></a></dt>
-<dd><p>Top border type. To vary top border by column or by line of a footnote or source, use
-character vector with length of vector equal to number of columns or lines
-e.g. c("single","single","single"). If it is the first row in a table for this
-page, the top border is set to "double" otherwise the border is set to "single".
-All possible input can be found in <code>r2rtf:::border_type()$name</code>.</p></dd>
+<dd><p>Top border type. To vary it by column, or by line of a footnote or
+source, use a character vector with one value per column or line, for example
+<code>c("single", "single", "single")</code>. Valid values are listed in <code>r2rtf:::border_type()$name</code>.
+If it is the first row in a table for this page, the top border is set to <code>"double"</code>.
+Otherwise, the border is set to <code>"single"</code>.</p></dd>
 
 
 <dt id="arg-border-bottom">border_bottom<a class="anchor" aria-label="anchor" href="#arg-border-bottom"></a></dt>
-<dd><p>Bottom border type.
-To vary bottom border by column or by line of a footnote or source, use character vector with length of vector
-equal to number of columns or lines e.g. c("single","single","single").
-All possible input can be found in <code>r2rtf:::border_type()$name</code>.</p></dd>
+<dd><p>Bottom border type. To vary it by column, or by line of a footnote or
+source, use a character vector with one value per column or line, for example
+<code>c("single", "single", "single")</code>. Valid values are listed in <code>r2rtf:::border_type()$name</code>.</p></dd>
 
 
 <dt id="arg-border-color-left">border_color_left<a class="anchor" aria-label="anchor" href="#arg-border-color-left"></a></dt>
-<dd><p>Left border color type. Default is NULL for black. To vary left
-border color by column or by line of a footnote or source, use character vector with length of vector
-equal to number of columns or lines e.g. c("white","red","blue").
-All possible input can be found in <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">grDevices::colors()</a></code>, or <code>""</code> for no color.</p></dd>
+<dd><p>Left border color. Defaults to <code>NULL</code> for black. To vary it by column,
+or by line of a footnote or source, use a character vector with one value per column or line,
+for example <code>c("white", "red", "blue")</code>. Valid values are listed in <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">grDevices::colors()</a></code>. Use
+<code>""</code> for no color.</p></dd>
 
 
 <dt id="arg-border-color-right">border_color_right<a class="anchor" aria-label="anchor" href="#arg-border-color-right"></a></dt>
-<dd><p>Right border color type. Default is NULL for black. To vary right
-border color by column or by line of a footnote or source, use character vector with length of vector
-equal to number of columns or lines e.g. c("white","red","blue").
-All possible input can be found in <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">grDevices::colors()</a></code>, or <code>""</code> for no color.</p></dd>
+<dd><p>Right border color. Defaults to <code>NULL</code> for black. To vary it by column,
+or by line of a footnote or source, use a character vector with one value per column or line,
+for example <code>c("white", "red", "blue")</code>. Valid values are listed in <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">grDevices::colors()</a></code>. Use
+<code>""</code> for no color.</p></dd>
 
 
 <dt id="arg-border-color-top">border_color_top<a class="anchor" aria-label="anchor" href="#arg-border-color-top"></a></dt>
-<dd><p>Top border color type. Default is NULL for black. To vary top
-border color by column or by line of a footnote or source, use character vector with length of vector
-equal to number of columns or lines e.g. c("white","red","blue").
-All possible input can be found in <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">grDevices::colors()</a></code>, or <code>""</code> for no color.</p></dd>
+<dd><p>Top border color. Defaults to <code>NULL</code> for black. To vary it by column,
+or by line of a footnote or source, use a character vector with one value per column or line,
+for example <code>c("white", "red", "blue")</code>. Valid values are listed in <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">grDevices::colors()</a></code>. Use
+<code>""</code> for no color.</p></dd>
 
 
 <dt id="arg-border-color-bottom">border_color_bottom<a class="anchor" aria-label="anchor" href="#arg-border-color-bottom"></a></dt>
-<dd><p>Bottom border color type. Default is NULL for black. To vary bottom
-border color by column or by line of a footnote or source, use character vector with length of vector
-equal to number of columns or lines e.g. c("white","red","blue").
-All possible input can be found in <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">grDevices::colors()</a></code>, or <code>""</code> for no color.</p></dd>
+<dd><p>Bottom border color. Defaults to <code>NULL</code> for black. To vary it by column,
+or by line of a footnote or source, use a character vector with one value per column or line,
+for example <code>c("white", "red", "blue")</code>. Valid values are listed in <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">grDevices::colors()</a></code>. Use
+<code>""</code> for no color.</p></dd>
 
 
 <dt id="arg-border-width">border_width<a class="anchor" aria-label="anchor" href="#arg-border-width"></a></dt>
-<dd><p>Border width in twips. Default is 15 for 0.0104 inch.</p></dd>
+<dd><p>Border width in twips. Default is 15 (0.0104 inches).</p></dd>
 
 
 <dt id="arg-cell-height">cell_height<a class="anchor" aria-label="anchor" href="#arg-cell-height"></a></dt>
-<dd><p>Space between the text of neighboring cells in inches, with one half on each side
-of a cell. Default is 0.15 for 0.15 inch. It is not the height of the row, which
-is defined by its text. Use <code>text_space_before</code> and <code>text_space_after</code> for higher rows,
-and <code>cell_nrow</code>, because page breaks do not count this space.</p></dd>
+<dd><p>Horizontal cell padding in inches (half on each side). Default is 0.15. Row height
+is determined by text content. To make rows taller, adjust <code>text_space_before</code> and
+<code>text_space_after</code>, and set <code>cell_nrow</code> if needed for pagination.</p></dd>
 
 
 <dt id="arg-cell-justification">cell_justification<a class="anchor" aria-label="anchor" href="#arg-cell-justification"></a></dt>
-<dd><p>Justification type for cell.
-All possible input are "l", "c", and "r".</p></dd>
+<dd><p>Justification type for cell. Valid values are <code>"l"</code>, <code>"c"</code>, and <code>"r"</code>.</p></dd>
 
 
 <dt id="arg-cell-vertical-justification">cell_vertical_justification<a class="anchor" aria-label="anchor" href="#arg-cell-vertical-justification"></a></dt>
-<dd><p>Vertical justification type for cell.
-All possible input can be found in <code>r2rtf:::vertical_justification()$type</code>.
-The name "center" is the same as "middle".</p></dd>
+<dd><p>Vertical justification type for cell. Valid values are listed in
+<code>r2rtf:::vertical_justification()$type</code>. <code>"center"</code> is the same as <code>"middle"</code>.</p></dd>
 
 
 <dt id="arg-cell-nrow">cell_nrow<a class="anchor" aria-label="anchor" href="#arg-cell-nrow"></a></dt>
-<dd><p>The number of lines of each row, or of the footnote or source, that is used to define
-page breaks. Default is NULL for the number of lines calculated from the width of the text.
-The lines of <code>page_by</code> labels are always calculated.</p></dd>
+<dd><p>Number of lines per row (or for the footnote or source) used for page-break
+calculations. Defaults to <code>NULL</code> to estimate line counts from text width. Line counts of
+<code>page_by</code> labels are always estimated.</p></dd>
 
 
 <dt id="arg-text-font">text_font<a class="anchor" aria-label="anchor" href="#arg-text-font"></a></dt>
-<dd><p>Text font type. Default is 1 for Times New Roman. To vary text font type
-by column or by line of text, use numeric vector with length of vector equal to number of
-columns or lines e.g. c(1,2,3).All possible input can be found
-in <code>r2rtf:::font_type()$type</code>.
-The width of text, which is used for page breaks, is measured with Times New
-Roman for Calibri, Symbol, and SimSun, and with Arial for Helvetica, Georgia,
-and Cambria.</p></dd>
+<dd><p>Text font type. Default is 1 for Times New Roman. To vary it by column or by line of
+text, use a numeric vector with one value per column or line, for example <code>c(1, 2, 3)</code>. Valid
+values are listed in <code>r2rtf:::font_type()$type</code>. For page-break calculations, r2rtf approximates
+text width using Times New Roman metrics for Calibri, Symbol, and SimSun, and Arial metrics for
+Helvetica, Georgia, and Cambria.</p></dd>
 
 
 <dt id="arg-text-format">text_format<a class="anchor" aria-label="anchor" href="#arg-text-format"></a></dt>
-<dd><p>Text format type. Default is NULL for normal. Combination of format type
-are permitted as input for e.g. "ub" for bold and underlined text. To vary
-text format by column or by line of text, use character vector with length of vector equal to
-number of columns or lines e.g. c("i","u","ib"). All possible input
-can be found in <code>r2rtf:::font_format()$type</code>. A letter that is repeated has no effect.</p></dd>
+<dd><p>Text format type. Defaults to <code>NULL</code> for normal text. Combine letters to combine
+formats, for example <code>"ub"</code> for bold and underlined text. To vary it by column or by line of
+text, use a character vector with one value per column or line, for example <code>c("i", "u", "ib")</code>.
+Valid letters are listed in <code>r2rtf:::font_format()$type</code>. Repeating a letter has no effect.</p></dd>
 
 
 <dt id="arg-text-font-size">text_font_size<a class="anchor" aria-label="anchor" href="#arg-text-font-size"></a></dt>
-<dd><p>Text font size.  To vary text font size by column or by line of text, use
-numeric vector with length of vector equal to number of columns or lines
-e.g. c(9,20,40).</p></dd>
+<dd><p>Text font size. To vary it by column or by line of text, use a numeric vector
+with one value per column or line, for example <code>c(9, 20, 40)</code>.</p></dd>
 
 
 <dt id="arg-text-color">text_color<a class="anchor" aria-label="anchor" href="#arg-text-color"></a></dt>
-<dd><p>Text color type. Default is NULL for black. To vary text color by column or by line of text,
-use character vector with length of vector equal to number of columns or lines
-e.g. c("white","red","blue"). All possible input can be found
-in <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">grDevices::colors()</a></code>, or <code>""</code> for no color.</p></dd>
+<dd><p>Text color. Defaults to <code>NULL</code> for black. To vary it by column or by line of text,
+use a character vector with one value per column or line, for example <code>c("white", "red", "blue")</code>.
+Valid values are listed in <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">grDevices::colors()</a></code>. Use <code>""</code> for no color.</p></dd>
 
 
 <dt id="arg-text-background-color">text_background_color<a class="anchor" aria-label="anchor" href="#arg-text-background-color"></a></dt>
-<dd><p>Text background color type. Default is NULL for white. To vary
-text color by column or by line of text, use character vector with length of vector
-equal to number of columns or lines e.g. c("white","red","blue").
-All possible input can be found in <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">grDevices::colors()</a></code>, or <code>""</code> for no color.</p></dd>
+<dd><p>Text background color. Defaults to <code>NULL</code> for white. To vary it by column
+or by line of text, use a character vector with one value per column or line, for example
+<code>c("white", "red", "blue")</code>. Valid values are listed in <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">grDevices::colors()</a></code>. Use <code>""</code> for no
+color.</p></dd>
 
 
 <dt id="arg-text-justification">text_justification<a class="anchor" aria-label="anchor" href="#arg-text-justification"></a></dt>
-<dd><p>Justification type for text. The default value is in the usage above.
-To vary text justification by column or by line of text, use character vector with
-length of vector equal to number of columns or lines e.g. c("c","l","r").
-All possible input can be found in <code>r2rtf:::justification()$type</code>.
-The type "d" is the same as "j" (justified). It does not align numbers
-at the decimal point.</p></dd>
+<dd><p>Justification type for text. To vary it by column or by line of text, use a
+character vector with one value per column or line, for example <code>c("c", "l", "r")</code>. Valid values
+are listed in <code>r2rtf:::justification()$type</code>. <code>"d"</code> behaves the same as <code>"j"</code> (justified) and
+does not align numbers on the decimal point.</p></dd>
 
 
 <dt id="arg-text-indent-first">text_indent_first<a class="anchor" aria-label="anchor" href="#arg-text-indent-first"></a></dt>
@@ -241,7 +228,7 @@ at the decimal point.</p></dd>
 
 
 <dt id="arg-text-space">text_space<a class="anchor" aria-label="anchor" href="#arg-text-space"></a></dt>
-<dd><p>Line space. All possible input are 1 (single, the default), 1.5, and 2 (double).</p></dd>
+<dd><p>Line spacing. Valid values are 1 (single, the default), 1.5, and 2 (double).</p></dd>
 
 
 <dt id="arg-text-space-before">text_space_before<a class="anchor" aria-label="anchor" href="#arg-text-space-before"></a></dt>
@@ -253,20 +240,9 @@ at the decimal point.</p></dd>
 
 
 <dt id="arg-text-convert">text_convert<a class="anchor" aria-label="anchor" href="#arg-text-convert"></a></dt>
-<dd><p>A logical value to convert LaTeX commands, such as <code>"\\alpha"</code> and
-<code>"\\bar{x}"</code>, and the shortcuts <code>^</code>, <code>_</code>, <code>&gt;=</code>, and <code>&lt;=</code>. If it is <code>FALSE</code>,
-a line break is displayed as a space. Only complete names of commands are
-converted, so write <code>"{\\dagger}a"</code> for a symbol before a letter. Units can
-follow the micro sign, as in <code>"\\mug/mL"</code>. RTF control words for characters,
-paragraphs, and table rows, such as <code>"\\line"</code>, are always used. Other backslashes
-and braces are displayed as they are, for example in the path <code>"C:\\data"</code>. Write
-<code>"\\\\"</code> in a string for a backslash before the name of a command or control
-word, as in <code>"C:\\\\in"</code>, or before a tilde or hyphen, because <code>"\\~"</code> and <code>"\\-"</code>
-are the RTF code of a space without line break and of an optional hyphen.
-If <code>text_convert</code> is <code>TRUE</code>, write <code>"\\_"</code> or <code>"\\^"</code> (for example, <code>"SITE\\_0011"</code>)
-for a literal underscore or caret. If it is <code>FALSE</code>, write them without a
-backslash, because <code>"\\_"</code> is the RTF code of a hyphen without line break then.
-The path <code>C:\_macros</code> is <code>"C:\\\\_macros"</code> in this case.</p></dd>
+<dd><p>Logical indicating whether to convert LaTeX commands (such as <code>"\\alpha"</code>) and the
+shortcuts <code>^</code>, <code>_</code>, <code>&gt;=</code>, and <code>&lt;=</code>. See the "Text conversion" section of <code><a href="rtf_body.html">rtf_body()</a></code> for details
+and escaping rules.</p></dd>
 
 
 <dt id="arg-as-table">as_table<a class="anchor" aria-label="anchor" href="#arg-as-table"></a></dt>
@@ -274,8 +250,8 @@ The path <code>C:\_macros</code> is <code>"C:\\\\_macros"</code> in this case.</
 
 
 <dt id="arg-text-hyphenation">text_hyphenation<a class="anchor" aria-label="anchor" href="#arg-text-hyphenation"></a></dt>
-<dd><p>A logical value to control whether display text linked with hyphenation. For a footnote or
-source, the default is FALSE in a table, and TRUE in a paragraph.</p></dd>
+<dd><p>Logical indicating whether to enable hyphenation. Defaults to <code>FALSE</code> when
+<code>as_table = TRUE</code> and <code>TRUE</code> otherwise.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -284,11 +260,12 @@ source, the default is FALSE in a table, and TRUE in a paragraph.</p></dd>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>All arguments for text and borders have one value, or one value for each line of the footnote.
-Any other number of values is an error. The lines are displayed in one table cell. If the
-lines have an indentation, or different values of an argument, each line is a row of the table.
-If <code>as_table = FALSE</code>, the lines are one paragraph. If they have different values of
-<code>text_justification</code>, an indentation, or a space, each line is a paragraph.</p>
+    <p>Arguments for text and borders take a single value or one value per line. Passing any other length
+raises an error.</p>
+<p>When <code>as_table = TRUE</code>, lines share one table cell unless they specify an indentation or differ in any
+argument, in which case each line becomes a separate row. When <code>as_table = FALSE</code>, lines form one
+paragraph unless they differ in <code>text_justification</code>, <code>text_hyphenation</code>, indentation, or spacing, in
+which case each line becomes its own paragraph.</p>
     </div>
     <div class="section level2">
     <h2 id="specification">Specification<a class="anchor" aria-label="anchor" href="#specification"></a></h2>

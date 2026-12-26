@@ -71,5 +71,6 @@
   : Format Parts of a Text
 - [`rtf_read_png()`](https://merck.github.io/r2rtf/reference/rtf_read_png.md)
   : Read PNG Figures into Binary Files
-- [`utf8Tortf()`](https://merck.github.io/r2rtf/reference/utf8Tortf.md)
-  : Convert a UTF-8 Encoded Character String to a RTF Encoded String
+- [`utf8_to_rtf()`](https://merck.github.io/r2rtf/reference/utf8_to_rtf.md)
+  [`utf8Tortf()`](https://merck.github.io/r2rtf/reference/utf8_to_rtf.md)
+  : Convert a UTF-8 Encoded Character String to an RTF Encoded String

@@ -108,12 +108,13 @@ The table body attributes are more complicated than page attributes.
 Take [`rtf_body()`](https://merck.github.io/r2rtf/reference/rtf_body.md)
 as an example, it meets the user’s need to take fully control of table
 appearance through parameters to customize table size, space, border
-type (e.g., single, double, dash, dot, etc.), color (e.g., 657 different
-colors named in `color()` function), line width, column width, row
-height, text format (e.g., bold, italics, strikethrough, underline and
-any combinations), font size, text color, alignment (e.g., left, right,
-center, justified), etc. Format control can be at the cell, row, column,
-or table level.
+type (for example, single, double, dash, or dot), color (657 different
+colors named in the
+[`colors()`](https://rdrr.io/r/grDevices/colors.html) function), line
+width, column width, row height, text format (bold, italics,
+strikethrough, underline, and any combinations), font size, text color,
+and alignment (left, right, center, or justified). Format control can be
+at the cell, row, column, or table level.
 
 With the help of functions `obj_rtf_text()` and `obj_rtf_border()`, it
 is straightforward to pass the user inputs to text/border attributes.
@@ -477,8 +478,8 @@ r2rtf:::font_type()
 #> 11           1
 ```
 
-Superscripts, subscripts, and LaTeX commands are translated to RTF code
-by the function `convert()`. For example:
+`convert()` translates superscripts, subscripts, and LaTeX commands to
+RTF code. For example:
 
 ``` r
 
@@ -486,9 +487,9 @@ r2rtf:::convert(c("x{^2}", "<=", "\\alpha"))
 #> [1] "x{\\super 2}"  "\\uc1\\u8804*" "\\uc1\\u945*"
 ```
 
-RTF control words for characters, paragraphs, and table rows, such as
-`\line`, can be used in text. All other backslashes and braces are
-displayed as they are:
+You can include RTF control words for characters, paragraphs, and table
+rows (such as `\line`) directly in text. All other backslashes and
+braces appear literally:
 
 ``` r
 

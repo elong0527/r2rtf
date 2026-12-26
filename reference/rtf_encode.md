@@ -20,12 +20,12 @@ rtf_encode(
 
 - tbl:
 
-  A data frame for table, a list of data frames for tables below each
-  other, or a list of binary string for figure. In a list of data
-  frames, a table without title and subline has those of the table
-  before it. The title and subline are displayed in each page, and above
-  each table with a different title or subline. `NULL` as a table gives
-  an empty document, with a warning.
+  A data frame for a table, a list of data frames for stacked tables, or
+  a list of binary strings for figures. In a list of data frames, a
+  table without a title and subline inherits them from the preceding
+  table. The title and subline appear on each page, and above each table
+  with a different title or subline. Passing `NULL` emits a warning and
+  returns an empty RTF document.
 
 - doc_type:
 
@@ -33,18 +33,18 @@ rtf_encode(
 
 - page_title:
 
-  A character of title displaying location. Possible values are "first",
-  "last" and "all".
+  Pages that display the title: `"all"` (default), `"first"`, or
+  `"last"`.
 
 - page_footnote:
 
-  A character of footnote displaying location. Possible values are
-  "first", "last" and "all".
+  Pages that display the footnote: `"last"` (default), `"first"`, or
+  `"all"`.
 
 - page_source:
 
-  A character of data source displaying location. Possible values are
-  "first", "last" and "all".
+  Pages that display the data source: `"last"` (default), `"first"`, or
+  `"all"`.
 
 - verbose:
 

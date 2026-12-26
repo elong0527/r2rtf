@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">r2rtf</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -78,40 +78,40 @@
 
 
 <dt id="arg-margin">margin<a class="anchor" aria-label="anchor" href="#arg-margin"></a></dt>
-<dd><p>A numeric vector of length 6 for page margin in inches. The value set left, right, top, bottom, header and footer
-margin in order. A margin can be 0. Default value depends on the page orientation and set by <code>r2rtf:::set_margin("wma", orientation)</code></p></dd>
+<dd><p>A numeric vector of length 6 for page margins in inches, in the order left, right, top,
+bottom, header, and footer. A margin can be 0. The default depends on the page orientation and is
+set by <code>r2rtf:::set_margin("wma", orientation)</code>.</p></dd>
 
 
 <dt id="arg-nrow">nrow<a class="anchor" aria-label="anchor" href="#arg-nrow"></a></dt>
-<dd><p>Number of rows in each page, including title, column header, footnote and source.
-Use <code>rows_per_page</code> in <code><a href="rtf_body.html">rtf_body()</a></code> to define the number of table body rows in each page.
-Then <code>nrow</code> does not define page breaks, and a warning is given if a page has more lines than <code>nrow</code>.</p></dd>
+<dd><p>Number of lines per page, including title, column header, footnote, and source. To control
+the number of table body rows per page, use <code>rows_per_page</code> in <code><a href="rtf_body.html">rtf_body()</a></code>. When set,
+<code>rows_per_page</code> overrides <code>nrow</code> for page breaks, and r2rtf warns if any page exceeds <code>nrow</code> lines.</p></dd>
 
 
 <dt id="arg-border-first">border_first<a class="anchor" aria-label="anchor" href="#arg-border-first"></a></dt>
-<dd><p>First top border type of the whole table.
-All possible input can be found in <code>r2rtf:::border_type()$name</code>.
-<code>NULL</code> keeps the top border of the first row, and <code>""</code> removes it.</p></dd>
+<dd><p>First top border type of the whole table. Valid values are listed in
+<code>r2rtf:::border_type()$name</code>. <code>NULL</code> keeps the top border of the first row, and <code>""</code> removes it.</p></dd>
 
 
 <dt id="arg-border-last">border_last<a class="anchor" aria-label="anchor" href="#arg-border-last"></a></dt>
-<dd><p>Last bottom border type of the whole table.
-All possible input can be found in <code>r2rtf:::border_type()$name</code>.
-<code>NULL</code> keeps the bottom border of the last row, and <code>""</code> removes it.</p></dd>
+<dd><p>Last bottom border type of the whole table. Valid values are listed in
+<code>r2rtf:::border_type()$name</code>. <code>NULL</code> keeps the bottom border of the last row, and <code>""</code> removes it.</p></dd>
 
 
 <dt id="arg-border-color-first">border_color_first<a class="anchor" aria-label="anchor" href="#arg-border-color-first"></a></dt>
-<dd><p>First top border color type of the whole table. Default is NULL for black.
-All possible input can be found in <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">grDevices::colors()</a></code>, or <code>""</code> for no color.</p></dd>
+<dd><p>First top border color of the whole table. Defaults to <code>NULL</code> for black. Valid
+values are listed in <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">grDevices::colors()</a></code>. Use <code>""</code> for no color.</p></dd>
 
 
 <dt id="arg-border-color-last">border_color_last<a class="anchor" aria-label="anchor" href="#arg-border-color-last"></a></dt>
-<dd><p>Last bottom border color type of the whole table. Default is NULL for black.
-All possible input can be found in <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">grDevices::colors()</a></code>, or <code>""</code> for no color.</p></dd>
+<dd><p>Last bottom border color of the whole table. Defaults to <code>NULL</code> for black. Valid
+values are listed in <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">grDevices::colors()</a></code>. Use <code>""</code> for no color.</p></dd>
 
 
 <dt id="arg-col-width">col_width<a class="anchor" aria-label="anchor" href="#arg-col-width"></a></dt>
-<dd><p>A numeric value of total column width in inch. Default is <code>width - ifelse(orientation == "portrait", 2.25, 2.5)</code></p></dd>
+<dd><p>A numeric value of total column width in inches. Default is
+<code>width - ifelse(orientation == "portrait", 2.25, 2.5)</code>.</p></dd>
 
 
 <dt id="arg-use-color">use_color<a class="anchor" aria-label="anchor" href="#arg-use-color"></a></dt>
@@ -119,7 +119,8 @@ All possible input can be found in <code><a href="https://rdrr.io/r/grDevices/co
 
 
 <dt id="arg-use-i-n">use_i18n<a class="anchor" aria-label="anchor" href="#arg-use-i-n"></a></dt>
-<dd><p>A logical value to enable internationalization fonts (e.g., SimSun for Chinese). Default is FALSE.</p></dd>
+<dd><p>A logical value to enable internationalization fonts (for example, SimSun for Chinese).
+Default is <code>FALSE</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">

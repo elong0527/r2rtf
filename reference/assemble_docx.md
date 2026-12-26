@@ -1,8 +1,8 @@
 # Assemble Multiple RTF Table Listing and Figure Into One Word Document
 
 The function assemble multiple RTF table, listing, and figures into one
-document as Microsoft Word (i.e., `docx`). Each file is a section with
-its own page size.
+Microsoft Word (`.docx`) document. Each file is a section with its own
+page size.
 
 ## Usage
 
@@ -14,7 +14,7 @@ assemble_docx(input, output, landscape = FALSE)
 
 - input:
 
-  Character vector of file path. All files must exist.
+  Character vector of file path.
 
 - output:
 
@@ -22,9 +22,9 @@ assemble_docx(input, output, landscape = FALSE)
 
 - landscape:
 
-  Logical vector to determine page direction, with one value or one
-  value for each file. If a file has the other direction, the width and
-  height of its page are swapped.
+  Logical vector specifying page orientation (one value, or one per
+  file). When a file's orientation differs from `landscape`, its page
+  width and height are swapped.
 
 ## Value
 

@@ -16,7 +16,7 @@ write_pdf(rtf, file)
 
   The RTF code from
   [`rtf_encode()`](https://merck.github.io/r2rtf/reference/rtf_encode.md),
-  or the lines of an RTF file. Other text is an error.
+  or the lines of an RTF file. Non-RTF input raises an error.
 
 - file:
 
@@ -31,9 +31,9 @@ The path of the file, invisibly.
 This function requires LibreOffice to be installed on the system. The
 function uses the internal `rtf_convert_format()` function to perform
 the conversion from RTF to PDF format. If LibreOffice is not found, set
-its path with `options(r2rtf.libreoffice = )`.
+its path with `options(r2rtf.libreoffice = "/path/to/soffice")`.
 
-Currently only Unix/Linux/macOS systems are supported.
+Supported on Unix, Linux, and macOS only.
 
 ## Specification
 

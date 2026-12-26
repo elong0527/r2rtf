@@ -55,211 +55,204 @@ rtf_body(
 
 - tbl:
 
-  A data frame. The columns are displayed as text. A column that is a
-  list, a data frame, or a matrix with several columns is an error.
-  Convert it to text first.
+  A data frame. Columns are displayed as text. List, data frame, and
+  multi-column matrix columns raise an error. Convert them to character
+  first.
 
 - col_rel_width:
 
-  Column relative width in a vector e.g. c(2,1,1) refers to 2:1:1. A
-  single value is used for all columns. The width of columns in
-  `subline_by` and `page_by` can be left out. If the width of a
-  `page_by` column is 0, the row above each group with its value is not
-  displayed (if `pageby_row = "column"`), and the groups do not change.
-  Default is NULL for equal column width.
+  Relative column widths, for example `c(2, 1, 1)` for 2:1:1. A single
+  value applies to all columns. Defaults to equal widths. You can omit
+  the widths of `subline_by` and `page_by` columns. If
+  `pageby_row = "column"`, a width of 0 hides the section header rows of
+  a `page_by` column without changing its groups.
 
 - as_colheader:
 
-  A boolean value to indicate whether to add default column header to
-  the table. Default is TRUE to use data frame column names as column
-  header, if there is no column header from
-  [`rtf_colheader()`](https://merck.github.io/r2rtf/reference/rtf_colheader.md).
+  Logical indicating whether to use the column names as the column
+  header when
+  [`rtf_colheader()`](https://merck.github.io/r2rtf/reference/rtf_colheader.md)
+  does not define one. Default is `TRUE`.
 
 - border_left:
 
-  Left border type. To vary left border by column or by line of a
-  footnote or source, use character vector with length of vector equal
-  to number of columns or lines e.g. c("single","single","single"). All
-  possible input can be found in `r2rtf:::border_type()$name`. The names
-  "dotted", "dashed", "small-dash", "dash-dotted", and "dash-dot-dotted"
-  of the Python package rtflite are also accepted. LibreOffice 24.2,
-  which
+  Left border type. To vary it by column, or by line of a footnote or
+  source, use a character vector with one value per column or line, for
+  example `c("single", "single", "single")`. Valid values are listed in
+  `r2rtf:::border_type()$name`. The rtflite names `"dotted"`,
+  `"dashed"`, `"small-dash"`, `"dash-dotted"`, and `"dash-dot-dotted"`
+  are also accepted. LibreOffice does not render `"thick"`, `"triple"`,
+  `"wavy"`, `"double-wavy"`, `"striped"`, or `"frame"` borders
+  (affecting
   [`write_docx()`](https://merck.github.io/r2rtf/reference/write_docx.md),
   [`write_html()`](https://merck.github.io/r2rtf/reference/write_html.md),
   and
-  [`write_pdf()`](https://merck.github.io/r2rtf/reference/write_pdf.md)
-  use, does not display "thick", "triple", "wavy", "double-wavy",
-  "striped", and "frame".
+  [`write_pdf()`](https://merck.github.io/r2rtf/reference/write_pdf.md)).
 
 - border_right:
 
-  Right border type. To vary right border by column or by line of a
-  footnote or source, use character vector with length of vector equal
-  to number of columns or lines e.g. c("single","single","single"). All
-  possible input can be found in `r2rtf:::border_type()$name`.
+  Right border type. To vary it by column, or by line of a footnote or
+  source, use a character vector with one value per column or line, for
+  example `c("single", "single", "single")`. Valid values are listed in
+  `r2rtf:::border_type()$name`.
 
 - border_top:
 
-  Top border type. To vary top border by column or by line of a footnote
-  or source, use character vector with length of vector equal to number
-  of columns or lines e.g. c("single","single","single"). If it is the
-  first row in a table for this page, the top border is set to "double"
-  otherwise the border is set to "single". All possible input can be
-  found in `r2rtf:::border_type()$name`.
+  Top border type. To vary it by column, or by line of a footnote or
+  source, use a character vector with one value per column or line, for
+  example `c("single", "single", "single")`. Valid values are listed in
+  `r2rtf:::border_type()$name`. If it is the first row in a table for
+  this page, the top border is set to `"double"`. Otherwise, the border
+  is set to `"single"`.
 
 - border_bottom:
 
-  Bottom border type. To vary bottom border by column or by line of a
-  footnote or source, use character vector with length of vector equal
-  to number of columns or lines e.g. c("single","single","single"). All
-  possible input can be found in `r2rtf:::border_type()$name`.
+  Bottom border type. To vary it by column, or by line of a footnote or
+  source, use a character vector with one value per column or line, for
+  example `c("single", "single", "single")`. Valid values are listed in
+  `r2rtf:::border_type()$name`.
 
 - border_first:
 
-  Top border type of the first row of the table body in each page.
-  `NULL` is the same as `border_top`. If there is no column header, the
-  first row of the table has `border_first` of
+  Top border type of the first table body row on each page. `NULL` uses
+  `border_top`. Without a column header, the first row of the table uses
+  `border_first` of
   [`rtf_page()`](https://merck.github.io/r2rtf/reference/rtf_page.md).
-  All possible input can be found in `r2rtf:::border_type()$name`.
+  Valid values are listed in `r2rtf:::border_type()$name`.
 
 - border_last:
 
-  Bottom border type of the last row of the table body in each page.
-  `NULL` is the same as `border_bottom`. The last row of the table has
-  `border_last` of
+  Bottom border type of the last table body row on each page. `NULL`
+  uses `border_bottom`. The last row of the table uses `border_last` of
   [`rtf_page()`](https://merck.github.io/r2rtf/reference/rtf_page.md),
-  unless a footnote or source is displayed below it as a table. All
-  possible input can be found in `r2rtf:::border_type()$name`.
+  unless a footnote or source is displayed below it as a table. Valid
+  values are listed in `r2rtf:::border_type()$name`.
 
 - border_color_left:
 
-  Left border color type. Default is NULL for black. To vary left border
-  color by column or by line of a footnote or source, use character
-  vector with length of vector equal to number of columns or lines e.g.
-  c("white","red","blue"). All possible input can be found in
-  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html), or
+  Left border color. Defaults to `NULL` for black. To vary it by column,
+  or by line of a footnote or source, use a character vector with one
+  value per column or line, for example `c("white", "red", "blue")`.
+  Valid values are listed in
+  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html). Use
   `""` for no color.
 
 - border_color_right:
 
-  Right border color type. Default is NULL for black. To vary right
-  border color by column or by line of a footnote or source, use
-  character vector with length of vector equal to number of columns or
-  lines e.g. c("white","red","blue"). All possible input can be found in
-  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html), or
+  Right border color. Defaults to `NULL` for black. To vary it by
+  column, or by line of a footnote or source, use a character vector
+  with one value per column or line, for example
+  `c("white", "red", "blue")`. Valid values are listed in
+  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html). Use
   `""` for no color.
 
 - border_color_top:
 
-  Top border color type. Default is NULL for black. To vary top border
-  color by column or by line of a footnote or source, use character
-  vector with length of vector equal to number of columns or lines e.g.
-  c("white","red","blue"). All possible input can be found in
-  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html), or
+  Top border color. Defaults to `NULL` for black. To vary it by column,
+  or by line of a footnote or source, use a character vector with one
+  value per column or line, for example `c("white", "red", "blue")`.
+  Valid values are listed in
+  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html). Use
   `""` for no color.
 
 - border_color_bottom:
 
-  Bottom border color type. Default is NULL for black. To vary bottom
-  border color by column or by line of a footnote or source, use
-  character vector with length of vector equal to number of columns or
-  lines e.g. c("white","red","blue"). All possible input can be found in
-  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html), or
+  Bottom border color. Defaults to `NULL` for black. To vary it by
+  column, or by line of a footnote or source, use a character vector
+  with one value per column or line, for example
+  `c("white", "red", "blue")`. Valid values are listed in
+  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html). Use
   `""` for no color.
 
 - border_color_first:
 
-  First top border color type of the whole table. Default is NULL for
-  black. All possible input can be found in
-  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html), or
+  First top border color of the whole table. Defaults to `NULL` for
+  black. Valid values are listed in
+  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html). Use
   `""` for no color.
 
 - border_color_last:
 
-  Last bottom border color type of the whole table. Default is NULL for
-  black. All possible input can be found in
-  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html), or
+  Last bottom border color of the whole table. Defaults to `NULL` for
+  black. Valid values are listed in
+  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html). Use
   `""` for no color.
 
 - border_width:
 
-  Border width in twips. Default is 15 for 0.0104 inch.
+  Border width in twips. Default is 15 (0.0104 inches).
 
 - cell_height:
 
-  Space between the text of neighboring cells in inches, with one half
-  on each side of a cell. Default is 0.15 for 0.15 inch. It is not the
-  height of the row, which is defined by its text. Use
-  `text_space_before` and `text_space_after` for higher rows, and
-  `cell_nrow`, because page breaks do not count this space.
+  Horizontal cell padding in inches (half on each side). Default is
+  0.15. Row height is determined by text content. To make rows taller,
+  adjust `text_space_before` and `text_space_after`, and set `cell_nrow`
+  if needed for pagination.
 
 - cell_justification:
 
-  Justification type for cell. All possible input are "l", "c", and "r".
+  Justification type for cell. Valid values are `"l"`, `"c"`, and `"r"`.
 
 - cell_vertical_justification:
 
-  Vertical justification type for cell. All possible input can be found
-  in `r2rtf:::vertical_justification()$type`. The name "center" is the
-  same as "middle".
+  Vertical justification type for cell. Valid values are listed in
+  `r2rtf:::vertical_justification()$type`. `"center"` is the same as
+  `"middle"`.
 
 - cell_nrow:
 
-  The number of lines of each row, or of the footnote or source, that is
-  used to define page breaks. Default is NULL for the number of lines
-  calculated from the width of the text. The lines of `page_by` labels
-  are always calculated.
+  Number of lines per row (or for the footnote or source) used for
+  page-break calculations. Defaults to `NULL` to estimate line counts
+  from text width. Line counts of `page_by` labels are always estimated.
 
 - text_font:
 
-  Text font type. Default is 1 for Times New Roman. To vary text font
-  type by column or by line of text, use numeric vector with length of
-  vector equal to number of columns or lines e.g. c(1,2,3).All possible
-  input can be found in `r2rtf:::font_type()$type`. The width of text,
-  which is used for page breaks, is measured with Times New Roman for
-  Calibri, Symbol, and SimSun, and with Arial for Helvetica, Georgia,
-  and Cambria.
+  Text font type. Default is 1 for Times New Roman. To vary it by column
+  or by line of text, use a numeric vector with one value per column or
+  line, for example `c(1, 2, 3)`. Valid values are listed in
+  `r2rtf:::font_type()$type`. For page-break calculations, r2rtf
+  approximates text width using Times New Roman metrics for Calibri,
+  Symbol, and SimSun, and Arial metrics for Helvetica, Georgia, and
+  Cambria.
 
 - text_format:
 
-  Text format type. Default is NULL for normal. Combination of format
-  type are permitted as input for e.g. "ub" for bold and underlined
-  text. To vary text format by column or by line of text, use character
-  vector with length of vector equal to number of columns or lines e.g.
-  c("i","u","ib"). All possible input can be found in
-  `r2rtf:::font_format()$type`. A letter that is repeated has no effect.
+  Text format type. Defaults to `NULL` for normal text. Combine letters
+  to combine formats, for example `"ub"` for bold and underlined text.
+  To vary it by column or by line of text, use a character vector with
+  one value per column or line, for example `c("i", "u", "ib")`. Valid
+  letters are listed in `r2rtf:::font_format()$type`. Repeating a letter
+  has no effect.
 
 - text_font_size:
 
-  Text font size. To vary text font size by column or by line of text,
-  use numeric vector with length of vector equal to number of columns or
-  lines e.g. c(9,20,40).
+  Text font size. To vary it by column or by line of text, use a numeric
+  vector with one value per column or line, for example `c(9, 20, 40)`.
 
 - text_color:
 
-  Text color type. Default is NULL for black. To vary text color by
-  column or by line of text, use character vector with length of vector
-  equal to number of columns or lines e.g. c("white","red","blue"). All
-  possible input can be found in
-  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html), or
-  `""` for no color.
+  Text color. Defaults to `NULL` for black. To vary it by column or by
+  line of text, use a character vector with one value per column or
+  line, for example `c("white", "red", "blue")`. Valid values are listed
+  in [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html).
+  Use `""` for no color.
 
 - text_background_color:
 
-  Text background color type. Default is NULL for white. To vary text
-  color by column or by line of text, use character vector with length
-  of vector equal to number of columns or lines e.g.
-  c("white","red","blue"). All possible input can be found in
-  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html), or
+  Text background color. Defaults to `NULL` for white. To vary it by
+  column or by line of text, use a character vector with one value per
+  column or line, for example `c("white", "red", "blue")`. Valid values
+  are listed in
+  [`grDevices::colors()`](https://rdrr.io/r/grDevices/colors.html). Use
   `""` for no color.
 
 - text_justification:
 
-  Justification type for text. Default is NULL for center justification,
-  and left justification for the columns in `page_by` and `subline_by`.
-  To vary text justification by column, use character vector with length
-  of vector equal to number of columns e.g. c("c","l","r"). All possible
-  input can be found in `r2rtf:::justification()$type`.
+  Justification type for text. Defaults to `NULL` for left justification
+  of `page_by` and `subline_by` columns and center justification of all
+  other columns. To vary it by column, use a character vector with one
+  value per column, for example `c("c", "l", "r")`. Valid values are
+  listed in `r2rtf:::justification()$type`.
 
 - text_indent_first:
 
@@ -275,7 +268,7 @@ rtf_body(
 
 - text_space:
 
-  Line space. All possible input are 1 (single, the default), 1.5, and 2
+  Line spacing. Valid values are 1 (single, the default), 1.5, and 2
   (double).
 
 - text_space_before:
@@ -288,22 +281,9 @@ rtf_body(
 
 - text_convert:
 
-  A logical value to convert LaTeX commands, such as `"\\alpha"` and
-  `"\\bar{x}"`, and the shortcuts `^`, `_`, `>=`, and `<=`. If it is
-  `FALSE`, a line break is displayed as a space. Only complete names of
-  commands are converted, so write `"{\\dagger}a"` for a symbol before a
-  letter. Units can follow the micro sign, as in `"\\mug/mL"`. RTF
-  control words for characters, paragraphs, and table rows, such as
-  `"\\line"`, are always used. Other backslashes and braces are
-  displayed as they are, for example in the path `"C:\\data"`. Write
-  `"\\\\"` in a string for a backslash before the name of a command or
-  control word, as in `"C:\\\\in"`, or before a tilde or hyphen, because
-  `"\\~"` and `"\\-"` are the RTF code of a space without line break and
-  of an optional hyphen. If `text_convert` is `TRUE`, write `"\\_"` or
-  `"\\^"` (for example, `"SITE\\_0011"`) for a literal underscore or
-  caret. If it is `FALSE`, write them without a backslash, because
-  `"\\_"` is the RTF code of a hyphen without line break then. The path
-  `C:\_macros` is `"C:\\\\_macros"` in this case.
+  Logical indicating whether to convert LaTeX commands (such as
+  `"\\alpha"`) and the shortcuts `^`, `_`, `>=`, and `<=`. See the "Text
+  conversion" section of `rtf_body()` for details and escaping rules.
 
 - group_by:
 
@@ -316,26 +296,26 @@ rtf_body(
 - new_page:
 
   A boolean value to indicate whether to separate grouped table into
-  pages by sections. Default is FALSE.
+  pages by sections. Default is `FALSE`.
 
 - pageby_header:
 
-  A boolean value to display `pageby` header at the beginning of each
-  page. Default is `TRUE`. If the value is `FALSE`, the `pageby` header
-  is displayed in the first page of the `pageby` group. The special
-  `pageby` value `"-----"` is to avoid displaying a `pageby` header for
-  this group. It can be used in each variable of `page_by`, and in
-  groups that are not next to each other. If `pageby_row = "first_row"`,
-  the first record of the group stays in the table body.
+  Logical indicating whether to repeat `page_by` section header rows at
+  the top of each page. Default is `TRUE`. If `FALSE`, they appear only
+  on the first page of each group. The special `page_by` value `"-----"`
+  hides the section header row of its group. You can use it in any
+  `page_by` variable, and in groups that are not adjacent. If
+  `pageby_row = "first_row"`, the first record of such a group stays in
+  the table body.
 
 - pageby_row:
 
-  The row that starts each section of `page_by`. Possible input are
-  `"column"` for a row with the value of the `page_by` variable, or
+  The row that starts each `page_by` section. Valid values are
+  `"column"` for a row with the value of the `page_by` variable, and
   `"first_row"` for the first record of the section, with the columns of
-  the table. If a record is the first one for several `page_by`
-  variables, it is displayed once. It is repeated in the next pages of
-  the outermost section that it starts.
+  the table. If a record comes first for several `page_by` variables, it
+  is displayed once. That row repeats on subsequent pages of the
+  outermost section that it starts.
 
 - subline_by:
 
@@ -343,30 +323,29 @@ rtf_body(
 
 - last_row:
 
-  Deprecated, this argument has no effect. A boolean value to indicate
-  whether the table contains the last row of the final table.
+  Deprecated. This argument has no effect.
 
 - rows_per_page:
 
-  A numeric vector of the number of table body rows in each page. For
-  example, `c(5, 6)` displays the first 5 rows in page 1 and the next 6
-  rows in page 2. The last value is used for all remaining pages. A page
-  also ends at the end of a section if `new_page = TRUE` or `subline_by`
-  is used. Section rows of `page_by` are not counted, including the
-  first row of each section if `pageby_row = "first_row"`. Default is
-  NULL to define pages by `nrow` in
+  Number of table body rows per page. For example, `c(5, 6)` displays
+  the first 5 rows on page 1 and the next 6 rows on page 2. The last
+  value applies to all remaining pages. Defaults to `NULL` to define
+  pages by `nrow` in
   [`rtf_page()`](https://merck.github.io/r2rtf/reference/rtf_page.md).
-  If the value is not NULL, `nrow` does not split pages, and there is a
-  warning for pages with more lines than `nrow`. In a list of tables, it
-  can only be used if one table is displayed. Tables without rows and
-  column header are not displayed.
+  Otherwise, `nrow` does not split pages, and r2rtf warns if any page
+  exceeds `nrow` lines.
+
+  A page also ends at the end of a section if `new_page = TRUE` or
+  `subline_by` is used. Section header rows of `page_by` are not
+  counted, including the first row of each section if
+  `pageby_row = "first_row"`. A list of tables can use this argument
+  only if one table is displayed.
 
 - text_hyphenation:
 
-  A logical value to control whether display text linked with
-  hyphenation. Default is FALSE. To vary it by column, use a logical
-  vector with one value for each column. The text of `subline_by` always
-  has hyphenation.
+  Logical indicating whether to enable hyphenation. Default is `FALSE`.
+  To vary it by column, use a logical vector with one value per column.
+  Text of `subline_by` is always hyphenated.
 
 ## Value
 
@@ -374,20 +353,44 @@ the same data frame `tbl` with additional attributes for table body
 
 ## Details
 
-A table without rows has one page with the column header, title,
+A zero-row data frame renders as one page with the column header, title,
 footnote, and source.
 
-Values that are changed after `rtf_body()`, for example with
+Values changed after `rtf_body()`, for example with
 `tbl$n[1] <- "11 (*)"`, are displayed. Add or remove rows and columns
-before `rtf_body()`.
+before calling `rtf_body()`.
 
-All arguments for text and borders of cells have one value, one value
-for each column of `tbl`, or one value for each cell. The values for
-each cell are a matrix with the dimension of `tbl`, or a vector in the
-order of the rows. The columns in `page_by`, `subline_by`, and
-`group_by` also need a value. `cell_height` and `cell_justification`
-have one value, or one value for each row, and `text_space` has one
-value. Any other number of values is an error.
+Arguments for text and cell borders take a single value, one value per
+column of `tbl`, or one value per cell (a matrix with the dimensions of
+`tbl`, or a vector in row order). Columns in `page_by`, `subline_by`,
+and `group_by` also need a value. `cell_height` and `cell_justification`
+take a single value or one value per row, and `text_space` takes a
+single value. Passing any other length raises an error.
+
+## Text conversion
+
+If `text_convert = TRUE`, r2rtf converts LaTeX commands and the
+shortcuts `^`, `_`, `>=`, and `<=`. If `text_convert = FALSE`, they
+appear literally, and line breaks become spaces.
+
+- Only complete command names are converted. Use braces for a symbol
+  before a letter, as in `"{\\dagger}a"`. Units can follow the micro
+  sign, as in `"\\mug/mL"`.
+
+- RTF control words for characters, paragraphs, and table rows, such as
+  `"\\line"`, always take effect.
+
+- All other backslashes and braces appear literally, as in the path
+  `"C:\\data"`.
+
+- To display a backslash before a command name, control word, tilde, or
+  hyphen, write `"\\\\"`, as in `"C:\\\\in"`. Otherwise, `"\\~"` is a
+  non-breaking space and `"\\-"` is a soft hyphen.
+
+- To display an underscore or caret, write `"\\_"` or `"\\^"` (for
+  example, `"SITE\\_0011"`) if `text_convert = TRUE`. If
+  `text_convert = FALSE`, omit the backslash, because `"\\_"` is a
+  non-breaking hyphen.
 
 ## Specification
 
@@ -637,7 +640,7 @@ r2rtf_tbl1 %>%
 #> 
 #> 
 
-# Display the first 2 rows in page 1 and the next 4 rows in page 2
+# Display the first 2 rows on page 1 and the next 4 rows on page 2
 r2rtf_tbl1[1:6, ] %>%
   rtf_body(rows_per_page = c(2, 4)) %>%
   rtf_encode() %>%

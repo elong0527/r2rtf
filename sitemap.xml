@@ -1,7 +1,6 @@
 <urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
 <url><loc>https://merck.github.io/r2rtf/404.html</loc></url>
 <url><loc>https://merck.github.io/r2rtf/AGENTS.html</loc></url>
-<url><loc>https://merck.github.io/r2rtf/CLAUDE.html</loc></url>
 <url><loc>https://merck.github.io/r2rtf/KNOWN_DIFFERENCES.html</loc></url>
 <url><loc>https://merck.github.io/r2rtf/LICENSE-text.html</loc></url>
 <url><loc>https://merck.github.io/r2rtf/articles/design-pattern.html</loc></url>
@@ -99,7 +98,7 @@
 <url><loc>https://merck.github.io/r2rtf/reference/rtf_source.html</loc></url>
 <url><loc>https://merck.github.io/r2rtf/reference/rtf_subline.html</loc></url>
 <url><loc>https://merck.github.io/r2rtf/reference/rtf_title.html</loc></url>
-<url><loc>https://merck.github.io/r2rtf/reference/utf8Tortf.html</loc></url>
+<url><loc>https://merck.github.io/r2rtf/reference/utf8_to_rtf.html</loc></url>
 <url><loc>https://merck.github.io/r2rtf/reference/write_docx.html</loc></url>
 <url><loc>https://merck.github.io/r2rtf/reference/write_html.html</loc></url>
 <url><loc>https://merck.github.io/r2rtf/reference/write_pdf.html</loc></url>

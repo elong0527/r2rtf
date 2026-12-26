@@ -14,7 +14,7 @@ write_rtf(rtf, file)
 
   The RTF code from
   [`rtf_encode()`](https://merck.github.io/r2rtf/reference/rtf_encode.md),
-  or the lines of an RTF file. Other text is an error.
+  or the lines of an RTF file. Non-RTF input raises an error.
 
 - file:
 

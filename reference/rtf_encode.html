@@ -9,7 +9,7 @@ to an RTF file."><meta property="og:image" content="https://merck.github.io/r2rt
 
     <a class="navbar-brand me-2" href="../index.html">r2rtf</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -58,10 +58,10 @@ to an RTF file.</p>
 
 
 <dl><dt id="arg-tbl">tbl<a class="anchor" aria-label="anchor" href="#arg-tbl"></a></dt>
-<dd><p>A data frame for table, a list of data frames for tables below each other, or a list of
-binary string for figure. In a list of data frames, a table without title and subline has those of the table
-before it. The title and subline are displayed in each page, and above each table with a different title or
-subline. <code>NULL</code> as a table gives an empty document, with a warning.</p></dd>
+<dd><p>A data frame for a table, a list of data frames for stacked tables, or a list of binary
+strings for figures. In a list of data frames, a table without a title and subline inherits them
+from the preceding table. The title and subline appear on each page, and above each table with a
+different title or subline. Passing <code>NULL</code> emits a warning and returns an empty RTF document.</p></dd>
 
 
 <dt id="arg-doc-type">doc_type<a class="anchor" aria-label="anchor" href="#arg-doc-type"></a></dt>
@@ -69,18 +69,15 @@ subline. <code>NULL</code> as a table gives an empty document, with a warning.</
 
 
 <dt id="arg-page-title">page_title<a class="anchor" aria-label="anchor" href="#arg-page-title"></a></dt>
-<dd><p>A character of title displaying location.
-Possible values are "first", "last" and "all".</p></dd>
+<dd><p>Pages that display the title: <code>"all"</code> (default), <code>"first"</code>, or <code>"last"</code>.</p></dd>
 
 
 <dt id="arg-page-footnote">page_footnote<a class="anchor" aria-label="anchor" href="#arg-page-footnote"></a></dt>
-<dd><p>A character of footnote displaying location.
-Possible values are "first", "last" and "all".</p></dd>
+<dd><p>Pages that display the footnote: <code>"last"</code> (default), <code>"first"</code>, or <code>"all"</code>.</p></dd>
 
 
 <dt id="arg-page-source">page_source<a class="anchor" aria-label="anchor" href="#arg-page-source"></a></dt>
-<dd><p>A character of data source displaying location.
-Possible values are "first", "last" and "all".</p></dd>
+<dd><p>Pages that display the data source: <code>"last"</code> (default), <code>"first"</code>, or <code>"all"</code>.</p></dd>
 
 
 <dt id="arg-verbose">verbose<a class="anchor" aria-label="anchor" href="#arg-verbose"></a></dt>
