@@ -1,6 +1,6 @@
 Package: r2rtf
 Title: Easily Create Production-Ready Rich Text Format (RTF) Tables and Figures
-Version: 1.4.0
+Version: 2.0.0
 Authors@R: c(
     person("Yilong", "Zhang", role = "aut"),
     person("Siruo", "Wang", role = "aut"),
@@ -46,7 +46,7 @@ Suggests:
     magrittr,
     officer,
     rmarkdown,
-    testthat (>= 3.1.7),
+    testthat,
     tidyr,
     xml2
 Config/testthat/edition: 3

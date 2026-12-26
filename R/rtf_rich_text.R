@@ -19,13 +19,13 @@
 #'
 #' The tag in `{.tag text}` defines the format of the text in the braces. The result can be
 #' used for all text of a table, for example for values of the data frame, column headers,
-#' titles, and footnotes. The colors are displayed without a color argument of the component.
+#' titles, and footnotes. Colors defined in `theme` are added to the document's color table
+#' automatically.
 #'
 #' A tag starts with a dot and a letter, and can have letters, digits, `_`, and `-`. There
-#' must be a space after it. Tags can be nested. If a text has a tag, each brace must have a
-#' closing brace. Write `\\{` or `\\}` in a string to display a brace that has none, and for
-#' braces directly after a tag, as in `{.emph \\{1, 2\\}}`. Without the backslashes, they
-#' are a part of the format, and are not displayed.
+#' must be a space after it. Tags can be nested. If a text has a tag, all braces must be balanced.
+#' Escape a literal unmatched brace, or literal braces directly after a tag, as `\\{` or `\\}` (for
+#' example, `{.emph \\{1, 2\\}}`). Unescaped braces act as formatting delimiters.
 #'
 #' A tag must end in the same cell. In [rtf_colheader()], write a tag for each cell, as in
 #' `{.strong A} | {.strong B}`, and not `{.strong A | B}`.
@@ -39,8 +39,8 @@
 #' @param theme A named list with the styles of tags. They are added to the default tags
 #'   `.emph` (italic) and `.strong` (bold), and replace a default tag with the same name.
 #'   Each style is a named list with any of `font`, `font_size`, `format`, `color`, and
-#'   `background_color`. The values are those of the `text_*` arguments of [rtf_body()].
-#'   Other attributes are those of the text around the tag, for example of the table cell.
+#'   `background_color`. Values match the corresponding `text_*` arguments of [rtf_body()].
+#'   Unspecified attributes inherit from the surrounding text, such as the table cell.
 #'
 #' @return A character vector of the same length as `text`, with RTF control words instead of
 #'   the tags.
@@ -116,8 +116,7 @@ rtf_style <- function(style, name) {
   style <- as.list(style)
   attribute <- names(style)
   if (length(attribute) != length(style) || anyDuplicated(attribute) || any(attribute %in% c("", NA))) {
-    stop("`", name, "` must be a list with a different name for each value, such as ",
-      "`list(format = \"b\")`",
+    stop("`", name, "` must be a list with unique, non-empty names, such as `list(format = \"b\")`",
       call. = FALSE
     )
   }
@@ -174,7 +173,7 @@ rtf_style <- function(style, name) {
       paste0("\\chshdng0", "\\chcbpat", background_color, "\\cb", background_color)
     }
   )
-  # A control word without effect separates the text from a command before the tag
+  # A no-op control word separates the text from any preceding control word
   if (length(code) == 0) code <- "\\uc1"
 
   paste(code, collapse = "")

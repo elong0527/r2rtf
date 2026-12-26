@@ -432,8 +432,8 @@ test_that("Test pagenumber_hardcoding survives without extra spaces", {
   expect_false(grepl("\\\\pgnhardcoding", encoded$body, fixed = TRUE))
 })
 
-test_that("a table without rows displays its column header, title, footnote, and source", {
-  skip_on_cran() # Many combinations, which need several seconds
+test_that("a zero-row table displays its column header, title, footnote, and source", {
+  skip_on_cran() # Many combinations that need several seconds
 
   tbl <- data.frame(g = "G", id = "1", x = "a", stringsAsFactors = FALSE)
   # RTF code of the table rows, without the row of data

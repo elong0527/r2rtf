@@ -172,7 +172,7 @@ as_rtf_pageby <- function(tbl) {
     cell_tbl <- update_border_color(cell_tbl, "bottom", "last", page_dict_last$index)
   }
 
-  # The border of the page is not displayed if the page by row is repeated in other pages
+  # The border of the page is not displayed if the page by row is repeated on subsequent pages
   first_label <- NULL
   if (border_page) {
     first_border <- function(x) {

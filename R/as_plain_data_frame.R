@@ -1,4 +1,4 @@
-#    Copyright (c) 2022 Merck & Co., Inc., Rahway, NJ, USA and its affiliates. All rights reserved.
+#    Copyright (c) 2026 Merck & Co., Inc., Rahway, NJ, USA and its affiliates. All rights reserved.
 #
 #    This file is part of the r2rtf program.
 #
@@ -15,10 +15,10 @@
 #    You should have received a copy of the GNU General Public License
 #    along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-#' Convert a Table to a Data Frame Without the Classes of tibble and dplyr
+#' Convert a Table to a Plain Data Frame
 #'
-#' The attributes of the `rtf_*()` functions are kept. The `as.data.frame()` method for a table from
-#' `dplyr::group_by()` would remove them.
+#' Unlike the `as.data.frame()` method for a table from `dplyr::group_by()`, this keeps the attributes
+#' of the `rtf_*()` functions.
 #'
 #' @param tbl A data frame, or an object of a subclass, such as a tibble.
 #'
@@ -33,8 +33,9 @@ as_plain_data_frame <- function(tbl) {
 
 #' Remove the Class of a Tibble
 #'
-#' For a tibble, `tbl[, i]` is a table with one column, and not a vector. `as.character()` of this
-#' table is R code. Other subclasses of a data frame, such as a data.table, are not changed.
+#' For a tibble, `tbl[, i]` returns a one-column tibble rather than a vector, so `as.character()`
+#' produces deparsed R code instead of column values. Other subclasses of a data frame, such as a
+#' data.table, are not changed.
 #'
 #' @param tbl A data frame.
 #'

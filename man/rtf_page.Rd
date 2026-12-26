@@ -29,32 +29,33 @@ rtf_page(
 
 \item{height}{A numeric value of page height in inches.}
 
-\item{margin}{A numeric vector of length 6 for page margin in inches. The value set left, right, top, bottom, header and footer
-margin in order. A margin can be 0. Default value depends on the page orientation and set by \code{r2rtf:::set_margin("wma", orientation)}}
+\item{margin}{A numeric vector of length 6 for page margins in inches, in the order left, right, top,
+bottom, header, and footer. A margin can be 0. The default depends on the page orientation and is
+set by \code{r2rtf:::set_margin("wma", orientation)}.}
 
-\item{nrow}{Number of rows in each page, including title, column header, footnote and source.
-Use \code{rows_per_page} in \code{rtf_body()} to define the number of table body rows in each page.
-Then \code{nrow} does not define page breaks, and a warning is given if a page has more lines than \code{nrow}.}
+\item{nrow}{Number of lines per page, including title, column header, footnote, and source. To control
+the number of table body rows per page, use \code{rows_per_page} in \code{rtf_body()}. When set,
+\code{rows_per_page} overrides \code{nrow} for page breaks, and r2rtf warns if any page exceeds \code{nrow} lines.}
 
-\item{border_first}{First top border type of the whole table.
-All possible input can be found in \code{r2rtf:::border_type()$name}.
-\code{NULL} keeps the top border of the first row, and \code{""} removes it.}
+\item{border_first}{First top border type of the whole table. Valid values are listed in
+\code{r2rtf:::border_type()$name}. \code{NULL} keeps the top border of the first row, and \code{""} removes it.}
 
-\item{border_last}{Last bottom border type of the whole table.
-All possible input can be found in \code{r2rtf:::border_type()$name}.
-\code{NULL} keeps the bottom border of the last row, and \code{""} removes it.}
+\item{border_last}{Last bottom border type of the whole table. Valid values are listed in
+\code{r2rtf:::border_type()$name}. \code{NULL} keeps the bottom border of the last row, and \code{""} removes it.}
 
-\item{border_color_first}{First top border color type of the whole table. Default is NULL for black.
-All possible input can be found in \code{grDevices::colors()}, or \code{""} for no color.}
+\item{border_color_first}{First top border color of the whole table. Defaults to \code{NULL} for black. Valid
+values are listed in \code{grDevices::colors()}. Use \code{""} for no color.}
 
-\item{border_color_last}{Last bottom border color type of the whole table. Default is NULL for black.
-All possible input can be found in \code{grDevices::colors()}, or \code{""} for no color.}
+\item{border_color_last}{Last bottom border color of the whole table. Defaults to \code{NULL} for black. Valid
+values are listed in \code{grDevices::colors()}. Use \code{""} for no color.}
 
-\item{col_width}{A numeric value of total column width in inch. Default is \code{width - ifelse(orientation == "portrait", 2.25, 2.5)}}
+\item{col_width}{A numeric value of total column width in inches. Default is
+\code{width - ifelse(orientation == "portrait", 2.25, 2.5)}.}
 
 \item{use_color}{A logical value to use color in the output.}
 
-\item{use_i18n}{A logical value to enable internationalization fonts (e.g., SimSun for Chinese). Default is FALSE.}
+\item{use_i18n}{A logical value to enable internationalization fonts (for example, SimSun for Chinese).
+Default is \code{FALSE}.}
 }
 \value{
 the same data frame \code{tbl} with additional attributes for page features

@@ -17,73 +17,79 @@
 
 #' @title Add Table Body Attributes to the Table
 #'
-#' @details
-#' A table without rows has one page with the column header, title, footnote, and source.
-#'
-#' Values that are changed after `rtf_body()`, for example with `tbl$n[1] <- "11 (*)"`, are displayed.
-#' Add or remove rows and columns before `rtf_body()`.
-#'
-#' @param tbl A data frame. The columns are displayed as text. A column that is a list, a data frame,
-#'            or a matrix with several columns is an error. Convert it to text first.
-#' @param text_justification Justification type for text. Default is NULL for center
-#'                           justification, and left justification for the columns in `page_by`
-#'                           and `subline_by`. To vary text justification by column, use character
-#'                           vector with length of vector equal to number of columns
-#'                           e.g. c("c","l","r").
-#'                           All possible input can be found in `r2rtf:::justification()$type`.
-#' @param as_colheader A boolean value to indicate whether to add default column header to the table.
-#'                  Default is TRUE to use data frame column names as column header, if there is no
-#'                  column header from `rtf_colheader()`.
-#' @param col_rel_width Column relative width in a vector e.g. c(2,1,1) refers to 2:1:1.
-#'                      A single value is used for all columns. The width of
-#'                      columns in `subline_by` and `page_by` can be left out. If the width of a
-#'                      `page_by` column is 0, the row above each group with its value is not
-#'                      displayed (if `pageby_row = "column"`), and the groups do not change.
-#'                      Default is NULL for equal column width.
+#' @param tbl A data frame. Columns are displayed as text. List, data frame, and multi-column matrix
+#'   columns raise an error. Convert them to character first.
+#' @param text_justification Justification type for text. Defaults to `NULL` for left justification of
+#'   `page_by` and `subline_by` columns and center justification of all other columns. To vary it by
+#'   column, use a character vector with one value per column, for example `c("c", "l", "r")`. Valid
+#'   values are listed in `r2rtf:::justification()$type`.
+#' @param as_colheader Logical indicating whether to use the column names as the column header when
+#'   `rtf_colheader()` does not define one. Default is `TRUE`.
+#' @param col_rel_width Relative column widths, for example `c(2, 1, 1)` for 2:1:1. A single value applies
+#'   to all columns. Defaults to equal widths. You can omit the widths of `subline_by` and `page_by`
+#'   columns. If `pageby_row = "column"`, a width of 0 hides the section header rows of a `page_by`
+#'   column without changing its groups.
 #' @param group_by A character vector of variable names in `tbl`.
 #' @param page_by Column names in a character vector to group by table in sections.
-#' @param new_page A boolean value to indicate whether to separate grouped table into pages
-#'                 by sections. Default is FALSE.
-#' @param pageby_header A boolean value to display `pageby` header at the beginning of each page.
-#' Default is `TRUE`. If the value is `FALSE`, the `pageby` header is displayed in the first page of the `pageby`
-#' group. The special `pageby` value `"-----"` is to avoid displaying a `pageby` header for this group.
-#' It can be used in each variable of `page_by`, and in groups that are not next to each other. If
-#' `pageby_row = "first_row"`, the first record of the group stays in the table body.
-#' @param pageby_row The row that starts each section of `page_by`. Possible input are `"column"` for a row with the
-#' value of the `page_by` variable, or `"first_row"` for the first record of the section, with the columns of the table.
-#' If a record is the first one for several `page_by` variables, it is displayed once. It is repeated in the next
-#' pages of the outermost section that it starts.
+#' @param new_page A boolean value to indicate whether to separate grouped table into pages by sections.
+#'   Default is `FALSE`.
+#' @param pageby_header Logical indicating whether to repeat `page_by` section header rows at the top of
+#'   each page. Default is `TRUE`. If `FALSE`, they appear only on the first page of each group. The
+#'   special `page_by` value `"-----"` hides the section header row of its group. You can use it in any
+#'   `page_by` variable, and in groups that are not adjacent. If `pageby_row = "first_row"`, the first
+#'   record of such a group stays in the table body.
+#' @param pageby_row The row that starts each `page_by` section. Valid values are `"column"` for a row with
+#'   the value of the `page_by` variable, and `"first_row"` for the first record of the section, with the
+#'   columns of the table. If a record comes first for several `page_by` variables, it is displayed
+#'   once. That row repeats on subsequent pages of the outermost section that it starts.
 #' @param subline_by Column names in a character vector to subline by table in sections.
-#' @param last_row Deprecated, this argument has no effect. A boolean value to indicate whether
-#'                 the table contains the last row of the
-#'                 final table.
-#' @param rows_per_page A numeric vector of the number of table body rows in each page. For example,
-#' `c(5, 6)` displays the first 5 rows in page 1 and the next 6 rows in page 2. The last value is used
-#' for all remaining pages. A page also ends at the end of a section if `new_page = TRUE` or `subline_by`
-#' is used. Section rows of `page_by` are not counted, including the first row of each section if
-#' `pageby_row = "first_row"`. Default is NULL to define pages by `nrow` in `rtf_page()`. If the value is
-#' not NULL, `nrow` does not split pages, and there is a warning for pages with more lines than `nrow`.
-#' In a list of tables, it can only be used if one table is displayed. Tables without rows and column
-#' header are not displayed.
-#' @param border_first Top border type of the first row of the table body in each page. `NULL` is the same as
-#' `border_top`. If there is no column header, the first row of the table has `border_first` of `rtf_page()`.
-#' All possible input can be found in `r2rtf:::border_type()$name`.
-#' @param border_last Bottom border type of the last row of the table body in each page. `NULL` is the same as
-#' `border_bottom`. The last row of the table has `border_last` of `rtf_page()`, unless a footnote or source is
-#' displayed below it as a table.
-#' All possible input can be found in `r2rtf:::border_type()$name`.
-#' @param text_hyphenation A logical value to control whether display text linked with hyphenation. Default is
-#' FALSE. To vary it by column, use a logical vector with one value for each column. The text of `subline_by` always
-#' has hyphenation.
+#' @param last_row Deprecated. This argument has no effect.
+#' @param rows_per_page Number of table body rows per page. For example, `c(5, 6)` displays the first 5
+#'   rows on page 1 and the next 6 rows on page 2. The last value applies to all remaining pages.
+#'   Defaults to `NULL` to define pages by `nrow` in `rtf_page()`. Otherwise, `nrow` does not split pages,
+#'   and r2rtf warns if any page exceeds `nrow` lines.
+#'
+#'   A page also ends at the end of a section if `new_page = TRUE` or `subline_by` is used. Section
+#'   header rows of `page_by` are not counted, including the first row of each section if
+#'   `pageby_row = "first_row"`. A list of tables can use this argument only if one table is displayed.
+#' @param border_first Top border type of the first table body row on each page. `NULL` uses `border_top`.
+#'   Without a column header, the first row of the table uses `border_first` of `rtf_page()`. Valid
+#'   values are listed in `r2rtf:::border_type()$name`.
+#' @param border_last Bottom border type of the last table body row on each page. `NULL` uses
+#'   `border_bottom`. The last row of the table uses `border_last` of `rtf_page()`, unless a footnote or
+#'   source is displayed below it as a table. Valid values are listed in
+#'   `r2rtf:::border_type()$name`.
+#' @param text_hyphenation Logical indicating whether to enable hyphenation. Default is `FALSE`. To vary it
+#'   by column, use a logical vector with one value per column. Text of `subline_by` is always
+#'   hyphenated.
 #' @inheritParams rtf_footnote
 #' @inheritParams rtf_page
 #'
 #' @details
-#' All arguments for text and borders of cells have one value, one value for each column of `tbl`,
-#' or one value for each cell. The values for each cell are a matrix with the dimension of `tbl`,
-#' or a vector in the order of the rows. The columns in `page_by`, `subline_by`, and `group_by` also
-#' need a value. `cell_height` and `cell_justification` have one value, or one value for each row,
-#' and `text_space` has one value. Any other number of values is an error.
+#' A zero-row data frame renders as one page with the column header, title, footnote, and source.
+#'
+#' Values changed after `rtf_body()`, for example with `tbl$n[1] <- "11 (*)"`, are displayed. Add or
+#' remove rows and columns before calling `rtf_body()`.
+#'
+#' Arguments for text and cell borders take a single value, one value per column of `tbl`, or one value
+#' per cell (a matrix with the dimensions of `tbl`, or a vector in row order). Columns in `page_by`,
+#' `subline_by`, and `group_by` also need a value. `cell_height` and `cell_justification` take a single
+#' value or one value per row, and `text_space` takes a single value. Passing any other length raises an
+#' error.
+#'
+#' @section Text conversion:
+#' If `text_convert = TRUE`, r2rtf converts LaTeX commands and the shortcuts `^`, `_`, `>=`, and `<=`. If
+#' `text_convert = FALSE`, they appear literally, and line breaks become spaces.
+#'
+#' - Only complete command names are converted. Use braces for a symbol before a letter, as in
+#'   `"{\\dagger}a"`. Units can follow the micro sign, as in `"\\mug/mL"`.
+#' - RTF control words for characters, paragraphs, and table rows, such as `"\\line"`, always take effect.
+#' - All other backslashes and braces appear literally, as in the path `"C:\\data"`.
+#' - To display a backslash before a command name, control word, tilde, or hyphen, write `"\\\\"`, as in
+#'   `"C:\\\\in"`. Otherwise, `"\\~"` is a non-breaking space and `"\\-"` is a soft hyphen.
+#' - To display an underscore or caret, write `"\\_"` or `"\\^"` (for example, `"SITE\\_0011"`) if
+#'   `text_convert = TRUE`. If `text_convert = FALSE`, omit the backslash, because `"\\_"` is a
+#'   non-breaking hyphen.
 #'
 #' @section Specification:
 #' \if{latex}{
@@ -133,7 +139,7 @@
 #'   ) %>%
 #'   attributes()
 #'
-#' # Display the first 2 rows in page 1 and the next 4 rows in page 2
+#' # Display the first 2 rows on page 1 and the next 4 rows on page 2
 #' r2rtf_tbl1[1:6, ] %>%
 #'   rtf_body(rows_per_page = c(2, 4)) %>%
 #'   rtf_encode() %>%
@@ -222,11 +228,11 @@ rtf_body <- function(tbl,
     check_args(pageby_header, type = c("logical"), length = 1)
   }
 
-  if (identical(last_row, FALSE)) {
-    warning("`last_row` of `rtf_body()` is deprecated, because it has no effect", call. = FALSE)
+  check_args(last_row, type = c("logical"))
+  if (!missing(last_row)) {
+    warning("`last_row` in `rtf_body()` is deprecated and has no effect", call. = FALSE)
   }
 
-  check_args(last_row, type = c("logical"))
   check_args(rows_per_page, type = c("integer", "numeric"))
 
   # Convert tbl to a data frame, each column is a character
@@ -242,7 +248,7 @@ rtf_body <- function(tbl,
   match_arg(pageby_row, c("first_row", "column"))
   if (!is.null(rows_per_page)) {
     if (length(rows_per_page) == 0 || !all(is.finite(rows_per_page) & rows_per_page >= 1 & rows_per_page %% 1 == 0)) {
-      stop("rows_per_page must be positive whole numbers")
+      stop("`rows_per_page` must be positive whole numbers", call. = FALSE)
     }
   }
 
@@ -405,13 +411,13 @@ check_by_value <- function(tbl, subline_by, page_by, group_by, pageby_row) {
   # Sort data in proper order if subline_by, page_by or group_by is used.
   by_var <- c(subline_by, page_by, group_by)
 
-  # A missing value can not be the label of a group
+  # A missing value cannot be a group label
   for (by in c("subline_by", "page_by")) {
     name <- list(subline_by = subline_by, page_by = page_by)[[by]]
     name <- name[vapply(tbl[name], anyNA, logical(1))]
     if (length(name) > 0) {
-      stop("`", by, "` column ", paste0("'", name, "'", collapse = ", "), " has missing values, ",
-        "which can not be the label of a group. Please replace them",
+      stop("`", by, "` column ", paste0("'", name, "'", collapse = ", "), " contains missing values and cannot be ",
+        "used as a group label. Replace them",
         if (by == "page_by") ", for example with \"-----\" for rows without a label",
         call. = FALSE
       )
@@ -425,7 +431,7 @@ check_by_value <- function(tbl, subline_by, page_by, group_by, pageby_row) {
 
   if (!is.null(by_var)) {
     if (length(by_var) != length(unique(by_var))) {
-      stop("Variables in subline_by, page_by and group_by can not be overlapped", call. = FALSE)
+      stop("Variables in `subline_by`, `page_by`, and `group_by` cannot overlap", call. = FALSE)
     }
 
     for (i in seq_along(by_var)) {
@@ -486,8 +492,8 @@ body_value <- function(tbl) unname(lapply(tbl, as.character))
 
 #' Define Page Number for Each Row Based on Number of Rows in Each Page
 #'
-#' @param rows_per_page A numeric vector of number of rows in each page. The last value is
-#' used for all remaining pages.
+#' @param rows_per_page A numeric vector of the number of rows per page. The last value applies to
+#'   all remaining pages.
 #' @param section A vector with the section of each row. A new section starts a new page.
 #'
 #' @return a vector of page number for each row

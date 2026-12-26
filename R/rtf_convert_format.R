@@ -25,8 +25,7 @@
 #' @param output_file A vector of filename for the output file.
 #' Default is the same filename for input.
 #' @param output_dir The output directory for the converted `output_dir`.
-#' @param format Converted file format extension. Currently support "pdf"
-#'   or "docx" or "html"
+#' @param format Converted file format extension: `"pdf"`, `"docx"`, or `"html"`.
 #' @param overwrite logical; should existing destination files be overwritten?
 #'
 #' @return A vector of file paths for the converted files.
@@ -132,7 +131,7 @@ rtf_convert_format <- function(input,
   }
 
   for (i in seq_along(tmp_file)) {
-    # Do not copy a file without difference
+    # Do not copy an unchanged file
     if (!overwrite && file.exists(output_path[i]) && !dir.exists(output_path[i]) &&
       identical(file_content(output_path[i], format), file_content(tmp_file[i], format))) {
       next
@@ -181,15 +180,15 @@ libreoffice_env <- "LD_LIBRARY_PATH="
 
 #' Find LibreOffice
 #'
-#' The option `r2rtf.libreoffice` sets the path of the program. Otherwise, it is
-#' searched in the `PATH`, and in the default directory on macOS.
+#' The option `r2rtf.libreoffice` sets the path of the program. Otherwise, r2rtf searches
+#' `PATH` and the default macOS application path.
 #'
 #' @return The path of the program.
 #'
 #' @noRd
 find_libreoffice <- function() {
   if (.Platform$OS.type != "unix") {
-    stop("Only Unix/Linux/macOS is currently supported.")
+    stop("Only Unix, Linux, and macOS are supported.")
   }
 
   path <- getOption("r2rtf.libreoffice")
@@ -226,7 +225,7 @@ find_libreoffice <- function() {
 
 #' Replace the Fields for Page Numbers by Numbers
 #'
-#' An HTML file has no pages, so LibreOffice displays numbers without a meaning for these fields.
+#' HTML has no page boundaries, so LibreOffice renders meaningless values for page-number fields.
 #'
 #' @param x A character vector with the lines of an RTF document.
 #'
@@ -235,7 +234,7 @@ find_libreoffice <- function() {
 #'
 #' @noRd
 replace_page_fields <- function(x) {
-  # An escaped backslash is skipped. The text can have bytes that are not valid
+  # An escaped backslash is skipped. The text can have invalid bytes
   code <- paste(c(
     "\\\\\\\\(*SKIP)(*FAIL)", "\\\\(?:page|sect|pgnrestart)(?![a-z])", "\\\\chpgn(?![a-z]) ?",
     "\\{\\\\field\\{\\\\\\*\\\\fldinst NUMPAGES \\}\\}"

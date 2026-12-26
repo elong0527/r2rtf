@@ -87,12 +87,12 @@ convert <- function(text, ...) {
 }
 
 
-#' Convert a UTF-8 Encoded Character String to a RTF Encoded String
+#' Convert a UTF-8 Encoded Character String to an RTF Encoded String
+#'
+#' Characters with a Unicode value less than 128 (including all characters on a keyboard) are unchanged.
+#' All other characters are encoded. `utf8Tortf()` is a deprecated alias of `utf8_to_rtf()`.
 #'
 #' @param text A string to be converted.
-#'
-#' If the unicode of a character is less than 128 (including all character on a keyboard), the character is as is.
-#' If the unicode of a character is larger or equal to 128, the character will be encoded.
 #'
 #' @references Burke, S. M. (2003). RTF Pocket Guide. " O'Reilly Media, Inc.".
 #'
@@ -100,18 +100,27 @@ convert <- function(text, ...) {
 #' \if{latex}{
 #'  \itemize{
 #'    \item Define rules for character by setting 128 as cutoff.
-#'    \item If the unicode of a character is 128 or under (including all character on a keyboard), the character is as is.
-#'    \item If the unicode of a character is larger than 128, the character will be encoded.
+#'    \item If the unicode of a character is less than 128 (including all character on a keyboard), the character is as is.
+#'    \item If the unicode of a character is larger than or equal to 128, the character will be encoded.
 #'  }
 #'  }
 #' \if{html}{The contents of this section are shown in PDF user manual only.}
 #'
 #' @return A character string with RTF code.
 #'
-#' @export
+#' @examples
+#' utf8_to_rtf("25\u00b0C")
 #'
-utf8Tortf <- function(text) {
+#' @export
+utf8_to_rtf <- function(text) {
   stopifnot(length(text) == 1 & "character" %in% class(text))
 
   escape_unicode(as_utf8(text))
+}
+
+#' @rdname utf8_to_rtf
+#' @export
+utf8Tortf <- function(text) {
+  .Deprecated("utf8_to_rtf")
+  utf8_to_rtf(text)
 }

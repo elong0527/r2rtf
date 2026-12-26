@@ -5,9 +5,9 @@
 #' orientation, margins, page header, and page footer. The files can be from r2rtf or from the
 #' Python package rtflite.
 #'
-#' @param input Character vector of file path. All files must exist.
+#' @param input Character vector of file path.
 #' @param output Character string to the output file path, with the extension `.rtf`.
-#' @param landscape Deprecated. Each file keeps its own page direction.
+#' @param landscape Deprecated. This argument has no effect. Each file keeps its page orientation.
 #'
 #' @section Specification:
 #' \if{latex}{
@@ -50,8 +50,8 @@ assemble_rtf <- function(input,
   # input checking
   check_assemble_files(input, output, extension = "rtf")
   check_args(landscape, "logical", length = 1)
-  if (isTRUE(landscape)) {
-    warning("`landscape` of `assemble_rtf()` is deprecated, because each file keeps its page direction",
+  if (!missing(landscape)) {
+    warning("`landscape` in `assemble_rtf()` is deprecated and has no effect; each file keeps its page orientation",
       call. = FALSE
     )
   }
@@ -139,7 +139,7 @@ check_assemble_files <- function(input, output, extension) {
   if (length(input) == 0) stop("`input` has no files", call. = FALSE)
   missing_input <- input[!file.exists(input) | dir.exists(input)]
   if (length(missing_input) > 0) {
-    stop("`input` has files that do not exist: ", paste(missing_input, collapse = ", "), call. = FALSE)
+    stop("File(s) in `input` do not exist: ", paste(missing_input, collapse = ", "), call. = FALSE)
   }
 }
 
@@ -182,10 +182,10 @@ read_rtf_parts <- function(x, file) {
   brace <- find_brace(x)
   end <- which(brace$depth == 0)[1]
   if (is.na(end)) {
-    stop("`input` has a file with a group that is not complete. Is the end of the file missing? ", file, call. = FALSE)
+    stop("`input` contains a truncated or malformed RTF file (unclosed group): ", file, call. = FALSE)
   }
   if (end < length(brace$depth)) {
-    stop("`input` has a file with braces after the end of the document. Is there a brace without a pair? ", file, call. = FALSE)
+    stop("`input` contains extra braces after the end of the RTF document: ", file, call. = FALSE)
   }
   # Ignore other text after the document
   if (brace$position[end] < nchar(x)) x <- substr(x, 1, brace$position[end])
@@ -256,7 +256,7 @@ read_rtf_parts <- function(x, file) {
 #' @noRd
 combine_colors <- function(rtf) {
   has_color <- !vapply(rtf, function(x) is.null(x$color), logical(1))
-  # Without a color table, all numbers are the default color, which has the number 0
+  # Without a color table, all color indices map to the default color (0)
   rtf[!has_color] <- lapply(rtf[!has_color], function(x) {
     x$body <- renumber_colors(x$body, 0)
     x
@@ -312,7 +312,7 @@ renumber_colors <- function(x, number) {
 #' Separate a Table from the Section Break Before It
 #'
 #' LibreOffice ignores the section break if there is no text between it and a table. It needs
-#' two paragraphs, which can be empty, for example from `rtf_title("")`.
+#' two paragraphs (empty paragraphs such as those from `rtf_title("")` suffice).
 #'
 #' @param x A character string with the body of an RTF document.
 #' @param brace The result of `find_brace(x)`. It is only calculated if a group is before the table.
@@ -412,12 +412,12 @@ find_brace <- function(x) {
 #' Assemble Multiple RTF Table Listing and Figure Into One Word Document
 #'
 #' The function assemble multiple RTF table, listing, and figures into
-#' one document as Microsoft Word (i.e., `docx`). Each file is a section with its own page size.
+#' one Microsoft Word (`.docx`) document. Each file is a section with its own page size.
 #'
-#' @param input Character vector of file path. All files must exist.
+#' @param input Character vector of file path.
 #' @param output Character string to the output file path, with the extension `.docx`.
-#' @param landscape Logical vector to determine page direction, with one value or one value for
-#'   each file. If a file has the other direction, the width and height of its page are swapped.
+#' @param landscape Logical vector specifying page orientation (one value, or one per file). When a
+#'   file's orientation differs from `landscape`, its page width and height are swapped.
 #'
 #' @section Specification:
 #' \if{latex}{

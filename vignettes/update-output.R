@@ -1,13 +1,13 @@
-# Write the output of the articles again: render the articles, which write the RTF files, and
-# convert each RTF file to PDF, DOCX, and HTML. The articles display the PDF files, and
-# README.md displays pictures of three of them.
+# Regenerate vignette outputs: render each article to produce its RTF files, then convert them to
+# PDF, DOCX, and HTML. The articles embed the PDF files, and README.md displays images of three of
+# them.
 #
-# Run it in the root directory of the repository, if a change has an effect on the RTF code:
+# Run this script in the root directory of the repository after a change that affects RTF output:
 #
 #   Rscript vignettes/update-output.R          # all files, needs LibreOffice and pdftools
 #   Rscript vignettes/update-output.R rtf      # only RTF files
 #
-# Files without a difference are not written again. Look at the changed files before the commit.
+# Unchanged files are not rewritten. Review the changed files before you commit them.
 
 pkgload::load_all(quiet = TRUE)
 

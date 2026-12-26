@@ -59,7 +59,7 @@ test_that("Convert to PDF if libreoffice is available", {
   expect_true(file.exists(output))
 })
 
-test_that("A file without difference is not written again", {
+test_that("unchanged files are not rewritten", {
   skip_on_cran()
   skip_on_os(c("windows", "mac", "solaris"))
   skip_if_not(any(nzchar(Sys.which(libreoffice))), "LibreOffice is not installed")
@@ -86,7 +86,7 @@ test_that("A file without difference is not written again", {
     expect_gt(file.info(output)$mtime, old)
   }
 
-  # Files that are not valid
+  # Invalid files
   writeLines("a", output)
   expect_equal(unname(file_content(output, "docx")), list())
   expect_equal(file_content(output, "pdf"), charToRaw("a\n"))

@@ -1,7 +1,7 @@
 rtf <- function(tbl) paste(unlist(rtf_encode(tbl)), collapse = "\n")
 
 test_that("the output does not depend on the order of the calls", {
-  skip_on_cran() # Many combinations, which need several seconds
+  skip_on_cran() # Many combinations that need several seconds
 
   df <- data.frame(a = c("1", "2"), b = c("x", "y"))
   steps <- list(
@@ -113,7 +113,7 @@ test_that("documents with a color have a color table", {
 })
 
 test_that("scalar arguments have an effect", {
-  skip_on_cran() # Many combinations, which need several seconds
+  skip_on_cran() # Many combinations that need several seconds
 
   df <- data.frame(a = c("1", "2"), b = c("x", "y"))
   base <- list(tbl = df |> rtf_page(use_color = TRUE))
@@ -231,13 +231,15 @@ test_that("hyphenation of the column header can be different for each column", {
 })
 
 test_that("last_row is deprecated", {
-  expect_warning(rtf_body(data.frame(a = 1), last_row = FALSE), "deprecated")
+  for (last_row in c(TRUE, FALSE)) {
+    expect_warning(rtf_body(data.frame(a = 1), last_row = last_row), "deprecated")
+  }
   expect_silent(rtf_body(data.frame(a = 1)))
   expect_error(expect_no_warning(rtf_body(data.frame(a = 1), last_row = "bad")), "type")
 })
 
 test_that("values that are changed after rtf_body() are displayed", {
-  skip_on_cran() # Many combinations, which need several seconds
+  skip_on_cran() # Many combinations that need several seconds
 
   long <- paste(rep("long text", 60), collapse = " ")
   df <- data.frame(
@@ -288,13 +290,13 @@ test_that("values that are changed after rtf_body() are displayed", {
     }
   }
 
-  # The attributes of a table that is not changed stay as they are
+  # The attributes of an unmodified table are unchanged
   x <- rtf_body(df, page_by = "g")
   expect_identical(update_changed_value(x), x)
   attr(attr(x, "rtf_pageby_row")$g, "text_justification")[1, 1] <- "r"
   expect_match(rtf(x), "\\\\qr[^\n]*\\{\\\\f0 A\\}")
 
-  # Formats of the copies stay if the groups are the same, also with other labels
+  # Formats of the copies stay if the groups are the same, even with different labels
   bold <- matrix("", nrow = 12, ncol = 3)
   bold[1, 2] <- "b"
   attr(attr(x, "rtf_pageby_table"), "text_format") <- bold
@@ -340,7 +342,7 @@ test_that("repeated values of several group_by columns can be removed after rtf_
   }
 })
 
-test_that("rows can have another order after repeated values of group_by were removed", {
+test_that("rows can be reordered after repeated values of group_by were removed", {
   df <- data.frame(id = c("S1", "S1", "S2", "S2"), n = 1:4, stringsAsFactors = FALSE)
   row <- c(3, 4, 1, 2)
   expected <- rtf(rtf_body(df[row, ], group_by = "id"))
@@ -455,7 +457,7 @@ test_that("empty values of group_by are values of their own", {
   expected <- rtf(x)
   x$g[duplicated(x$g)] <- ""
   expect_identical(rtf(x), expected)
-  # The rows have another order
+  # The rows were reordered
   df <- data.frame(g = c("A", "A", "B", ""), v = "V1", n = 1:4, stringsAsFactors = FALSE)
   row <- c(3, 4, 1, 2)
   expect_identical(rtf(rtf_body(df, group_by = c("g", "v"))[row, ]), rtf(rtf_body(df[row, ], group_by = c("g", "v"))))
@@ -499,7 +501,7 @@ test_that("values that are changed after rtf_body() are checked", {
   }
   x <- rtf_body(df, page_by = "g")
   x$g[1] <- NA
-  expect_match(message(x), "`page_by` column 'g' has missing values")
+  expect_match(message(x), "`page_by` column 'g' contains missing values")
   x$g <- 1:3
   x$a <- list(1, 2, 3)
   expect_match(message(x), "Column `a` of `tbl` is a list")
@@ -509,10 +511,10 @@ test_that("values that are changed after rtf_body() are checked", {
 
   x <- rtf_body(data.frame(g = "A", a = 1:4), page_by = "g", pageby_row = "first_row")
   x$g[4] <- "B"
-  expect_equal(message(x), paste0("first_row can not be used if a group only have one record", after))
+  expect_equal(message(x), paste0("`pageby_row = \"first_row\"` cannot be used when a group has only one record", after))
 })
 
-test_that("the number of rows and columns can not be changed after rtf_body()", {
+test_that("the number of rows and columns cannot be changed after rtf_body()", {
   df <- data.frame(g = c("A", "A", "B", "B"), a = 1:4)
   message <- function(x) tryCatch(rtf(x), error = conditionMessage)
   size <- function(name, unit, before, after) {
@@ -530,14 +532,14 @@ test_that("the number of rows and columns can not be changed after rtf_body()", 
     moved$g <- NULL
     moved$g <- df$g
     expect_equal(
-      message(moved), "The columns of `tbl` have another order than in `rtf_body()`. Change the order before `rtf_body()`"
+      message(moved), "The columns of `tbl` were reordered after calling `rtf_body()`. Reorder columns before calling `rtf_body()`"
     )
     more$b <- 1
     less$a <- NULL
     expect_equal(message(more), size("tbl", "columns", 2, 3))
     expect_equal(message(less), size("tbl", "columns", 2, 1))
 
-    # A table that has lost all rows is a table without rows
+    # A table that has lost all rows is a zero-row table
     expect_identical(rtf(x[0, ]), rtf(do.call(rtf_body, c(list(df[0, ]), args))))
   }
 })

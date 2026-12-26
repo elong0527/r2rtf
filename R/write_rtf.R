@@ -28,8 +28,8 @@
 #'  }
 #' \if{html}{The contents of this section are shown in PDF user manual only.}
 #'
-#' @param rtf The RTF code from `rtf_encode()`, or the lines of an RTF file. Other text
-#'   is an error.
+#' @param rtf The RTF code from `rtf_encode()`, or the lines of an RTF file. Non-RTF input
+#'   raises an error.
 #' @param file A character string naming a file to save rtf file. The directory is
 #'   created if it does not exist. As in `write()`, it can also be a connection, such
 #'   as `stdout()`, or `""` to write to the console.
@@ -58,7 +58,7 @@ write_rtf <- function(rtf, file) {
 check_rtf <- function(rtf) {
   text <- unlist(rtf)
   if (!is.character(text) || !isTRUE(startsWith(text[1], "{\\rtf"))) {
-    stop("`rtf` must be RTF code that starts with \"{\\rtf\". Is `rtf_encode()` missing?", call. = FALSE)
+    stop("`rtf` must start with \"{\\rtf\"; call `rtf_encode()` before writing", call. = FALSE)
   }
 }
 
@@ -141,17 +141,18 @@ write_rtf_para <- function(rtf, file) {
 #'  }
 #' \if{html}{The contents of this section are shown in PDF user manual only.}
 #'
-#' @param rtf The RTF code from `rtf_encode()`, or the lines of an RTF file. Other text
-#'   is an error.
+#' @param rtf The RTF code from `rtf_encode()`, or the lines of an RTF file. Non-RTF input
+#'   raises an error.
 #' @param file A character string naming a file to save docx file.
 #'
 #' @details
 #' This function requires LibreOffice to be installed on the system.
-#' The function uses the internal \code{rtf_convert_format()} function
+#' The function uses the internal `rtf_convert_format()` function
 #' to perform the conversion from RTF to DOCX format.
-#' If LibreOffice is not found, set its path with `options(r2rtf.libreoffice = )`.
+#' If LibreOffice is not found, set its path with
+#' `options(r2rtf.libreoffice = "/path/to/soffice")`.
 #'
-#' Currently only Unix/Linux/macOS systems are supported.
+#' Supported on Unix, Linux, and macOS only.
 #'
 #' @return The path of the file, invisibly.
 #'
@@ -165,11 +166,12 @@ write_docx <- function(rtf, file) {
 #' @description
 #' The write_html function writes an RTF encoding string to an .html file
 #' by first writing to a temporary RTF file and then converting it to HTML
-#' using LibreOffice. Figures are inside the HTML file. A PNG figure keeps the exact
-#' picture. LibreOffice compresses a JPEG figure again, which can reduce its quality.
-#' The page numbers are those of the page breaks in the RTF code, so a page that is too long
-#' for the paper is one page. The page header and page footer are displayed once, with the
-#' number of the first page.
+#' using LibreOffice.
+#'
+#' Figures are embedded directly in the HTML file. PNG images are preserved losslessly, whereas
+#' LibreOffice recompresses JPEG images and can reduce image quality. Page numbers follow the
+#' explicit page breaks in the RTF code (overflowing content still counts as one page). Page
+#' headers and footers appear once, with the number of the first page.
 #'
 #' @section Specification:
 #' \if{latex}{
@@ -180,17 +182,18 @@ write_docx <- function(rtf, file) {
 #'  }
 #' \if{html}{The contents of this section are shown in PDF user manual only.}
 #'
-#' @param rtf The RTF code from `rtf_encode()`, or the lines of an RTF file. Other text
-#'   is an error.
+#' @param rtf The RTF code from `rtf_encode()`, or the lines of an RTF file. Non-RTF input
+#'   raises an error.
 #' @param file A character string naming a file to save html file.
 #'
 #' @details
 #' This function requires LibreOffice to be installed on the system.
-#' The function uses the internal \code{rtf_convert_format()} function
+#' The function uses the internal `rtf_convert_format()` function
 #' to perform the conversion from RTF to HTML format.
-#' If LibreOffice is not found, set its path with `options(r2rtf.libreoffice = )`.
+#' If LibreOffice is not found, set its path with
+#' `options(r2rtf.libreoffice = "/path/to/soffice")`.
 #'
-#' Currently only Unix/Linux/macOS systems are supported.
+#' Supported on Unix, Linux, and macOS only.
 #'
 #' @return The path of the file, invisibly.
 #'
@@ -215,17 +218,18 @@ write_html <- function(rtf, file) {
 #'  }
 #' \if{html}{The contents of this section are shown in PDF user manual only.}
 #'
-#' @param rtf The RTF code from `rtf_encode()`, or the lines of an RTF file. Other text
-#'   is an error.
+#' @param rtf The RTF code from `rtf_encode()`, or the lines of an RTF file. Non-RTF input
+#'   raises an error.
 #' @param file A character string naming a file to save pdf file.
 #'
 #' @details
 #' This function requires LibreOffice to be installed on the system.
-#' The function uses the internal \code{rtf_convert_format()} function
+#' The function uses the internal `rtf_convert_format()` function
 #' to perform the conversion from RTF to PDF format.
-#' If LibreOffice is not found, set its path with `options(r2rtf.libreoffice = )`.
+#' If LibreOffice is not found, set its path with
+#' `options(r2rtf.libreoffice = "/path/to/soffice")`.
 #'
-#' Currently only Unix/Linux/macOS systems are supported.
+#' Supported on Unix, Linux, and macOS only.
 #'
 #' @return The path of the file, invisibly.
 #'
@@ -236,8 +240,8 @@ write_pdf <- function(rtf, file) {
 
 #' Write an RTF Encoding String to a File in Another Format
 #'
-#' @param rtf The RTF code from `rtf_encode()`, or the lines of an RTF file. Other text
-#'   is an error.
+#' @param rtf The RTF code from `rtf_encode()`, or the lines of an RTF file. Non-RTF input
+#'   raises an error.
 #' @param file The path of the file.
 #' @param format The format of the file. See `rtf_convert_format()`.
 #'

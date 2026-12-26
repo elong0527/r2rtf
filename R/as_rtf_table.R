@@ -23,7 +23,7 @@
 #' \if{latex}{
 #'  \itemize{
 #'    \item Calculate number of rows for table content, title, header, footnote and source for each page from `tbl` object.
-#'    \item Assign rows to pages using \code{paginate()}.
+#'    \item Assign rows to pages using `paginate()`.
 #'    \item Extract first and last row for each page, assign border type and color attributes based on input from `rtf_body()`.
 #'    \item Convert to RTF encoding using `rtf_table_content()`.
 #'    \item Combine all components into a single code string.

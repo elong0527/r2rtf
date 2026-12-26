@@ -197,8 +197,8 @@ character_width <- function(family, font) {
     family = family
   )))
   # The device also displays the apostrophe as a typographic quote, which is wider. Some symbols,
-  # such as U+00B1 and U+00B5, have another width in the fonts of Word than in the fonts of R. The
-  # values are those of the normal, bold, italic, and bold italic font
+  # such as U+00B1 and U+00B5, have different widths in Microsoft Word fonts than in R's PDF font
+  # metrics. The values are those of the normal, bold, italic, and bold italic font
   other <- if (family == "Times") {
     list(
       "27" = c(180, 278, 214, 278), "A4" = 500, "AF" = 500, "B1" = 549, "B5" = 576,

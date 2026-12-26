@@ -5,10 +5,10 @@
 #' open the default device, which can leave a device open and/or create
 #' `Rplots.*` files.
 #'
-#' This helper always evaluates an expression with its own PDF device, which
-#' creates no file. The widths of the text are the same with all operating
-#' systems, locales, open devices, and values of `getOption("device")`. The
-#' original device state is restored on exit.
+#' Evaluates an expression in an isolated null PDF device (writing no files) so
+#' text widths stay consistent across operating systems, locales, active
+#' devices, and `getOption("device")` settings. The original device state is
+#' restored on exit.
 #'
 #' @noRd
 with_graphics_device <- function(expr) {

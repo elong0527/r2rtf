@@ -18,32 +18,28 @@
 #' @title Add Column Header Attributes to Table
 #'
 #' @param tbl A data frame.
-#' @param colheader A character string that uses " | " to separate column names. If it is NULL
-#'                  or "", there is no customized column header, and `rtf_body()` creates one from
-#'                  the names of the columns, with the other arguments of the last call without text.
-#'                  They are not used if there is a customized column header. Use
-#'                  `rtf_body(as_colheader = FALSE)` for a table without column header. A customized column header replaces the one of
-#'                  `rtf_body()`, also if `rtf_colheader()` is called after `rtf_body()`.
-#' @param col_rel_width A Column relative width in a vector e.g. c(2,1,1) refers to 2:1:1.
-#'                      Default is NULL. Then a header with one cell for each column that is
-#'                      displayed in the table has the column widths of `rtf_body()`, and any other
-#'                      header has equal column width. Columns in `page_by` and `subline_by` are
-#'                      not displayed as columns.
-#' @param text_hyphenation A logical value to control whether display text linked with hyphenation.
-#'                         Default is FALSE. To vary it by column, use a logical vector with one
-#'                         value for each column.
+#' @param colheader A character string that uses `" | "` to separate cells. If it is `NULL` or `""`,
+#'   `rtf_body()` creates the header from the column names, formatted with the other arguments of the
+#'   last such call. A header with text replaces this default header, even if `rtf_colheader()` is
+#'   called after `rtf_body()`. For a table without a column header, use
+#'   `rtf_body(as_colheader = FALSE)`.
+#' @param col_rel_width Relative column widths, for example `c(2, 1, 1)` for 2:1:1. Defaults to `NULL`,
+#'   inheriting column widths from `rtf_body()` when the header has one cell per displayed column
+#'   (excluding `page_by` and `subline_by`) and using equal widths otherwise.
+#' @param text_hyphenation Logical indicating whether to enable hyphenation. Default is `FALSE`. To vary it
+#'   by column, use a logical vector with one value per column.
 #' @inheritParams rtf_footnote
 #'
 #' @details
-#' All arguments for text and borders have one value, or one value for each column of the header.
-#' `cell_height`, `cell_justification`, and `text_space` have one value. Any other number of values
-#' is an error.
+#' Arguments for text and borders take a single value or one value per header column. `cell_height`,
+#' `cell_justification`, and `text_space` take a single value. Passing any other length raises an
+#' error.
 #'
 #' @section Specification:
 #' \if{latex}{
 #'  \itemize{
 #'    \item Input checks using \code{check_args()}, \code{match_arg()} and \code{check_number()}.
-#'    The required argument is \code{tbl}, i.e. A data frame must define by \code{tbl}.
+#'    The required argument \code{tbl} must be a data frame.
 #'    \item Set default page attributes and register use_color attribute.
 #'    \item Define column header attributes of \code{tbl} based on the input.
 #'    \item Return \code{tbl}.

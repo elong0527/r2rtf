@@ -15,13 +15,15 @@ rtf_figure(
 \arguments{
 \item{tbl}{The figures from \code{rtf_read_figure()}.}
 
-\item{fig_width}{the width of figures in inch, one value or one value for each figure}
+\item{fig_width}{Width of the figures in inches. Use one value for all figures, or one value per
+figure.}
 
-\item{fig_height}{the height of figures in inch, one value or one value for each figure}
+\item{fig_height}{Height of the figures in inches. Use one value for all figures, or one value per
+figure.}
 
-\item{fig_format}{the figure format defined in \code{r2rtf:::fig_format()}}
+\item{fig_format}{Figure format, as listed in \code{r2rtf:::fig_format()}.}
 
-\item{fig_align}{the alignment of all figures, \code{"left"}, \code{"center"}, or \code{"right"}}
+\item{fig_align}{Alignment of all figures: \code{"center"} (default), \code{"left"}, or \code{"right"}.}
 }
 \value{
 the same data frame \code{tbl} with additional attributes for figure body

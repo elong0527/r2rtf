@@ -17,17 +17,10 @@
 
 #' @title Add Data Source Attributes to the Table
 #'
-#' @param source A character vector. Each value is a separate line. A missing value is an error.
-#'               There is no source if the vector has no values.
-#'               A source of an earlier call is not removed.
+#' @param source Character vector of source lines. Missing (`NA`) values raise an error. An empty vector
+#'   (`character(0)`) adds no source and leaves any existing source unchanged.
 #' @inheritParams rtf_footnote
-#'
-#' @details
-#' All arguments for text and borders have one value, or one value for each line of the source.
-#' Any other number of values is an error. The lines are one paragraph. If they have different
-#' values of `text_justification`, an indentation, or a space, each line is a paragraph. If
-#' `as_table = TRUE`, the lines are displayed in one table cell. If the lines have an indentation,
-#' or different values of an argument, each line is a row of the table.
+#' @inherit rtf_footnote details
 #'
 #' @section Specification:
 #' \if{latex}{

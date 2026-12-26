@@ -64,13 +64,13 @@ rtf_read_figure <- function(file) {
   path <- file[!grepl("^(file|https?|ftp)://", file)]
   missing_file <- path[!file.exists(path) | dir.exists(path)]
   if (length(missing_file) > 0) {
-    stop("`file` has files that do not exist: ", paste(missing_file, collapse = ", "), call. = FALSE)
+    stop("File(s) in `file` do not exist: ", paste(missing_file, collapse = ", "), call. = FALSE)
   }
 
   out <- lapply(file, readBin, what = "raw", size = 1, signed = TRUE, endian = "little", n = 1e8)
   empty_file <- file[lengths(out) == 0]
   if (length(empty_file) > 0) {
-    stop("`file` has files that are empty: ", paste(empty_file, collapse = ", "), call. = FALSE)
+    stop("File(s) in `file` are empty: ", paste(empty_file, collapse = ", "), call. = FALSE)
   }
 
   attr(out, "fig_format") <- format

@@ -13,8 +13,8 @@ are allowed.}
 \item{theme}{A named list with the styles of tags. They are added to the default tags
 \code{.emph} (italic) and \code{.strong} (bold), and replace a default tag with the same name.
 Each style is a named list with any of \code{font}, \code{font_size}, \code{format}, \code{color}, and
-\code{background_color}. The values are those of the \verb{text_*} arguments of \code{\link[=rtf_body]{rtf_body()}}.
-Other attributes are those of the text around the tag, for example of the table cell.}
+\code{background_color}. Values match the corresponding \verb{text_*} arguments of \code{\link[=rtf_body]{rtf_body()}}.
+Unspecified attributes inherit from the surrounding text, such as the table cell.}
 }
 \value{
 A character vector of the same length as \code{text}, with RTF control words instead of
@@ -23,14 +23,14 @@ the tags.
 \description{
 The tag in \verb{\{.tag text\}} defines the format of the text in the braces. The result can be
 used for all text of a table, for example for values of the data frame, column headers,
-titles, and footnotes. The colors are displayed without a color argument of the component.
+titles, and footnotes. Colors defined in \code{theme} are added to the document's color table
+automatically.
 }
 \details{
 A tag starts with a dot and a letter, and can have letters, digits, \verb{_}, and \code{-}. There
-must be a space after it. Tags can be nested. If a text has a tag, each brace must have a
-closing brace. Write \verb{\\\\\{} or \verb{\\\\\}} in a string to display a brace that has none, and for
-braces directly after a tag, as in \verb{\{.emph \\\\\{1, 2\\\\\}\}}. Without the backslashes, they
-are a part of the format, and are not displayed.
+must be a space after it. Tags can be nested. If a text has a tag, all braces must be balanced.
+Escape a literal unmatched brace, or literal braces directly after a tag, as \verb{\\\\\{} or \verb{\\\\\}} (for
+example, \verb{\{.emph \\\\\{1, 2\\\\\}\}}). Unescaped braces act as formatting delimiters.
 
 A tag must end in the same cell. In \code{\link[=rtf_colheader]{rtf_colheader()}}, write a tag for each cell, as in
 \verb{\{.strong A\} | \{.strong B\}}, and not \verb{\{.strong A | B\}}.

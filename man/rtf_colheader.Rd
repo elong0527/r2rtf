@@ -40,115 +40,100 @@ rtf_colheader(
 \arguments{
 \item{tbl}{A data frame.}
 
-\item{colheader}{A character string that uses " | " to separate column names. If it is NULL
-or "", there is no customized column header, and \code{rtf_body()} creates one from
-the names of the columns, with the other arguments of the last call without text.
-They are not used if there is a customized column header. Use
-\code{rtf_body(as_colheader = FALSE)} for a table without column header. A customized column header replaces the one of
-\code{rtf_body()}, also if \code{rtf_colheader()} is called after \code{rtf_body()}.}
+\item{colheader}{A character string that uses \code{" | "} to separate cells. If it is \code{NULL} or \code{""},
+\code{rtf_body()} creates the header from the column names, formatted with the other arguments of the
+last such call. A header with text replaces this default header, even if \code{rtf_colheader()} is
+called after \code{rtf_body()}. For a table without a column header, use
+\code{rtf_body(as_colheader = FALSE)}.}
 
-\item{col_rel_width}{A Column relative width in a vector e.g. c(2,1,1) refers to 2:1:1.
-Default is NULL. Then a header with one cell for each column that is
-displayed in the table has the column widths of \code{rtf_body()}, and any other
-header has equal column width. Columns in \code{page_by} and \code{subline_by} are
-not displayed as columns.}
+\item{col_rel_width}{Relative column widths, for example \code{c(2, 1, 1)} for 2:1:1. Defaults to \code{NULL},
+inheriting column widths from \code{rtf_body()} when the header has one cell per displayed column
+(excluding \code{page_by} and \code{subline_by}) and using equal widths otherwise.}
 
-\item{border_left}{Left border type. To vary left border by column or by line of a footnote or source, use
-character vector with length of vector equal to number of columns or lines
-e.g. c("single","single","single"). All possible input can be found in
-\code{r2rtf:::border_type()$name}. The names "dotted", "dashed", "small-dash",
-"dash-dotted", and "dash-dot-dotted" of the Python package rtflite are also accepted.
-LibreOffice 24.2, which \code{write_docx()}, \code{write_html()}, and \code{write_pdf()} use, does not
-display "thick", "triple", "wavy", "double-wavy", "striped", and "frame".}
+\item{border_left}{Left border type. To vary it by column, or by line of a footnote or
+source, use a character vector with one value per column or line, for example
+\code{c("single", "single", "single")}. Valid values are listed in \code{r2rtf:::border_type()$name}.
+The rtflite names \code{"dotted"}, \code{"dashed"}, \code{"small-dash"}, \code{"dash-dotted"}, and
+\code{"dash-dot-dotted"} are also accepted. LibreOffice does not render \code{"thick"}, \code{"triple"},
+\code{"wavy"}, \code{"double-wavy"}, \code{"striped"}, or \code{"frame"} borders (affecting \code{write_docx()},
+\code{write_html()}, and \code{write_pdf()}).}
 
-\item{border_right}{Right border type. To vary right border by column or by line of a footnote or source, use
-character vector with length of vector equal to number of columns or lines
-e.g. c("single","single","single"). All possible input can be found in
-\code{r2rtf:::border_type()$name}.}
+\item{border_right}{Right border type. To vary it by column, or by line of a footnote or
+source, use a character vector with one value per column or line, for example
+\code{c("single", "single", "single")}. Valid values are listed in \code{r2rtf:::border_type()$name}.}
 
-\item{border_top}{Top border type. To vary top border by column or by line of a footnote or source, use
-character vector with length of vector equal to number of columns or lines
-e.g. c("single","single","single"). If it is the first row in a table for this
-page, the top border is set to "double" otherwise the border is set to "single".
-All possible input can be found in \code{r2rtf:::border_type()$name}.}
+\item{border_top}{Top border type. To vary it by column, or by line of a footnote or
+source, use a character vector with one value per column or line, for example
+\code{c("single", "single", "single")}. Valid values are listed in \code{r2rtf:::border_type()$name}.
+If it is the first row in a table for this page, the top border is set to \code{"double"}.
+Otherwise, the border is set to \code{"single"}.}
 
-\item{border_bottom}{Bottom border type.
-To vary bottom border by column or by line of a footnote or source, use character vector with length of vector
-equal to number of columns or lines e.g. c("single","single","single").
-All possible input can be found in \code{r2rtf:::border_type()$name}.}
+\item{border_bottom}{Bottom border type. To vary it by column, or by line of a footnote or
+source, use a character vector with one value per column or line, for example
+\code{c("single", "single", "single")}. Valid values are listed in \code{r2rtf:::border_type()$name}.}
 
-\item{border_color_left}{Left border color type. Default is NULL for black. To vary left
-border color by column or by line of a footnote or source, use character vector with length of vector
-equal to number of columns or lines e.g. c("white","red","blue").
-All possible input can be found in \code{grDevices::colors()}, or \code{""} for no color.}
+\item{border_color_left}{Left border color. Defaults to \code{NULL} for black. To vary it by column,
+or by line of a footnote or source, use a character vector with one value per column or line,
+for example \code{c("white", "red", "blue")}. Valid values are listed in \code{grDevices::colors()}. Use
+\code{""} for no color.}
 
-\item{border_color_right}{Right border color type. Default is NULL for black. To vary right
-border color by column or by line of a footnote or source, use character vector with length of vector
-equal to number of columns or lines e.g. c("white","red","blue").
-All possible input can be found in \code{grDevices::colors()}, or \code{""} for no color.}
+\item{border_color_right}{Right border color. Defaults to \code{NULL} for black. To vary it by column,
+or by line of a footnote or source, use a character vector with one value per column or line,
+for example \code{c("white", "red", "blue")}. Valid values are listed in \code{grDevices::colors()}. Use
+\code{""} for no color.}
 
-\item{border_color_top}{Top border color type. Default is NULL for black. To vary top
-border color by column or by line of a footnote or source, use character vector with length of vector
-equal to number of columns or lines e.g. c("white","red","blue").
-All possible input can be found in \code{grDevices::colors()}, or \code{""} for no color.}
+\item{border_color_top}{Top border color. Defaults to \code{NULL} for black. To vary it by column,
+or by line of a footnote or source, use a character vector with one value per column or line,
+for example \code{c("white", "red", "blue")}. Valid values are listed in \code{grDevices::colors()}. Use
+\code{""} for no color.}
 
-\item{border_color_bottom}{Bottom border color type. Default is NULL for black. To vary bottom
-border color by column or by line of a footnote or source, use character vector with length of vector
-equal to number of columns or lines e.g. c("white","red","blue").
-All possible input can be found in \code{grDevices::colors()}, or \code{""} for no color.}
+\item{border_color_bottom}{Bottom border color. Defaults to \code{NULL} for black. To vary it by column,
+or by line of a footnote or source, use a character vector with one value per column or line,
+for example \code{c("white", "red", "blue")}. Valid values are listed in \code{grDevices::colors()}. Use
+\code{""} for no color.}
 
-\item{border_width}{Border width in twips. Default is 15 for 0.0104 inch.}
+\item{border_width}{Border width in twips. Default is 15 (0.0104 inches).}
 
-\item{cell_height}{Space between the text of neighboring cells in inches, with one half on each side
-of a cell. Default is 0.15 for 0.15 inch. It is not the height of the row, which
-is defined by its text. Use \code{text_space_before} and \code{text_space_after} for higher rows,
-and \code{cell_nrow}, because page breaks do not count this space.}
+\item{cell_height}{Horizontal cell padding in inches (half on each side). Default is 0.15. Row height
+is determined by text content. To make rows taller, adjust \code{text_space_before} and
+\code{text_space_after}, and set \code{cell_nrow} if needed for pagination.}
 
-\item{cell_justification}{Justification type for cell.
-All possible input are "l", "c", and "r".}
+\item{cell_justification}{Justification type for cell. Valid values are \code{"l"}, \code{"c"}, and \code{"r"}.}
 
-\item{cell_vertical_justification}{Vertical justification type for cell.
-All possible input can be found in \code{r2rtf:::vertical_justification()$type}.
-The name "center" is the same as "middle".}
+\item{cell_vertical_justification}{Vertical justification type for cell. Valid values are listed in
+\code{r2rtf:::vertical_justification()$type}. \code{"center"} is the same as \code{"middle"}.}
 
-\item{cell_nrow}{The number of lines of each row, or of the footnote or source, that is used to define
-page breaks. Default is NULL for the number of lines calculated from the width of the text.
-The lines of \code{page_by} labels are always calculated.}
+\item{cell_nrow}{Number of lines per row (or for the footnote or source) used for page-break
+calculations. Defaults to \code{NULL} to estimate line counts from text width. Line counts of
+\code{page_by} labels are always estimated.}
 
-\item{text_font}{Text font type. Default is 1 for Times New Roman. To vary text font type
-by column or by line of text, use numeric vector with length of vector equal to number of
-columns or lines e.g. c(1,2,3).All possible input can be found
-in \code{r2rtf:::font_type()$type}.
-The width of text, which is used for page breaks, is measured with Times New
-Roman for Calibri, Symbol, and SimSun, and with Arial for Helvetica, Georgia,
-and Cambria.}
+\item{text_font}{Text font type. Default is 1 for Times New Roman. To vary it by column or by line of
+text, use a numeric vector with one value per column or line, for example \code{c(1, 2, 3)}. Valid
+values are listed in \code{r2rtf:::font_type()$type}. For page-break calculations, r2rtf approximates
+text width using Times New Roman metrics for Calibri, Symbol, and SimSun, and Arial metrics for
+Helvetica, Georgia, and Cambria.}
 
-\item{text_format}{Text format type. Default is NULL for normal. Combination of format type
-are permitted as input for e.g. "ub" for bold and underlined text. To vary
-text format by column or by line of text, use character vector with length of vector equal to
-number of columns or lines e.g. c("i","u","ib"). All possible input
-can be found in \code{r2rtf:::font_format()$type}. A letter that is repeated has no effect.}
+\item{text_format}{Text format type. Defaults to \code{NULL} for normal text. Combine letters to combine
+formats, for example \code{"ub"} for bold and underlined text. To vary it by column or by line of
+text, use a character vector with one value per column or line, for example \code{c("i", "u", "ib")}.
+Valid letters are listed in \code{r2rtf:::font_format()$type}. Repeating a letter has no effect.}
 
-\item{text_font_size}{Text font size.  To vary text font size by column or by line of text, use
-numeric vector with length of vector equal to number of columns or lines
-e.g. c(9,20,40).}
+\item{text_font_size}{Text font size. To vary it by column or by line of text, use a numeric vector
+with one value per column or line, for example \code{c(9, 20, 40)}.}
 
-\item{text_color}{Text color type. Default is NULL for black. To vary text color by column or by line of text,
-use character vector with length of vector equal to number of columns or lines
-e.g. c("white","red","blue"). All possible input can be found
-in \code{grDevices::colors()}, or \code{""} for no color.}
+\item{text_color}{Text color. Defaults to \code{NULL} for black. To vary it by column or by line of text,
+use a character vector with one value per column or line, for example \code{c("white", "red", "blue")}.
+Valid values are listed in \code{grDevices::colors()}. Use \code{""} for no color.}
 
-\item{text_background_color}{Text background color type. Default is NULL for white. To vary
-text color by column or by line of text, use character vector with length of vector
-equal to number of columns or lines e.g. c("white","red","blue").
-All possible input can be found in \code{grDevices::colors()}, or \code{""} for no color.}
+\item{text_background_color}{Text background color. Defaults to \code{NULL} for white. To vary it by column
+or by line of text, use a character vector with one value per column or line, for example
+\code{c("white", "red", "blue")}. Valid values are listed in \code{grDevices::colors()}. Use \code{""} for no
+color.}
 
-\item{text_justification}{Justification type for text. The default value is in the usage above.
-To vary text justification by column or by line of text, use character vector with
-length of vector equal to number of columns or lines e.g. c("c","l","r").
-All possible input can be found in \code{r2rtf:::justification()$type}.
-The type "d" is the same as "j" (justified). It does not align numbers
-at the decimal point.}
+\item{text_justification}{Justification type for text. To vary it by column or by line of text, use a
+character vector with one value per column or line, for example \code{c("c", "l", "r")}. Valid values
+are listed in \code{r2rtf:::justification()$type}. \code{"d"} behaves the same as \code{"j"} (justified) and
+does not align numbers on the decimal point.}
 
 \item{text_indent_first}{A value of text indent in first line. The unit is twip.}
 
@@ -156,30 +141,18 @@ at the decimal point.}
 
 \item{text_indent_right}{A value of text right indent. The unit is twip.}
 
-\item{text_space}{Line space. All possible input are 1 (single, the default), 1.5, and 2 (double).}
+\item{text_space}{Line spacing. Valid values are 1 (single, the default), 1.5, and 2 (double).}
 
 \item{text_space_before}{Line space before a paragraph in twips.}
 
 \item{text_space_after}{Line space after a paragraph in twips.}
 
-\item{text_hyphenation}{A logical value to control whether display text linked with hyphenation.
-Default is FALSE. To vary it by column, use a logical vector with one
-value for each column.}
+\item{text_hyphenation}{Logical indicating whether to enable hyphenation. Default is \code{FALSE}. To vary it
+by column, use a logical vector with one value per column.}
 
-\item{text_convert}{A logical value to convert LaTeX commands, such as \code{"\\\\alpha"} and
-\code{"\\\\bar{x}"}, and the shortcuts \code{^}, \verb{_}, \code{>=}, and \code{<=}. If it is \code{FALSE},
-a line break is displayed as a space. Only complete names of commands are
-converted, so write \code{"{\\\\dagger}a"} for a symbol before a letter. Units can
-follow the micro sign, as in \code{"\\\\mug/mL"}. RTF control words for characters,
-paragraphs, and table rows, such as \code{"\\\\line"}, are always used. Other backslashes
-and braces are displayed as they are, for example in the path \code{"C:\\\\data"}. Write
-\code{"\\\\\\\\"} in a string for a backslash before the name of a command or control
-word, as in \code{"C:\\\\\\\\in"}, or before a tilde or hyphen, because \code{"\\\\~"} and \code{"\\\\-"}
-are the RTF code of a space without line break and of an optional hyphen.
-If \code{text_convert} is \code{TRUE}, write \code{"\\\\_"} or \code{"\\\\^"} (for example, \code{"SITE\\\\_0011"})
-for a literal underscore or caret. If it is \code{FALSE}, write them without a
-backslash, because \code{"\\\\_"} is the RTF code of a hyphen without line break then.
-The path \verb{C:\\_macros} is \code{"C:\\\\\\\\_macros"} in this case.}
+\item{text_convert}{Logical indicating whether to convert LaTeX commands (such as \code{"\\\\alpha"}) and the
+shortcuts \code{^}, \verb{_}, \code{>=}, and \code{<=}. See the "Text conversion" section of \code{\link[=rtf_body]{rtf_body()}} for details
+and escaping rules.}
 }
 \value{
 The same data frame \code{tbl} with additional attributes for table column header.
@@ -188,16 +161,16 @@ The same data frame \code{tbl} with additional attributes for table column heade
 Add Column Header Attributes to Table
 }
 \details{
-All arguments for text and borders have one value, or one value for each column of the header.
-\code{cell_height}, \code{cell_justification}, and \code{text_space} have one value. Any other number of values
-is an error.
+Arguments for text and borders take a single value or one value per header column. \code{cell_height},
+\code{cell_justification}, and \code{text_space} take a single value. Passing any other length raises an
+error.
 }
 \section{Specification}{
 
 \if{latex}{
  \itemize{
    \item Input checks using \code{check_args()}, \code{match_arg()} and \code{check_number()}.
-   The required argument is \code{tbl}, i.e. A data frame must define by \code{tbl}.
+   The required argument \code{tbl} must be a data frame.
    \item Set default page attributes and register use_color attribute.
    \item Define column header attributes of \code{tbl} based on the input.
    \item Return \code{tbl}.

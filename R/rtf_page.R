@@ -21,24 +21,25 @@
 #' @param orientation Orientation in 'portrait' or 'landscape'.
 #' @param width A numeric value of page width in inches.
 #' @param height A numeric value of page height in inches.
-#' @param margin A numeric vector of length 6 for page margin in inches. The value set left, right, top, bottom, header and footer
-#'               margin in order. A margin can be 0. Default value depends on the page orientation and set by `r2rtf:::set_margin("wma", orientation)`
-#' @param nrow   Number of rows in each page, including title, column header, footnote and source.
-#'               Use `rows_per_page` in `rtf_body()` to define the number of table body rows in each page.
-#'               Then `nrow` does not define page breaks, and a warning is given if a page has more lines than `nrow`.
-#' @param border_first First top border type of the whole table.
-#'                      All possible input can be found in `r2rtf:::border_type()$name`.
-#'                      `NULL` keeps the top border of the first row, and `""` removes it.
-#' @param border_last  Last bottom border type of the whole table.
-#'                      All possible input can be found in `r2rtf:::border_type()$name`.
-#'                      `NULL` keeps the bottom border of the last row, and `""` removes it.
-#' @param border_color_first First top border color type of the whole table. Default is NULL for black.
-#'                         All possible input can be found in `grDevices::colors()`, or `""` for no color.
-#' @param border_color_last Last bottom border color type of the whole table. Default is NULL for black.
-#'                            All possible input can be found in `grDevices::colors()`, or `""` for no color.
-#' @param col_width A numeric value of total column width in inch. Default is `width - ifelse(orientation == "portrait", 2.25, 2.5)`
+#' @param margin A numeric vector of length 6 for page margins in inches, in the order left, right, top,
+#'   bottom, header, and footer. A margin can be 0. The default depends on the page orientation and is
+#'   set by `r2rtf:::set_margin("wma", orientation)`.
+#' @param nrow Number of lines per page, including title, column header, footnote, and source. To control
+#'   the number of table body rows per page, use `rows_per_page` in `rtf_body()`. When set,
+#'   `rows_per_page` overrides `nrow` for page breaks, and r2rtf warns if any page exceeds `nrow` lines.
+#' @param border_first First top border type of the whole table. Valid values are listed in
+#'   `r2rtf:::border_type()$name`. `NULL` keeps the top border of the first row, and `""` removes it.
+#' @param border_last Last bottom border type of the whole table. Valid values are listed in
+#'   `r2rtf:::border_type()$name`. `NULL` keeps the bottom border of the last row, and `""` removes it.
+#' @param border_color_first First top border color of the whole table. Defaults to `NULL` for black. Valid
+#'   values are listed in `grDevices::colors()`. Use `""` for no color.
+#' @param border_color_last Last bottom border color of the whole table. Defaults to `NULL` for black. Valid
+#'   values are listed in `grDevices::colors()`. Use `""` for no color.
+#' @param col_width A numeric value of total column width in inches. Default is
+#'   `width - ifelse(orientation == "portrait", 2.25, 2.5)`.
 #' @param use_color A logical value to use color in the output.
-#' @param use_i18n A logical value to enable internationalization fonts (e.g., SimSun for Chinese). Default is FALSE.
+#' @param use_i18n A logical value to enable internationalization fonts (for example, SimSun for Chinese).
+#'   Default is `FALSE`.
 #'
 #' @section Specification:
 #' \if{latex}{
@@ -165,29 +166,26 @@ rtf_page <- function(tbl,
 
 #' Add RTF Page Header Information
 #'
-#' @param text A character vector. Each value is a separate paragraph. A missing value is an error.
-#'             There is no page header if the vector has no values.
-#'             A page header of an earlier call is not removed.
-#' @param text_hyphenation A logical value to control whether display text linked with hyphenation. Default is NULL
-#'                         for the setting of the program that displays the document.
+#' @param text Character vector of header paragraphs. Missing (`NA`) values raise an error. An empty
+#'   vector (`character(0)`) adds no header and leaves any existing header unchanged.
+#' @param text_hyphenation Logical indicating whether to enable hyphenation. Defaults to `NULL` to use the
+#'   RTF viewer's default.
 #' @inheritParams rtf_footnote
 #'
 #' @details
-#' All arguments for text have one value, or one value for each paragraph. Any other number of
-#' values is an error.
+#' Arguments for text take a single value or one value per paragraph. Passing any other length raises an
+#' error.
 #'
-#' The page header and page footer are written once for a document, and displayed on each page.
-#' `\\pagenumber_hardcoding` is a field with the number of the page, and `\\totalpage` is the number of
-#' pages. In a document from `assemble_rtf()`, they are the page and the pages of the file, so the
-#' numbers start again. `\\pagenumber` in the title of this file, and in the files after it, continues
-#' with these numbers. LibreOffice also counts a blank page between two pages with odd numbers, so
-#' `\\pagefield` can be higher than the number of pages. Use only one kind of numbers in the files:
-#' `\\pagenumber` and `\\pagefield`, or `\\pagenumber_hardcoding` and `\\totalpage`.
+#' A document, including a list of tables in `rtf_encode()`, has one page header and one page footer. To
+#' combine tables with different ones, use `assemble_rtf()`.
 #'
-#' A list of tables in `rtf_encode()` has one page header and one page footer. Use `assemble_rtf()` if
-#' the tables need different ones.
+#' Use one page-numbering style per document: `\\pagenumber` and `\\pagefield` for pages of the document,
+#' or `\\pagenumber_hardcoding` and `\\totalpage` for pages of each file combined by `assemble_rtf()`.
+#' With `\\pagenumber_hardcoding`, numbering restarts at 1 for each file, and any later `\\pagenumber`
+#' continues from there. LibreOffice also counts the blank page between two odd-numbered pages, so
+#' `\\pagefield` can exceed the actual page count.
 #'
-#' @return the same data frame \code{tbl} with additional attributes for page header
+#' @return the same data frame `tbl` with additional attributes for page header
 #'
 #' @export
 rtf_page_header <- function(tbl,
@@ -258,29 +256,14 @@ rtf_page_header <- function(tbl,
 
 #' Add RTF Page Footer Information
 #'
-#' @param text A character vector. Each value is a separate paragraph. A missing value is an error.
-#'             There is no page footer if the vector has no values.
-#'             A page footer of an earlier call is not removed.
-#' @param text_hyphenation A logical value to control whether display text linked with hyphenation. Default is NULL
-#'                         for the setting of the program that displays the document.
+#' @param text Character vector of footer paragraphs. Missing (`NA`) values raise an error. An empty
+#'   vector (`character(0)`) adds no footer and leaves any existing footer unchanged.
+#' @param text_hyphenation Logical indicating whether to enable hyphenation. Defaults to `NULL` to use the
+#'   RTF viewer's default.
 #' @inheritParams rtf_footnote
+#' @inherit rtf_page_header details
 #'
-#' @details
-#' All arguments for text have one value, or one value for each paragraph. Any other number of
-#' values is an error.
-#'
-#' The page header and page footer are written once for a document, and displayed on each page.
-#' `\\pagenumber_hardcoding` is a field with the number of the page, and `\\totalpage` is the number of
-#' pages. In a document from `assemble_rtf()`, they are the page and the pages of the file, so the
-#' numbers start again. `\\pagenumber` in the title of this file, and in the files after it, continues
-#' with these numbers. LibreOffice also counts a blank page between two pages with odd numbers, so
-#' `\\pagefield` can be higher than the number of pages. Use only one kind of numbers in the files:
-#' `\\pagenumber` and `\\pagefield`, or `\\pagenumber_hardcoding` and `\\totalpage`.
-#'
-#' A list of tables in `rtf_encode()` has one page header and one page footer. Use `assemble_rtf()` if
-#' the tables need different ones.
-#'
-#' @return the same data frame \code{tbl} with additional attributes for page footer
+#' @return the same data frame `tbl` with additional attributes for page footer
 #'
 #' @export
 rtf_page_footer <- function(tbl,

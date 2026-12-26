@@ -7,7 +7,7 @@ convert <- list(
   rowwise = function(x) dplyr::rowwise(dplyr::as_tibble(x))
 )
 
-# The output is that of the data frame if the table is converted after rtf_body()
+# Output matches a plain data frame when converted after rtf_body()
 expect_same_output <- function(tbl, ..., label = NULL) {
   expected <- rtf_encode(tbl, ..., verbose = TRUE)
   for (name in names(convert)) {
@@ -129,7 +129,7 @@ test_that("changed values and removed cells of a tibble are found", {
     converted <- to_class(tbl)
     expect_error(rtf_encode(converted[1:2, ]), "The number of rows of `tbl` was 24 in `rtf_body()`, and is 2 now", fixed = TRUE)
     expect_error(rtf_encode(converted[, 1:4]), "The number of columns of `tbl` was 5 in `rtf_body()`, and is 4 now", fixed = TRUE)
-    expect_error(rtf_encode(converted[c(2, 1, 3:5)]), "The columns of `tbl` have another order", fixed = TRUE)
+    expect_error(rtf_encode(converted[c(2, 1, 3:5)]), "The columns of `tbl` were reordered", fixed = TRUE)
     expect_error(rtf_encode(list(tbl, converted[1:2, ])), "The number of rows of `tbl[[2]]` was 24", fixed = TRUE)
     expect_error(rtf_encode(to_class(data)), "`tbl` has no table body", fixed = TRUE)
   }

@@ -6,7 +6,7 @@ count <- function(x, pattern) {
   lengths(regmatches(x, gregexpr(pattern, x, fixed = TRUE)))
 }
 
-test_that("abbreviated values are an error that names the argument", {
+test_that("abbreviated values raise an error naming the argument", {
   tbl <- df |>
     rtf_body() |>
     rtf_footnote("F")
@@ -61,13 +61,13 @@ test_that("rtf_encode() needs one value for each argument", {
       error <- function(value) {
         tryCatch(do.call(rtf_encode, c(x, setNames(list(value), arg))), error = conditionMessage)
       }
-      expect_equal(error(NULL), paste0("`", arg, "` can not be NULL"))
+      expect_equal(error(NULL), paste0("`", arg, "` cannot be NULL"))
       expect_equal(error(character()), paste0("`", arg, "`: The argument length is not 1; got 0"))
       expect_equal(error(c("all", "first", "last")), paste0("`", arg, "`: The argument length is not 1; got 3"))
     }
   }
-  expect_error(rtf_encode(tbl, doc_type = NULL), "`doc_type` can not be NULL")
-  expect_error(rtf_encode(tbl, verbose = NULL), "`verbose` can not be NULL")
+  expect_error(rtf_encode(tbl, doc_type = NULL), "`doc_type` cannot be NULL")
+  expect_error(rtf_encode(tbl, verbose = NULL), "`verbose` cannot be NULL")
   expect_error(rtf_encode(tbl, verbose = NA), "`verbose` has missing values")
 })
 
@@ -82,7 +82,7 @@ test_that("rtf_encode() writes an empty document for NULL, with a warning", {
   # The tests of metalite.ae write the file for a list that has no table
   file <- tempfile(fileext = ".rtf")
   for (verbose in c(FALSE, TRUE)) {
-    expect_warning(rtf <- rtf_encode(NULL, verbose = verbose), "`tbl` is NULL, so the RTF document is empty")
+    expect_warning(rtf <- rtf_encode(NULL, verbose = verbose), "`tbl` is `NULL`; returning an empty RTF document")
     expect_named(rtf, c("start", "body", "end"))
     write_rtf(rtf, file)
     expect_equal(readLines(file), c("{\\rtf1\\ansi", "\\deff0\\deflang1033", "", "}"))
@@ -91,7 +91,7 @@ test_that("rtf_encode() writes an empty document for NULL, with a warning", {
   # The file is not a part of a report by mistake
   output <- tempfile(fileext = ".rtf")
   expect_error(assemble_rtf(file, output), "not an RTF document of r2rtf or rtflite")
-  expect_error(write_rtf(NULL, output), "`rtf` must be RTF code")
+  expect_error(write_rtf(NULL, output), "call `rtf_encode()` before writing", fixed = TRUE)
   expect_false(file.exists(output))
 })
 
@@ -260,7 +260,7 @@ test_that("SimSun is defined if only a later table of a list uses it", {
   expect_no_match(x$start, "SimSun")
 })
 
-test_that("page_by and subline_by can not contain all columns", {
+test_that("page_by and subline_by cannot contain all columns", {
   x <- data.frame(a = c("x", "y"), b = c("1", "1"))
   message <- "`page_by` and `subline_by` contain all columns of `tbl`"
   expect_error(rtf_body(x, page_by = c("a", "b")), message)
@@ -301,7 +301,7 @@ test_that("NULL and missing values are an error with the name of the argument", 
   )
   for (f in names(value)) {
     for (arg in value[[f]]) {
-      expect_error(call(f, arg, NULL), paste0("`", arg, "` can not be NULL"), fixed = TRUE)
+      expect_error(call(f, arg, NULL), paste0("`", arg, "` cannot be NULL"), fixed = TRUE)
       # A missing value has the type of the default value
       default <- formals(f)[[arg]]
       default <- eval(default, list(orientation = "portrait", width = 8.5, set_margin = set_margin))
@@ -312,12 +312,12 @@ test_that("NULL and missing values are an error with the name of the argument", 
   expect_error(rtf_page(tbl, use_i18n = NA), "`use_i18n` has missing values")
 
   # The table and the text
-  expect_error(rtf_body(NULL), "`tbl` can not be NULL")
-  expect_error(rtf_footnote(body, NULL), "`footnote` can not be NULL")
-  expect_error(rtf_source(body, NULL), "`source` can not be NULL")
-  expect_error(rtf_subline(body, NULL), "`text` can not be NULL")
-  expect_error(rtf_page_header(body, NULL), "`text` can not be NULL")
-  expect_error(rtf_page_footer(body, NULL), "`text` can not be NULL")
+  expect_error(rtf_body(NULL), "`tbl` cannot be NULL")
+  expect_error(rtf_footnote(body, NULL), "`footnote` cannot be NULL")
+  expect_error(rtf_source(body, NULL), "`source` cannot be NULL")
+  expect_error(rtf_subline(body, NULL), "`text` cannot be NULL")
+  expect_error(rtf_page_header(body, NULL), "`text` cannot be NULL")
+  expect_error(rtf_page_footer(body, NULL), "`text` cannot be NULL")
 
   for (value in list(NA, NA_character_, c("Text", NA))) {
     expect_error(rtf_title(body, value), "`title`")
@@ -374,7 +374,7 @@ function_names <- c(
 
 as_table_values <- function(f) if (f %in% c("rtf_footnote", "rtf_source")) c(FALSE, TRUE) else FALSE
 
-test_that("numbers that can not be written in RTF are an error with the name of the argument", {
+test_that("numbers that cannot be written in RTF raise an error naming the argument", {
   n <- 0
   for (f in function_names) {
     arguments <- numeric_arguments(f)
@@ -535,8 +535,8 @@ test_that("NULL and values without length are accepted if the argument is not us
       rtf_encode(doc_type = "figure")
   }
   expect_equal(encode(nrow = NULL), encode())
-  expect_error(rtf_source(figure, "S", as_table = TRUE, border_width = NULL), "`border_width` can not be NULL")
-  expect_error(rtf_source(figure, "S", as_table = TRUE, cell_height = NULL), "`cell_height` can not be NULL")
+  expect_error(rtf_source(figure, "S", as_table = TRUE, border_width = NULL), "`border_width` cannot be NULL")
+  expect_error(rtf_source(figure, "S", as_table = TRUE, cell_height = NULL), "`cell_height` cannot be NULL")
   expect_error(rtf_page(figure, nrow = Inf), "`nrow` must be a positive number; got Inf")
 })
 

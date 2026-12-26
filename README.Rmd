@@ -85,7 +85,7 @@ head(iris) %>%
 ```
 
 ```{r, include=FALSE}
-# `vignettes/update-output.R` writes the pictures of the output below
+# vignettes/update-output.R generates the output preview images below.
 ```
 
 <details><summary>Click here to see the output</summary>
